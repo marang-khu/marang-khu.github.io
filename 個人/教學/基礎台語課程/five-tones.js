@@ -1,9 +1,10 @@
 (() => {
-  'use strict';
-  const panel = document.getElementById('five-tone-practice');
-  const tab = document.getElementById('tab-five-tones');
+'use strict';
+
+function initializeTonePractice(panel, tab) {
+  const checked = panel.id === 'checked-tone-practice';
   const find = selector => panel.querySelector(selector);
-  const banks = JSON.parse(find('#five-tone-bank').textContent);
+  const banks = JSON.parse(find('script[type="application/json"]').textContent);
   const cards = new Map(Array.from(panel.querySelectorAll('[data-entry]'), card => [card.dataset.entry, card]));
   const stages = Array.from(panel.querySelectorAll('[data-stage]'));
   const workspace = find('.tlp-workspace');
@@ -14,7 +15,7 @@
   const submit = find('[type="submit"]');
   const next = find('[data-next]');
   const back = find('[data-back]');
-  const key = 'marang.basic.five-tones.v1';
+  const key = checked ? 'marang.basic.checked-tones.v1' : 'marang.basic.five-tones.v1';
   let stored;
   try { stored = JSON.parse(localStorage.getItem(key)); } catch (_) {}
   // The seed restores both permutations after a reload without storing the word bank.
@@ -73,9 +74,11 @@
     const serial = request;
     playing = button;
     button.setAttribute('aria-pressed', 'true');
-    announcer.textContent = '咧放「' + card.dataset.entry + '」ê錄音。';
-    const start = Number(button.dataset.start || 0);
-    endTime = Number(button.dataset.end) || null;
+    const soundName = button.dataset.sound || card?.dataset.soundName || card?.dataset.entry;
+    announcer.textContent = '咧放「' + soundName + '」ê錄音。';
+    const isQuestion = button.hasAttribute('data-question-sound');
+    const start = Number(button.dataset.start ?? (isQuestion ? card.dataset.start : 0)) || 0;
+    endTime = Number(button.dataset.end ?? (isQuestion ? card.dataset.end : 0)) || null;
     // Let the browser seek on the original recording, including on remote servers.
     player.src = start || endTime ? src + '#t=' + start + (endTime ? ',' + endTime : '') : src;
     player.play().catch(() => {
@@ -114,8 +117,10 @@
     const correct = record.pick === q.roman;
     feedback.classList.toggle('tlp-feedback-review', !correct);
     find('[data-verdict]').textContent = correct ? '著矣！' : '閣聽一擺，注意看正確ê拼法。';
-    const last = q.roman.split('-').pop();
-    const detail = active === 2 ? '韻母是 ' + q.rime : '本調是第 ' + q.tone + ' 調';
+    const syllables = q.roman.split('-');
+    const last = syllables[q.targetIndex ?? syllables.length - 1];
+    const detail = active < 2 ? '本調是第 ' + q.tone + ' 調'
+      : checked ? '入聲韻尾是 -' + q.coda : '韻母是 ' + q.rime;
     find('[data-explain]').textContent = q.han + '　' + q.roman + '。' + '「' + last + '」ê' + detail + '。';
   }
   function render(focus = false) {
@@ -138,8 +143,42 @@
       const record = answers[active][position];
       find('[data-han]').textContent = q.han;
       speak.dataset.word = q.han;
-      speak.setAttribute('aria-label', '聽「' + q.han + '」ê唸法');
-      find('[data-instruction]').textContent = active === 2 ? '聽字詞ê唸法，揀出韻母寫著ê台羅。' : '聽字詞ê唸法，揀出聲調符號寫著ê台羅。';
+      const card = cards.get(q.han);
+      const kind = card?.dataset.kind;
+      const recitationButton = find('[data-question-recitation]');
+      if (recitationButton) {
+        const recitation = card?.querySelector('[data-recitation]');
+        recitationButton.hidden = !recitation;
+        if (recitation) {
+          for (const key of ['word', 'sound', 'src', 'start', 'end']) {
+            recitationButton.dataset[key] = recitation.dataset[key];
+          }
+          recitationButton.setAttribute('aria-label', q.han + '，聽誦讀內ê詞');
+        }
+      }
+      const tailButton = find('[data-question-tail]');
+      if (tailButton) {
+        tailButton.hidden = !card?.dataset.tailSrc;
+        if (!tailButton.hidden) {
+          tailButton.dataset.word = q.han;
+          tailButton.dataset.sound = card.dataset.tailWord;
+          tailButton.dataset.src = card.dataset.tailSrc;
+          tailButton.setAttribute('aria-label', '聽「' + card.dataset.tailWord + '」ê本調');
+        }
+      }
+      let playLabel = '聽唸法';
+      if (kind === 'parts') playLabel = '聽尾字';
+      if (kind === 'homophone') playLabel = '聽同音字';
+      if (kind === 'context') playLabel = card.dataset.inWord === '1' ? '聽詞內ê字' : '聽句內ê詞';
+      const labelNode = speak.querySelector('[data-play-label]');
+      if (labelNode) labelNode.textContent = playLabel;
+      speak.setAttribute('aria-label', q.han + '，' + playLabel);
+      const attribute = active < 2 ? '聲調符號' : checked ? '入聲韻尾' : '韻母';
+      let cue = '';
+      if (checked && q.targetIndex != null && q.roman.includes('-')) {
+        cue = '注意聽第 ' + (q.targetIndex + 1) + ' 个音節。';
+      }
+      find('[data-instruction]').textContent = '聽字詞ê唸法，' + cue + '揀出' + attribute + '寫著ê台羅。';
       select.replaceChildren(new Option('揀一个拼法', ''), ...q.options.map(value => new Option(value, value)));
       select.value = record?.pick || '';
       select.disabled = Boolean(record);
@@ -197,7 +236,8 @@
   });
   find('[data-review-stage]').addEventListener('click', () => move(0));
   find('[data-reset]').addEventListener('click', () => {
-    if (!window.confirm('欲共這三个舒聲調練習ê紀錄清掉，對頭開始無？')) return;
+    const title = checked ? '入聲調' : '舒聲調';
+    if (!window.confirm('欲共這三个' + title + '練習ê紀錄清掉，對頭開始無？')) return;
     answers.forEach(group => group.fill(null));
     positions.fill(0);
     seed = newSeed();
@@ -211,7 +251,8 @@
   let animate = !preference.matches;
   function updateChart() {
     const visible = review.open && tab.checked;
-    const src = visible && animate ? 'five-tone-source.gif' : 'five-tone-source.png';
+    const chartName = checked ? 'checked-tone-source' : 'five-tone-source';
+    const src = chartName + (visible && animate ? '.gif' : '.png');
     if (chart.getAttribute('src') !== src) chart.setAttribute('src', src);
     motion.textContent = animate && visible ? '看靜圖' : '播放動圖';
   }
@@ -224,19 +265,40 @@
     tab.checked = true;
     requestAnimationFrame(() => panel.scrollIntoView({block:'start'}));
   }
-  document.querySelectorAll('input[name="basic-tab"]').forEach(radio => {
-    radio.addEventListener('change', () => {
-      if (!tab.checked) stop();
-      updateChart();
-      try {
-        if (tab.checked) history.replaceState(null, '', hash);
-        else if (location.hash === hash) history.replaceState(null, '', location.pathname + location.search);
-      } catch (_) {}
-    });
-  });
-  window.addEventListener('hashchange', openHash);
-  window.addEventListener('pagehide', stop);
+  function tabChanged() {
+    if (!tab.checked) stop();
+    updateChart();
+    try {
+      if (tab.checked) history.replaceState(null, '', hash);
+      else if (location.hash === hash) history.replaceState(null, '', location.pathname + location.search);
+    } catch (_) {}
+  }
   render();
   persist();
+  return {openHash, tabChanged, stop, updateChart};
+}
+
+  const practices = [
+    ['five-tone-practice', 'tab-five-tones'],
+    ['checked-tone-practice', 'tab-checked-tones'],
+  ].map(([id, radio]) => {
+    const panel = document.getElementById(id);
+    return panel && initializeTonePractice(panel, document.getElementById(radio));
+  }).filter(Boolean);
+
+  function openHash() {
+    practices.forEach(practice => practice.openHash());
+    practices.forEach(practice => practice.updateChart());
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('input[name="basic-tab"]')) {
+      practices.forEach(practice => practice.tabChanged());
+    }
+  });
+  window.addEventListener('hashchange', () => {
+    practices.forEach(practice => practice.stop());
+    openHash();
+  });
+  window.addEventListener('pagehide', () => practices.forEach(practice => practice.stop()));
   openHash();
 })();
