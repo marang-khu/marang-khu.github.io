@@ -39,14 +39,25 @@ function initializeTonePractice(panel, tab) {
   let groups = arrange(seed);
   const total = groups.reduce((n, questions) => n + questions.length, 0);
   let active = Number.isInteger(stored?.active) && groups[stored.active] ? stored.active : 0;
+  // A shorter bank changes the seeded shuffle for every stage that follows.
+  const bankChanged = checked && Array.isArray(stored?.answers) &&
+    groups.some((group, i) => stored.answers[i]?.length !== group.length);
+  const answers = groups.map((group, i) => {
+    const previous = Array.isArray(stored?.answers?.[i]) ? stored.answers[i] : [];
+    const byWord = bankChanged ? new Map(previous.filter(Boolean).map(record => [record.han, record])) : null;
+    return group.map((q, j) => {
+      const record = byWord ? byWord.get(q.han) : previous[j];
+      return record?.han === q.han && q.options.includes(record.pick) && q.options.includes(record.first) ? record : null;
+    });
+  });
   const positions = groups.map((group, i) => {
+    if (bankChanged) {
+      const unfinished = answers[i].indexOf(null);
+      return unfinished === -1 ? group.length : unfinished;
+    }
     const value = stored?.positions?.[i];
     return Number.isInteger(value) && value >= 0 && value <= group.length ? value : 0;
   });
-  const answers = groups.map((group, i) => group.map((q, j) => {
-    const record = stored?.answers?.[i]?.[j];
-    return record?.han === q.han && q.options.includes(record.pick) && q.options.includes(record.first) ? record : null;
-  }));
   const persist = () => {
     try { localStorage.setItem(key, JSON.stringify({seed, active, positions, answers})); } catch (_) {}
   };
