@@ -183,25 +183,67 @@ body {
 .mk-brand:link, .mk-brand:visited { color: #1f3b57; text-decoration: none; }
 .mk-nav-link:link, .mk-nav-link:visited { color: #514c45; text-decoration: none; }
 
+/* Shared site cover */
+.site-cover {
+  width: 100%;
+  margin: 0;
+  background-image: url('/assets/images/site-cover.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  border-bottom: 1px solid #e9e5dd;
+}
+
+.site-cover--home {
+  min-height: min(72vw, 820px);
+  aspect-ratio: 2048 / 1092;
+  background-size: cover;
+  background-position: center center;
+}
+
+.site-cover--inner {
+  height: clamp(260px, 31vw, 430px);
+  background-position: center 44%;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0,0,0,0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.home-main {
+  min-height: 0 !important;
+}
+
+@media (max-width: 700px) {
+  .site-cover--home {
+    min-height: 64vh;
+    aspect-ratio: auto;
+    background-position: 50% 42%;
+  }
+
+  .site-cover--inner {
+    height: 250px;
+    background-position: 50% 42%;
+  }
+}
 </style>
 <style id="taigi-shift-style">
 :root { --ts-tab-height: 3.65rem; --ts-olive:#456638; --ts-teal:#225e57; }
 .mk-nav .mk-dropdown:last-child>.mk-dropdown-menu { right: 0; left: auto; }
 .mk-nav [aria-current=page] { color:var(--ts-olive); background:#f1f5ed; font-weight:700; }
 .ts-wrap { max-width:1080px; margin-inline:auto; padding-inline:24px; }
-.ts-banner {
-  display:grid; align-items:center; width:100%; min-height:clamp(144px,14vw,198px);
-  background-color:#f5f5ee;
-  background-image:linear-gradient(90deg,#f7f7ef 0%,rgba(249,249,242,.96) 24%,rgba(249,249,242,.76) 42%,rgba(249,249,242,.05) 68%),url("/assets/images/site-cover.png");
-  background-size:100% 100%,cover; background-position: center,center 44%;
-}
-.ts-banner .ts-wrap { width:100%; padding-block:1.75rem; }
-.ts-banner p { margin:0 0 .56rem; font-size:.94rem; color:var(--ts-olive); font-weight:700; letter-spacing:.12em; }
-.ts-banner h1 { margin:0; line-height:1.26; font-size:clamp(1.9rem,3.2vw,2.75rem); color:var(--navy); letter-spacing:.06em; }
 .ts-main { min-height:70vh; }
 .ts-main [hidden] { display:none!important; }
 .ts-main :is(a,button,summary):focus-visible, .ts-replies input:focus-visible+span { outline:3px solid #2b7293; outline-offset:3px; }
-.ts-strip { position:sticky; top:0; z-index:100; background:#fff; border-block:1px solid #e3e4da; }
+.ts-strip { position:sticky; top:0; z-index:100; background:#fff; border-bottom:1px solid #e3e4da; }
 .ts-tabs { height:var(--ts-tab-height); display:grid; grid-template-columns:1fr 1fr; }
 .ts-tabs a { position:relative; display:flex; align-items:center; justify-content:center; gap:.65rem; color:#545d64; font-size:1.125rem; font-weight:700; text-decoration:none; letter-spacing:.15em; }
 .ts-tabs a[aria-selected="true"] { color:var(--ts-olive); background:linear-gradient(0deg,#f2f6ef,white 90%); }
@@ -287,13 +329,9 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
 @media(max-width:790px) {
   #guide .ts-example { grid-template-columns:1fr; gap:20px; margin-bottom:20px; }
   .ts-wrap { padding-inline:18px; }
-  .ts-banner { background-image:linear-gradient(90deg,#f7f7ef 1%,rgba(249,249,242,.93) 33%,rgba(249,249,242,.22) 94%),url("/assets/images/site-cover.png"); min-height:120px; }
 }
 @media(max-width:570px) {
   :root { --ts-tab-height:3.25rem; }
-  .ts-banner .ts-wrap { padding-block:18px; }
-  .ts-banner { min-height:108px; }
-  .ts-banner p,.ts-banner h1 { text-shadow:0 1px 5px white; }
   .ts-wrap { padding-inline:15px; }
   .ts-tabs { padding-inline:0; }
   .ts-demo { padding:18px; }
@@ -362,12 +400,9 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
     </nav>
   </div>
 </header>
-<div class="ts-banner">
-  <div class="ts-wrap">
-    <p>迒領域台語研究室</p>
-    <h1>台語變遷模擬</h1>
-  </div>
-</div>
+<section class="site-cover site-cover--inner" aria-label="迒領域台語研究室">
+  <span class="visually-hidden">迒領域台語研究室</span>
+</section>
 <main class="ts-main">
   <div class="ts-strip" id="ts-strip">
     <div class="ts-tabs ts-wrap" role="tablist" aria-label="台語變遷模擬">
@@ -588,7 +623,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const tabs = [$('guide-tab'), $('simulation-tab')];
   const guide = $('guide'), simulation = $('simulation'), frame = $('ts-frame');
   const strip = $('ts-strip'), zoom = $('ts-expand'), loading = $('ts-loading');
-  const chrome = [document.querySelector('.mk-header'), document.querySelector('.ts-banner'), strip, document.querySelector('.site-footer')];
+  const chrome = [document.querySelector('.mk-header'), document.querySelector('.site-cover'), strip, document.querySelector('.site-footer')];
   let large = false, restoreRoll = false, loadTimer;
 
   // The two conditional third-turn probabilities for the same pair, 2026 baseline, event 1795.
