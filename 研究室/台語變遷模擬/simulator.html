@@ -243,6 +243,10 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop,#veil{backgroun
 #bioLife{flex:1;min-width:0}
 #bioLife small{display:block;font-size:.79rem;font-weight:500;color:#51548b}
 @container(max-width:420px){.bioWrap{margin:11px 0}#portrait{width:48px}.bioWrap{gap:7px}}
+#customActions{flex:none;background:#faf9ff;border-top:1px solid #e5e1f7;padding:10px 18px max(12px,env(safe-area-inset-bottom))}
+#customActions small{display:block;color:#515e77;font-size:.82rem;line-height:1.5;margin-bottom:7px}
+#runCustom{width:100%;font-size:.92rem;font-weight:650}
+@media(max-height:530px){#customActions{padding-block:6px}#customActions small{display:none}#runCustom{height:34px}}
 </style>
 </head>
 <body><script id="settings">window.OFFLINE_MODE=true;</script>
@@ -277,6 +281,10 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop,#veil{backgroun
     <div class="casLaunch"><span id="casFlag"></span><button class="link" id="casJump">觀察回饋 <i data-i="chart"></i></button></div>
     <div id="groups"></div>
     <div class="footnote">調整參數後，從第 1 年重新計算。可在「情境比較」保留調整前的結果。</div>
+   </div>
+   <div id="customActions" hidden>
+    <small>拖曳滑桿或輸入數值，結果會自動更新。</small>
+    <button type="button" class="primary" id="runCustom">執行自訂模擬</button>
    </div>
  </aside>
  <section id="stage">
@@ -1302,6 +1310,9 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let visible=[],shownRecord=null,focusId=0,autoSwap=!reduced.matches,density=0;
 let elapsed=500,lastFrame=null,roundsPlayed=0,exampleMode=false,stageLock=false;
 let pendingPreview=false;
+// A custom scenario may be identical to its starting preset until the first edit.
+// Its parameter values are kept separately from the shared list of presets.
+let customActive=false,customDraft=null;
 function showIntervention(){
  if(year===0){year=1;msg('目前顯示第 1 年的介入結果。按「回到第 0 年」可查看共用起點。')}
  batch=0;exampleMode=false
@@ -1342,17 +1353,26 @@ $('groups').innerHTML=groups.map(([title,ic,c,tint,lines],i)=>`<details style="-
  let {label,desc,max,unit,min}=configs[k];
  return `<div class="param"><div class="row"><label for="r-${k}">${label}</label><button class="q" title="${desc}" aria-label="${label}的說明" data-help="${k}">${icon('info')}</button><div class="val"><input type="number" id="n-${k}" min="${min}" max="${max}" aria-label="${label}數值"><span>${unit}</span></div></div><input type="range" id="r-${k}" min="${min}" max="${max}" step="1"></div>`
  }).join('')}${ic==='adjust'?`<div class="advanced"><label for="horizon">模擬年數</label><div class="selectbox"><select id="horizon">${[10,20,30,50,80,100].map(n=>`<option value="${n}">${n} 年</option>`).join('')}</select></div></div><div class="advanced"><label for="seed">隨機種子</label><input type="number" min="1" max="99999999" id="seed"></div>`:''}</details>`).join('');
-$('scenario').innerHTML=presets.map(([name],i)=>`<option value="${i}">${name}</option>`).join('')+'<option disabled value="-1">自訂情境</option>';
+$('scenario').innerHTML=presets.map(([name],i)=>`<option value="${i}">${name}</option>`).join('')+'<option value="-1">自訂情境</option>';
 function which(data){return presets.findIndex(([,u])=>ranges.every(k=>data[k]===(u[k]??defaults[k])))}
 const isOff=data=>Object.keys(noFeedback).every(k=>data[k]===0);
 function presetName(data){
+ if((data===p&&customActive)||(data===ref?.p&&ref.custom))return '自訂情境'+(isOff(data)?'・關閉新增回饋':'');
  if(isOff(data)){
   const namesake=presets.find(([,over])=>ranges.every(k=>k in casDefaults&&k!=='duration'||data[k]===(over[k]??defaults[k])));
   return (namesake?.[0]||'自訂情境')+'・關閉新增回饋'
  }
  return presets[which(data)]?.[0]||'自訂情境'
 }
-function updateTitle(){$('casFlag').textContent=isOff(p)?'新增回饋已關閉':'複雜自適應系統';$('scenario').value=which(p);$('nowScene').textContent=presetName(p)}
+function updateTitle(){
+ const index=which(p);
+ if(index===-1)customActive=true;
+ if(customActive)customDraft={...p};
+ $('casFlag').textContent=isOff(p)?'新增回饋已關閉':'複雜自適應系統';
+ $('scenario').value=String(customActive?-1:index);
+ $('nowScene').textContent=presetName(p);
+ $('customActions').hidden=!customActive
+}
 function updateRange(k){
  const slider=$('r-'+k);slider.value=$('n-'+k).value=p[k];fill(slider);slider.setAttribute('aria-valuetext',p[k]+configs[k].unit)
 }
@@ -1397,8 +1417,8 @@ $('restoreGoal').onclick=()=>{goals={...ideal1915};syncGoals();goalView();msg('�
 function trialPreset(){
  pause();flush();
  const next={...defaults,...presets.at(-1)[1]};
- if(!ref&&ranges.some(k=>p[k]!==next[k]))ref={p:{...p},series:simulation(p,seed,years,false)};
- p=next;year=0;batch=0;exampleMode=false;mode='goals';hidden.clear();$('view').value=mode;side(false);sync();recalc();toggle()
+ if(!ref&&ranges.some(k=>p[k]!==next[k]))ref={p:{...p},custom:customActive,series:simulation(p,seed,years,false)};
+ customActive=false;p=next;year=0;batch=0;exampleMode=false;mode='goals';hidden.clear();$('view').value=mode;side(false);sync();recalc();toggle()
 }
 $('tryGoal').onclick=trialPreset;
 function historyInfo(){
@@ -1806,10 +1826,28 @@ for(const k of ranges){
  $('n-'+k).onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
  document.querySelector('[data-help="'+k+'"]').onclick=()=>popup(label,`<p>${desc}</p><div class="noteBox">第 0 年基準值為 ${defaults[k]}${unit}，第 1 年起的設定值為 ${p[k]}${unit}。</div><small>此設定是模擬假設。除已註明的機率、門檻與年數外，百分比代表相對強度。</small>`)
 }
-$('scenario').onchange=e=>{pause();showIntervention();p={...defaults,...presets[+e.target.value][1]};if(+e.target.value===presets.length-1){mode=$('view').value='goals';hidden.clear()}sync();recalc();side(false)};
+$('scenario').onchange=e=>{
+ const index=Number(e.target.value);
+ if(index!==-1&&!presets[index]){updateTitle();return}
+ pause();showIntervention();
+ customActive=index===-1;
+ if(customActive){
+  p={...(customDraft??p)};
+ }else{
+  p={...defaults,...presets[index][1]};
+  if(index===presets.length-1){mode=$('view').value='goals';hidden.clear()}
+ }
+ sync();recalc();
+ // Keep the parameter drawer open when a phone user starts editing.
+ if(!customActive)side(false)
+};
+$('runCustom').onclick=()=>{
+ pause();flush();side(false);setYear(1);toggle();
+ $('village').scrollIntoView({block:'nearest'})
+};
 $('seed').onchange=e=>{pause();showIntervention();seed=limit(Math.floor(+e.target.value)||2026,1,99999999);sync();recalc(true)};
 $('horizon').onchange=e=>{pause();years=+e.target.value;year=Math.min(year,years);sync();recalc(true)};
-$('defaults').onclick=()=>{pause();p={...defaults};goals={...ideal1915};seed=2026;years=50;year=batch=0;ref=null;$('heatMode').value='use';$('flowMode').value='0';pendingPreview=false;exampleMode=false;focusId=0;autoSwap=!reduced.matches;density=0;$('speed').value=1;$('view').value=mode='goals';hidden.clear();sync();recalc();msg('已還原基準情境與時間軸')};
+$('defaults').onclick=()=>{pause();customActive=false;customDraft=null;p={...defaults};goals={...ideal1915};seed=2026;years=50;year=batch=0;ref=null;$('heatMode').value='use';$('flowMode').value='0';pendingPreview=false;exampleMode=false;focusId=0;autoSwap=!reduced.matches;density=0;$('speed').value=1;$('view').value=mode='goals';hidden.clear();sync();recalc();msg('已還原基準情境與時間軸')};
 function track(id,i){
  const seriesByMember=series.map(r=>{const a=r.agents.find(a=>a[0]===id);return a?{year:r.year,age:a[2],h:a[1],sus:a[12],heardM:a[13],echoM:a[14],eligibleM:a[15],switchedM:a[16],p:100*a[3],use:a[6]?100*a[7]/a[6]:null,heard:a[8]?100*a[9]/a[8]:null}:null}).filter(Boolean);
  const first=seriesByMember[0],last=seriesByMember.at(-1);
@@ -2056,7 +2094,7 @@ function recalc(resetRef=false){
  }
  makeLegend();paint()
 }
-function pin(data){pause();ref={p:{...data},series:simulation(data,seed,years,false)};$('dialog').close();recalc()}
+function pin(data,custom=data===p&&customActive){pause();ref={p:{...data},custom,series:simulation(data,seed,years,false)};$('dialog').close();recalc()}
 $('compare').onclick=()=>{
  flush();const base=ref?.p||defaults;
  const changes=ranges.filter(k=>p[k]!==base[k]);
@@ -2065,7 +2103,10 @@ $('compare').onclick=()=>{
  ${changes.length?`<table><tr><th>參數</th><th>目前</th><th>對照</th></tr>${changes.map(k=>`<tr><td>${configs[k].label}</td><td>${p[k]}${configs[k].unit}</td><td>${base[k]}${configs[k].unit}</td></tr>`).join('')}</table>`:''}
  ${ref?`<h3>第 ${year} 年</h3><div class="tablebox"><table><tr><th>指標</th><th>目前</th><th>對照</th><th>相差</th></tr>${[...views.main,...views.population,'bridge','opening',...views.trans,...views.layers,...views.switches,...views.matched,...views.following,...views.adapt,...views.mobility,...districts,'variant'].map(k=>`<tr><td>${keys[k][0]}</td><td>${fmt(here()[k])}</td><td>${fmt(ref.series[year][k])}</td><td>${delta(here()[k],ref.series[year][k])}</td></tr>`).join('')}</table></div>`:''}
  <div class="actions"><button class="primary" id="keep">${ref?'以目前情境取代對照':'保留目前情境作對照'}</button><button class="outline" id="pinDefault">以基準情境作對照</button>${ref?'<button class="link" id="swap">互換兩組參數</button>':''}</div>`);
- $('keep').onclick=()=>pin(p);$('pinDefault').onclick=()=>pin(defaults);if(ref)$('swap').onclick=()=>{let old=p;p={...ref.p};sync();pin(old)}
+ $('keep').onclick=()=>pin(p);$('pinDefault').onclick=()=>pin(defaults);if(ref)$('swap').onclick=()=>{
+  const old=p,wasCustom=customActive;
+  customActive=!!ref.custom;p={...ref.p};sync();pin(old,wasCustom)
+ }
 };
 Village.draw($('town'));sync();recalc();requestAnimationFrame(animate);
 
@@ -2120,7 +2161,7 @@ function chartPNG(){
  g.drawImage(cv,20,103,w-44,h);g.fillStyle='#65708a';g.font='13px sans-serif';g.fillText(mode==='goals'?`模擬第 ${year} 年　｜　點線目標　能說台語人口 ${fmt(goals.able)}・跨社區雙向台語對話 ${fmt(goals.bridge)}（假設）`:'虛擬人口情境模擬　｜　橫軸為模擬年度，圓點為第 '+year+' 年。',24,h+131);
  c.toBlob(blob=>{if(blob)download('台語模擬_趨勢圖.png',blob);else msg('無法產生圖片')})
 }
-function state(){return {model:'taigi-generations-v1',revision:'2.1',scene:{flowMode:$('flowMode').value,heatMode:$('heatMode').value,batch,autoSwap,focusId,density,exampleMode},baseYear:current.baseYear,languageCensus:current.censusYear,goals,params:p,seed,years,year,mode,reference:ref?.p||null}}
+function state(){return {model:'taigi-generations-v1',revision:'2.1',custom:customActive,referenceCustom:!!ref?.custom,scene:{flowMode:$('flowMode').value,heatMode:$('heatMode').value,batch,autoSwap,focusId,density,exampleMode},baseYear:current.baseYear,languageCensus:current.censusYear,goals,params:p,seed,years,year,mode,reference:ref?.p||null}}
 function loadState(s){
  if(!s||!s.params)throw Error('format');
  const restored=s.goals??ideal1915;
@@ -2142,7 +2183,7 @@ function loadState(s){
  function check(obj){return obj&&ranges.every(k=>Number.isInteger(obj[k])&&obj[k]>=configs[k].min&&obj[k]<=configs[k].max)}
  if(!s||s.model!=='taigi-generations-v1'||!check(s.params)||(s.reference&&!check(s.reference))||!Number.isInteger(s.seed)||s.seed<1||s.seed>99999999||![10,20,30,50,80,100].includes(s.years)||!Number.isInteger(s.year)||s.year<0||s.year>s.years||!Object.hasOwn(views,s.mode))throw Error('format');
  const copy=v=>Object.fromEntries(ranges.map(k=>[k,v[k]]));
- pause();goals={able:restored.able,bridge:restored.bridge};p=copy(s.params);seed=s.seed;years=s.years;year=s.year;
+ pause();customActive=s.custom===true;goals={able:restored.able,bridge:restored.bridge};p=copy(s.params);seed=s.seed;years=s.years;year=s.year;
  const view=s.scene||{};
  $('flowMode').value=['0','1','2','3'].includes(view.flowMode)?view.flowMode:'0';
  $('heatMode').value=['use','norm','variant','form'].includes(view.heatMode)?view.heatMode:'use';
@@ -2151,7 +2192,7 @@ function loadState(s){
  focusId=Number.isInteger(view.focusId)&&view.focusId>0&&view.focusId<5000?view.focusId:0;
  autoSwap=typeof view.autoSwap==='boolean'?view.autoSwap:!reduced.matches;
  exampleMode=view.exampleMode===true;
- ref=s.reference?{p:copy(s.reference)}:null;$('view').value=mode=s.mode;hidden.clear();sync();recalc(true)
+ ref=s.reference?{p:copy(s.reference),custom:s.referenceCustom===true}:null;$('view').value=mode=s.mode;hidden.clear();sync();recalc(true)
 }
 $('file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>100000)throw Error();const state=JSON.parse(await file.text());loadState(state);msg(state.revision==='2.1'?'已載入情境與場景設定':'已載入舊參數，依新版生命歷程與流動規則重新模擬。')}catch{msg('請選用本模擬室匯出的情境 JSON 檔')}finally{e.target.value=''}};
 async function offline(){
@@ -2201,6 +2242,7 @@ $('guide').onclick=()=>{
  flush();popup('台語世代模擬室・模型說明',`<div class="notice">這是探索機制的代理人模型。第 0 年以 2026 年人口結構及 2020 年普查的語言資料推估。第 1 年起模擬不同條件下的變化。復振理想值參照 1915 年戶口調查。</div><button class="link" id="guideBase">查看起點數據、推估方法與限制</button>
  <details><summary>複雜自適應系統的演算法</summary>${casMethod()}</details>
  <h3>復振理想值與介入條件</h3><p>台語在日本時代前期具有通用語功能。以 1915 年常用或副用台語的人口比例 85.3% 作為人口普及的參照，另訂 50% 為跨社區雙向台語對話的假設目標。目標只用於評估。左側「跨社區優先講台語」才會直接改變居民的語言選擇。</p><button class="link" id="guideHistory">檢視史料、計算方法與限制</button>
+ <h3>自訂情境</h3><p>在「模擬參數」選擇「自訂情境」，第一次會沿用目前的參數。拖曳滑桿或直接輸入數值，圖表就會重新計算。按「執行自訂模擬」從第 1 年開始播放，按「回到第 0 年」可查看共同起點。切換到其他情境後再選「自訂情境」，可繼續調整上次的參數。按「重設」會清除這組設定。若要留到下次使用，請在自訂情境下選「匯出資料」中的「儲存情境 JSON」。</p>
  <h3>如何進行一次比較</h3><p>在「情境比較」保留目前設定，調整一個參數，再按「開始模擬」或拖曳時間軸。折線圖畫出完整模擬期，圓點代表選取年度。實線為目前結果，虛線為對照。各組共用第 0 年的居民與對話。參數從第 1 年起影響互動，年末更新口說能力和使用習慣。若調整口說門檻，第 1 年起的分類標準也會改變。</p>
  <p>點選場景中的任一對居民，就能查閱發話紀錄。選「查看個人歷程」可比較個人與同戶成員的歷年變化。紫色代表台語，橘色代表華語。每輪呈現三句對話，人物下方是兩人的年齡，三個色點依序代表每一句的語言。播放鍵控制年度，每兩輪推進一年。「自動換組」讓同一年也能觀察不同居民。點選人物可在場景跟隨同一位居民。切換情境或調整參數時，若在第 0 年會移至第 1 年。</p>
  <details><summary>人口、家庭與互動網絡</summary><p>模型從四個居住區出發，每區 30 戶。起始人口依 2026 年的年齡結構配置，將居民依年齡排序，分為三等份，每戶由各組相同順位者組成。這是用來觀察跨代互動的合成家庭。居民終身沿用相同編號，語言能力與使用習慣逐年累積。家戶人數隨出生、死亡與照顧安排改變。</p>
