@@ -197,18 +197,64 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop,#veil{backgroun
 @media(max-width:760px){.casGrid{grid-template-columns:1fr}.networkSide{border-left:none;border-top:1px solid var(--edge);padding:10px 0 0}#heatmap span,#heatmap button{font-size:.83rem}}
 @media(max-width:445px){.casTitle h2{font-size:1rem}.casActions{flex:1;justify-content:space-between}.casCard{padding:12px}#heatmap span,#heatmap button{font-size:.77rem}.casGrid select{font-size:.79rem}}
 
+
+
+.lifeCard{padding:17px 20px;font-variant-numeric:tabular-nums;container-type:inline-size}
+.lifeHead,.lifeGrid,.lifeTrack,.lifeFlows{min-width:0}
+.lifeHead{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.lifeHead h2,.lifeHead h3{margin:0;line-height:1.4}
+.lifeHead h2{font-size:1.06rem}.lifeHead h3{font-size:.96rem}
+#lifeWhen,#nHomes,#flowExplain,.lifeCard .link{font-size:.82rem}
+#lifeWhen,#nHomes,#flowExplain{color:#5a6680}
+.lifeHead>:last-child{margin-left:auto}
+.lifeHead .selectbox{max-width:100%;min-width:0}
+.lifeHead select{min-width:0;max-width:100%;font-size:.83rem}
+.lifeCard .primary{font-size:.82rem;padding:0 12px;height:34px;white-space:nowrap}
+#countsLife{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:14px 0 16px;padding:10px 0;background:#f5f6fb;border-radius:11px}
+#countsLife div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 6px;font-size:.83rem;color:#545f79;border-right:1px solid #e4e8f1}
+#countsLife div:last-child{border:0}#countsLife strong{font-size:1.1rem;color:#282d47}
+#countsLife div:first-child strong{color:#5841c1}
+.lifeGrid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:20px}
+.lifeFlows{border-left:1px solid #e6e9f2;padding-left:20px}
+#bioLife{font-size:.86rem;line-height:1.62;color:#54607b;margin:12px 0 10px;min-height:4.86em;overflow-wrap:anywhere}
+#bioLife strong{display:block;color:#292e47;font-size:.98rem;margin-bottom:2px}
+#lifeSteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:5px;margin:0 0 9px}
+#lifeSteps button{flex-direction:column;justify-content:center;align-items:center;gap:1px;font-size:.8rem;border-radius:8px;min-height:48px;background:#f1effe;color:#523db5;padding:6px 1px;line-height:1.4}
+#lifeSteps button span{font-size:.72rem;white-space:nowrap}
+#lifeSteps button:hover,#lifeSteps button[aria-pressed=true]{background:#5e44cd;color:white}
+.phasesHead{margin-top:13px;border-top:1px solid #e8ebf3;padding-top:11px}
+#phasesBar{display:flex;gap:0;height:10px;margin:10px 0 7px;overflow:hidden;border-radius:6px;background:#f2f4f8}
+#phaseText,#flowTotals{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;font-size:.78rem;color:#47526d}
+#phaseText i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+#matrixLife{display:grid;grid-template-columns:1.05fr repeat(4,minmax(0,1fr));grid-template-rows:22px repeat(4,34px);align-items:stretch;gap:4px;margin:10px 0}
+#matrixLife span,#matrixLife button{display:flex;justify-content:center;align-items:center;font-size:.8rem}
+#matrixLife span{color:#53617e;white-space:nowrap}#matrixLife button{border-radius:7px;font-size:.9rem;min-width:0;padding:0}
+#matrixLife button:enabled:hover{outline:2px solid #41319c;outline-offset:1px}#matrixLife button:disabled{opacity:.72}
+#flowTotals b{color:#006f64;font-size:.86rem}
+#flowExplain{display:block;margin-top:6px;line-height:1.55}
+@container(max-width:820px){.lifeGrid{gap:13px}.lifeFlows{padding-left:13px}.lifeHead{gap:6px}#countsLife div{flex-direction:column}}
+@container(max-width:675px){.lifeGrid{grid-template-columns:minmax(0,1fr)}.lifeFlows{border-left:0;border-top:1px solid #e6e9f2;padding:14px 0 0}#bioLife{min-height:0}.lifeHead h2{font-size:1rem}}
+@container(max-width:420px){#countsLife div{font-size:.73rem}#countsLife strong{font-size:.97rem}.lifeHead h2{width:100%}#lifeSteps{grid-template-columns:repeat(3,1fr)}#fullLife{flex:1 0 100%}#matrixLife span{font-size:.71rem}}
+@media(max-width:650px){.lifeCard{padding:13px}}
+
+
+.bioWrap{display:flex;align-items:center;gap:11px}
+#portrait{flex:0 0 auto;width:62px;height:auto;background:#f1f3fa;image-rendering:pixelated;border-radius:14px}
+#bioLife{flex:1;min-width:0}
+#bioLife small{display:block;font-size:.79rem;font-weight:500;color:#51548b}
+@container(max-width:420px){.bioWrap{margin:11px 0}#portrait{width:48px}.bioWrap{gap:7px}}
 </style>
 </head>
 <body><script id="settings">window.OFFLINE_MODE=true;</script>
 <header>
  <div class="head">
   <div class="brand"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#14b498" d="M22 14h15a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-1v5l-7-5h-7a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6Z"/><path fill="#6046df" stroke="white" stroke-width="2" d="M9 2h17a8 8 0 0 1 8 8v11a8 8 0 0 1-8 8H16l-9 7v-7a8 8 0 0 1-6-8V10a8 8 0 0 1 8-8Z"/><path stroke="white" stroke-width="2.7" stroke-linecap="round" d="M10 14v4m5-8v12m5-10v8m5-6v3"/></svg>
-  <h1>台語世代模擬室</h1><span class="subtitle">複雜自適應系統 2.0</span></div>
+  <h1>台語世代模擬室</h1><span class="subtitle">複雜自適應系統 2.1</span></div>
   <nav>
    <button id="guide" class="ghost"><i data-i="book"></i><span>模型說明</span></button>
    <button id="compare" class="outline"><i data-i="compare"></i><span>情境比較</span></button>
    <div class="dl"><button id="export" class="dark" aria-expanded="false"><i data-i="download"></i><span>匯出資料</span><i data-i="down"></i></button>
-   <div id="menu" hidden><button data-action="years">年度統計 CSV</button><button data-action="baseline">現況起點與推估 CSV</button><button data-action="cells">社區與場域 CSV</button><button data-action="agents">本年度個體 CSV</button><button data-action="pairs">目前畫面對話 CSV</button><button data-action="allPairs">當年完整三句對話 CSV</button><button data-action="chart">趨勢圖 PNG</button><hr><button data-action="save">儲存情境 JSON</button><button data-action="load">載入情境 JSON</button><button data-action="offline">下載離線版 HTML</button></div></div>
+   <div id="menu" hidden><button data-action="years">年度統計 CSV</button><button data-action="baseline">現況起點與推估 CSV</button><button data-action="events">居民生命事件 CSV</button><button data-action="flows">四社區流向 CSV</button><button data-action="cells">社區與場域 CSV</button><button data-action="agents">本年度個體 CSV</button><button data-action="pairs">目前畫面對話 CSV</button><button data-action="allPairs">當年完整三句對話 CSV</button><button data-action="chart">趨勢圖 PNG</button><hr><button data-action="save">儲存情境 JSON</button><button data-action="load">載入情境 JSON</button><button data-action="offline">下載離線版 HTML</button></div></div>
    <input type="file" id="file" accept=".json,application/json" hidden>
   </nav>
  </div>
@@ -244,7 +290,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop,#veil{backgroun
   </section>
   <section class="card scene" aria-label="社群互動動畫">
    <div class="sceneHead">
-    <h2><span class="live"></span>社群互動<span class="population">360 位虛擬居民・120 戶</span></h2>
+    <h2><span class="live"></span>社群互動<span id="nPeople" class="population">360 位虛擬居民・120 戶</span></h2>
     <div class="key"><small class="inspect">點選人物可跟隨居民</small><span><b class="dot" style="--c:#6649df"></b>台語</span><span><b class="dot" style="--c:#ed8441"></b>華語</span><em></em><button class="icononly" id="changePairs" title="換下一批當年對話" aria-label="換下一批當年對話"><i data-i="shuffle"></i></button><button class="icononly" id="fullscreen" title="放大場景" aria-label="放大場景"><i data-i="expand"></i></button></div>
    </div>
    <div id="villageScroll">
@@ -274,6 +320,25 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop,#veil{backgroun
   </section>
   <div id="compared" hidden></div>
   <div id="stats" aria-label="模擬結果"></div>
+  <section class="card lifeCard" aria-labelledby="lifeHeading">
+    <div class="lifeHead"><h2 id="lifeHeading">居民的一生與四社區往來</h2><span id="lifeWhen"></span><button class="link" id="eventsBtn">本年事件與名單 ›</button></div>
+    <div id="countsLife" aria-label="本年人口變化"></div>
+    <div class="lifeGrid">
+      <div class="lifeTrack">
+        <div class="lifeHead"><h3>居民歷程</h3><div class="selectbox"><select id="whoLife" aria-label="選擇追蹤的居民"></select></div><button class="primary" type="button" id="fullLife">追蹤一生（100 年）</button></div>
+        <div class="bioWrap"><canvas id="portrait" width="36" height="38" aria-hidden="true"></canvas><div id="bioLife"></div></div>
+        <div id="lifeSteps" aria-label="跳至人物的重要年份"></div>
+        <div class="lifeHead"><button class="link" id="bioDetails">個人語言與家庭 ›</button><button class="link" id="stopLife">取消跟隨</button></div>
+        <div class="lifeHead phasesHead"><h3>各階段人數</h3><span id="nHomes"></span><button class="link" id="popPlot">人口趨勢 ›</button></div>
+        <div id="phasesBar"></div><div id="phaseText"></div>
+      </div>
+      <div class="lifeFlows">
+        <div class="lifeHead"><h3>社區流向</h3><div class="selectbox"><select id="flowMode" aria-label="流動類別"><option value="0">社區活動</option><option value="1">就學</option><option value="2">就業</option><option value="3">遷居</option></select></div><button id="flowChart" class="link">歷年比率 ›</button></div>
+        <div id="matrixLife"></div>
+        <div id="flowTotals"></div><small id="flowExplain"></small>
+      </div>
+    </div>
+  </section>
   <section class="card ageCard" aria-label="年齡階層與華語順應">
    <div class="byAge">
     <div class="revHead"><h2>各年齡層台語發話率</h2><button id="seeLayers" class="link">歷年曲線</button></div>
@@ -291,14 +356,14 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop,#veil{backgroun
   <section class="card casCard" id="casCard" aria-label="複雜自適應系統的回饋">
     <div class="revHead casTitle">
      <h2>複雜自適應系統 <span id="casYear"></span></h2>
-     <div class="casActions"><button class="link" id="casHelp">回饋機制 <i data-i="info"></i></button><button id="casCompare" class="outline">與舊版比較</button></div>
+     <div class="casActions"><button class="link" id="casHelp">回饋機制 <i data-i="info"></i></button><button id="casCompare" class="outline">比較關閉回饋</button></div>
     </div>
     <div class="casGrid">
      <div>
       <div class="revHead"><h3>社區與場域</h3>
        <div class="selectbox"><select id="heatMode" aria-label="選擇社區與場域指標"><option value="use">當年台語發話率</option><option value="norm">年末台語慣例</option><option value="variant">當年變體 B 比率</option><option value="form">年末變體 B 慣例</option></select></div>
       </div>
-      <div id="heatmap"></div><div class="ageFoot"><span>點選色塊可查看年度變化</span><button id="seeDistricts" class="link">四區趨勢</button></div>
+      <div id="heatmap"></div><div class="ageFoot"><span>依實際活動地統計，點色塊看趨勢</span><button id="seeDistricts" class="link">依居住地看趨勢</button></div>
      </div>
      <div class="networkSide">
       <div class="revHead"><h3>互動網絡</h3><button id="seeAdapt" class="link">歷年曲線</button></div>
@@ -315,7 +380,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop,#veil{backgroun
   </section>
   <div class="charts">
     <section class="card trends">
-     <div class="charthead"><h2>歷年變化</h2><div class="selectbox"><select id="view" aria-label="趨勢圖指標"><option value="goals" selected>通用語復振</option><option value="population">主要使用台語人口</option><option value="main">發話與能力</option><option value="layers">七個年齡層</option><option value="switches">年長者改講華語</option><option value="matched">同組對話比較</option><option value="following">華語順應</option><option value="ages">兒少、成人與長者</option><option value="trans">家庭傳承</option><option value="places">各場域</option><option value="forms">台語變體</option><option value="adapt">互動網絡</option><option value="districts">四社區發話率</option></select></div></div>
+     <div class="charthead"><h2>歷年變化</h2><div class="selectbox"><select id="view" aria-label="趨勢圖指標"><option value="goals" selected>通用語復振</option><option value="headcount">人口與成長階段</option><option value="turnover">出生與死亡人數</option><option value="mobility">跨區活動與遷居</option><option value="population">主要使用台語人口</option><option value="main">發話與能力</option><option value="layers">七個年齡層</option><option value="switches">年長者改講華語</option><option value="matched">同組對話比較</option><option value="following">華語順應</option><option value="ages">兒少、成人與長者</option><option value="trans">家庭傳承</option><option value="places">各場域</option><option value="forms">台語變體</option><option value="adapt">互動網絡</option><option value="districts">四社區發話率</option></select></div></div>
      <div id="legend"></div>
      <div id="chartWrap"><canvas id="plot" aria-label="各年度折線圖，拖曳或使用左右鍵選擇年度" tabindex="0"></canvas><div id="tip" hidden></div></div>
      <div id="extra" hidden></div>
@@ -330,7 +395,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop,#veil{backgroun
 </main>
 <dialog id="dialog"><div class="dhead"><h2 id="title"></h2><button class="icononly" id="close" aria-label="關閉"><i data-i="x"></i></button></div><div id="content"></div></dialog>
 <div id="status" role="status" hidden></div>
-<script>/* 台語世代模擬室 2.0 — multiscale complex adaptive system; discrete events, adaptive ties, local norms
+<script>/* 台語世代模擬室 2.1 — multiscale complex adaptive system; discrete events, adaptive ties, local norms
  * No DOM dependencies. simulation(p, seed, years) is deterministic.
  * The age margins initialize speakers. The 1915 ratio is a benchmark only. Other numbers are
  * transparent hypotheses for experiments, not fitted estimates. */
@@ -344,10 +409,11 @@ const sum=a=>a.reduce((x,y)=>x+y,0);
 const population1915=sum(census1915.population),main1915=sum(census1915.primary),extra1915=sum(census1915.additional);
 const ideal1915=Object.freeze({able:Math.round(1000*(main1915+extra1915)/population1915)/10,bridge:50});
 const meets=(r,goals=ideal1915)=>r.able>=goals.able && r.bridge!=null && r.bridge>=goals.bridge;
-// Setting these four gains to zero recovers the 1.4 kernel with its original random streams.
+// Ablate just the four feedback effects. Both conditions retain the same population dynamics.
 const noFeedback=Object.freeze({memory:0,network:0,normGain:0,formGain:0});
 const casDefaults=Object.freeze({memory:55,network:48,normGain:42,normSpeed:35,turning:18,formGain:45,duration:0});
-const defaults={...casDefaults,ageBias:55,mandarin:55,downward:65,link:0,home:43,grand:40,reply:32,school:18,peer:20,local:47,work:23,cross:25,policy:35,delay:3,revive:20,adult:10,media:22,pressure:55,accom:55,loss:3,variant:50,innovation:1,threshold:60};
+const lifeDefaults=Object.freeze({birth:100,mortality:100,move:2,studyAway:20,jobAway:35});
+const defaults={...casDefaults,...lifeDefaults,ageBias:55,mandarin:55,downward:65,link:0,home:43,grand:40,reply:32,school:18,peer:20,local:47,work:23,cross:25,policy:35,delay:3,revive:20,adult:10,media:22,pressure:55,accom:55,loss:3,variant:50,innovation:1,threshold:60};
 const temporary=['policy','revive','adult','media'];
 function settingsFor(params,y){
  if(!y)return defaults;
@@ -444,13 +510,147 @@ function probability(a,b,q,context,previous,priorOwn=-1){
    +ageTerm-accommodation+inertia;
  return Math.pow(a.p,.65)*sigmoid(logit)
 }
-// One 27-bit record for each complete conversation. Codes are results of the
-// original three draws. No simulated speech or feedback is generated by the view.
-function encodeEvent(i,j,d,x,z,w,teach){
- return i|(j<<9)|(d<<18)|(x<<20)|(z<<22)|(w<<24)|(+teach<<26)
+// Ministry of the Interior, 2025 national life table for both sexes, ages 0–84.
+// The final 85+ row is open-ended. Fit a rising hazard to e85=7.03 rather
+// than treating the entire age interval as a one-year risk of 1.
+const lifeQ=[0.00443,0.00033,0.0002,0.00013,0.0001,0.0001,0.00011,0.00011,0.00011,0.00009,0.00008,0.00008,0.0001,0.00013,0.00017,0.00023,0.00029,0.00034,0.00038,0.00041,0.00044,0.00047,0.00048,0.00049,0.00049,0.00049,0.0005,0.00051,0.00053,0.00056,0.0006,0.00064,0.00069,0.00074,0.0008,0.00087,0.00094,0.00103,0.00113,0.00124,0.00136,0.00151,0.00167,0.00186,0.00207,0.0023,0.00254,0.00279,0.00306,0.00333,0.00362,0.00392,0.00424,0.00458,0.00493,0.0053,0.00569,0.00611,0.00657,0.00706,0.00758,0.00808,0.00859,0.00912,0.0097,0.01037,0.01115,0.01206,0.01312,0.01431,0.01563,0.01708,0.01865,0.02035,0.02218,0.02414,0.02622,0.02847,0.03091,0.03355,0.03642,0.03953,0.04289,0.04654,0.05048];
+function tail(g){
+ const q=lifeQ.slice();
+ let expected=0,s=1;
+ for(let a=85;a<=110;a++){
+  const x=a===110?1:1-(1-q[84])**Math.exp(g*(a-84));
+  q.push(x);expected+=s*(1-x/2);s*=1-x
+ }
+ return {q,expected,g}
+}
+const tailFit=(()=>{
+ let lo=0,hi=1;
+ for(let i=0;i<48;i++){
+  const g=(lo+hi)/2;if(tail(g).expected>7.03)lo=g;else hi=g
+ }
+ return tail((lo+hi)/2)
+})();
+const risk=(age,scale)=>age>=110?1:clamp(tailFit.q[age]*scale);
+const lifeLabels=['幼兒・聆聽','學齡前','就學','就業','退休'];
+const phase=age=>age<3?0:age<6?1:age<18?2:age<65?3:4;
+function prepare(a,zone,caregiver=0){
+ a.zone=zone;a.caregiver=caregiver;a.memory=new Map();a.prior=[[],[],[],[]];return a
+}
+function shiftZone(home,probability,u,v){
+ return u<probability?(home+1+Math.floor(3*v))%4:home
+}
+const emptyLife=()=>({births:[],deaths:[],enrolled:[],hired:[],retired:[],moved:[],fostered:[]});
+function yearBoundary(prev,y,seed,q,idState){
+ const life=emptyLife();
+ if(!y){for(const a of prev)a.from=a.zone;return {people:prev,life}}
+ const mortality=random(seed^Math.imul(y,0x307badb7)),birth=random(seed^Math.imul(y,0x447fd3b1)),
+       movement=random(seed^Math.imul(y,0x15a0dc35)),care=random(seed^Math.imul(y,0x65373619));
+ const people=[],adults=[],fertile=[],adultHomes=new Set(),relocation=new Map(),gone=new Set();
+ for(const a of prev){
+  if(mortality()<risk(a.age,q.mortality)){
+   life.deaths.push({id:a.id,age:a.age,h:a.h+1,zone:a.zone+1});
+   gone.add(a.id);continue
+  }
+  a.from=a.zone;
+  a.age++;
+  if(a.age===6)life.enrolled.push(a.id);
+  if(a.age===18)life.hired.push(a.id);
+  if(a.age===65)life.retired.push(a.id);
+  if(a.age>=18){adults.push(a);adultHomes.add(a.h);if(a.age<50)fertile.push(a)}
+  if(!relocation.has(a.h))relocation.set(a.h,shiftZone(a.zone,q.move,movement(),movement()));
+  a.zone=relocation.get(a.h);
+  people.push(a)
+ }
+ // The model records residents only for years in which they are alive.
+ // Remove both directions of a defunct edge, including last year's weighted tickets.
+ const reassigned=new Map();
+ for(const a of people){
+  for(const id of gone)a.memory.delete(id);
+  if(gone.size)for(let k=0;k<4;k++)a.prior[k]=a.prior[k].filter(id=>!gone.has(id));
+  if(a.age<18&&!adultHomes.has(a.h)&&adults.length){
+   if(!reassigned.has(a.h)){
+    const near=adults.filter(b=>b.zone===a.zone),pool=near.length?near:adults;
+    reassigned.set(a.h,pool[Math.floor(care()*pool.length)])
+   }
+   const guardian=reassigned.get(a.h);
+   a.h=guardian.h;a.zone=guardian.zone;life.fostered.push(a.id)
+  }
+  if(a.from!==a.zone)life.moved.push(a.id)
+ }
+ // The annual birth target is based on the preceding population, independently of
+ // the number of deaths. Eligible caregivers are a synthetic allocation device.
+ const birthProb=fertile.length?Math.min(1,.00462*q.birth*prev.length/fertile.length):0;
+ for(const parent of fertile)if(birth()<birthProb){
+  const id=++idState.last,draw=random(seed^Math.imul(id,0x63f1b5d5));
+  const newborn=prepare(person(id,parent.h,0,0,draw),parent.zone,parent.id);
+  newborn.from=-1;people.push(newborn);life.births.push(id);
+ }
+ return {people,life}
+}
+// A school or workplace is stable while the resident's role and home district persist.
+// Four community outings are drawn separately. Residents must be co-present to meet.
+const locations=()=>Array.from({length:4},()=>[]);
+function geography(people,seed,y,q){
+ const households=new Map(),byId=new Map(),active=[],school=locations(),work=locations(),teachers=locations();
+ const outings=Array.from({length:4},locations);
+ const flows=Array.from({length:4},()=>Array(16).fill(0)),numbers=[0,0,0,0],phases=[0,0,0,0,0];
+ const seats=Array.from({length:4},()=>[0,0,0,0,0]);
+ const visits=random(seed^Math.imul(y+1,0x32dbf41b));
+ for(let i=0;i<people.length;i++){
+  const a=people[i],c=a.zone,age=a.age;
+  byId.set(a.id,i);
+  if(!households.has(a.h))households.set(a.h,[]);
+  households.get(a.h).push(i);
+  numbers[c]++;phases[phase(age)]++;seats[c][phase(age)]++;
+  a.study=a.job=-1;a.visits=[-1,-1,-1,-1];a.next=[[],[],[],[]];
+  if(a.from>=0&&c!==a.from)flows[3][4*a.from+c]++;
+  if(age>=3){
+   active.push(i);
+   for(let k=0;k<4;k++){
+    const target=shiftZone(c,q.cross,visits(),visits());
+    a.visits[k]=target;outings[k][target].push(i);flows[0][4*c+target]++
+   }
+  }
+  if(age>=6&&age<65){
+   const isSchool=age<18,select=random(seed^Math.imul(a.id,0xab4ed913)^Math.imul(c+1,0x1b73e5b1)^(isSchool?0x5188f:0x6be99));
+   const dest=shiftZone(c,isSchool?q.studyAway:q.jobAway,select(),select());
+   if(isSchool){a.study=dest;school[dest].push(i);flows[1][4*c+dest]++}
+   else{
+    a.job=dest;work[dest].push(i);flows[2][4*c+dest]++;
+    if(age>=25&&age<60)teachers[dest].push(i)
+   }
+  }
+ }
+ for(const members of households.values())members.sort((i,j)=>people[i].age-people[j].age);
+ return {households,byId,active,school,work,teachers,outings,flows,numbers,phases,seats}
+}
+function familyChoice(a,kin,people,grand,roll,u){
+ if(!kin.length)return -1;
+ if(kin.length===1)return kin[0];
+ const extended=[],direct=[],other=[];
+ for(const j of kin){
+  const b=people[j],gap=Math.abs(a.age-b.age);
+  if(Math.min(a.age,b.age)<18&&gap>=40)extended.push(j);
+  else if(Math.min(a.age,b.age)<18&&Math.max(a.age,b.age)>=18)direct.push(j);
+  else other.push(j)
+ }
+ let pool=kin;
+ if(extended.length&&extended.length<kin.length){
+  pool=roll<grand?extended:direct.concat(other)
+ }else if(direct.length&&other.length&&!extended.length)pool=roll<.72?direct:other;
+ return pool[Math.floor(u*pool.length)]
+}
+
+
+// Use exactly representable integers with room for two 16-bit resident indices.
+// No old 511-index ceiling. The annual data snapshot maps indices to unique IDs.
+function encodeEvent(i,j,d,x,z,w,teach,area){
+ if(i>=65536||j>=65536)throw Error('population exceeds event format');
+ return i+65536*j+4294967296*(d|(x<<2)|(z<<4)|(w<<6)|(+teach<<8)|(area<<9))
 }
 function decodeEvent(v){
- return {i:v&511,j:(v>>>9)&511,d:(v>>>18)&3,x:(v>>>20)&3,z:(v>>>22)&3,w:(v>>>24)&3,teach:!!(v&(1<<26))}
+ const flags=Math.floor(v/4294967296);
+ return {i:v&65535,j:(v>>>16)&65535,d:flags&3,x:(flags>>>2)&3,z:(flags>>>4)&3,w:(flags>>>6)&3,teach:!!(flags&256),area:(flags>>>9)&3}
 }
 function contextFor(a,b,d,teaching,q,pol){
  const childPair=a.age<18||b.age<18;
@@ -459,37 +659,38 @@ function contextFor(a,b,d,teaching,q,pol){
  else if(d===1)context=teaching?1.25+2*q.school:-1.1+2.7*q.peer;
  else if(d===2)context=-.95+1.9*q.local+1.15*q.revive;
  else context=-1.1+2.1*q.work;
- if((d===2||d===3)&&a.age>=6&&b.age>=6&&Math.floor(a.h/30)!==Math.floor(b.h/30))context+=1.8*q.link;
+ if((d===2||d===3)&&a.age>=6&&b.age>=6&&a.zone!==b.zone)context+=1.8*q.link;
  return context+pol*(d===0?.35:1.05);
 }
 function stageFor(people,events,q,pol,seed,y,examples,otherExamples){
- const tape=Uint32Array.from(events),order=Uint16Array.from(events,(_,i)=>i);
+ const tape=Float64Array.from(events),order=Uint32Array.from(events,(_,i)=>i);
  // The view's shuffle is independent from both the social and learning draws.
  let h=(seed^Math.imul(y+1,0x5e7c415b))>>>0;
- for(const e of events)h=Math.imul(h^e,0x01000193)>>>0;
+ for(const e of events)h=Math.imul(h^e^Math.floor(e/4294967296),0x01000193)>>>0;
  const u=random(h);
  for(let i=order.length-1;i>0;i--){const j=Math.floor(u()*(i+1)),k=order[j];order[j]=order[i];order[i]=k}
  const cases=examples.length?examples:otherExamples;
- const example=cases.length?cases[Math.floor(random((seed^0xa511e9b3^y)>>>0)()*cases.length)]:-1;
+ const demo=y===0?examples.find(i=>{const e=decodeEvent(tape[i]);return people[e.i].id===159&&people[e.j].id===157}):undefined;
+ const example=demo!==undefined?demo:cases.length?cases[Math.floor(random((seed^0xa511e9b3^y)>>>0)()*cases.length)]:-1;
  return {tape,order,q,pol,style:people.map(a=>a.style),example}
 }
 function personSnapshot(r,i){
  const row=r.agents[i];
- return {id:row[0],h:row[1]-1,age:row[2],p:row[3],hb:row[4],v:row[5],n:row[6],said:row[7],susceptibility:row[12],style:r.stage.style[i]}
+ return {id:row[0],h:row[1]-1,zone:row[20]-1,age:row[2],p:row[3],hb:row[4],v:row[5],n:row[6],said:row[7],susceptibility:row[12],style:r.stage.style[i]}
 }
-// Community norms store the actual usage of speakers from that community in each domain.
+// Area norms follow the place of an exchange, not the registration of a visitor.
 // Ties are directed: hearing the other participant, not one's own use, updates the trace.
-const cell=(a,d)=>4*Math.floor(a.h/30)+d;
+const cell=(a,d,area=a.zone)=>4*area+d;
 const casShift=(q,memory,norm)=>1.2*q.memory*memory+(norm==null?0:1.5*q.normGain*Math.tanh(4*(norm-q.turning)));
 const trace=(prior,heard)=>.6*prior+.4*(2*heard-1);
 const asPercent=v=>v==null?null:100*v;
 function viewEvent(r,event){
  const {tape,q,pol}=r.stage;
- const {i,j,d,x,z,w,teach}=decodeEvent(tape[event]),a=personSnapshot(r,i),b=personSnapshot(r,j);
+ const {i,j,d,x,z,w,teach,area}=decodeEvent(tape[event]),a=personSnapshot(r,i),b=personSnapshot(r,j);
  const ctx=contextFor(a,b,d,teach,q,pol),own=+(x>0);
- const profile=(a,code,chance)=>({chance:100*chance,susceptibility:a.susceptibility,id:a.id,h:a.h+1,age:a.age,p:a.p*100,hb:a.hb*100,v:a.v*100,n:a.n,t:a.said,code});
+ const profile=(a,code,chance)=>({chance:100*chance,susceptibility:a.susceptibility,id:a.id,h:a.h+1,zone:a.zone+1,age:a.age,p:a.p*100,hb:a.hb*100,v:a.v*100,n:a.n,t:a.said,code});
  const {beforeA,beforeB,route}=r.stage;
- const ma=beforeA[event],mb=beforeB[event],na=r.normIn[cell(a,d)],nb=r.normIn[cell(b,d)];
+ const ma=beforeA[event],mb=beforeB[event],na=r.normIn[cell(a,d,area)],nb=r.normIn[cell(b,d,area)];
  const ca=ctx+(r.year?casShift(q,ma,na):0),cb=ctx+(r.year?casShift(q,mb,nb):0);
  const first=profile(a,x,probability(a,b,q,ca,-1));
  const reply=profile(b,z,probability(b,a,q,cb,own));
@@ -499,16 +700,17 @@ function viewEvent(r,event){
  const adapt={ma,mb,nextA:trace(ma,+(z>0)),nextB:trace(mb,(own+ +(w>0))/2),
    na:asPercent(na),nb:asPercent(nb),route:route[event],
    unshifted:100*probability(a,b,q,ctx,-1),baseReply:100*probability(b,a,q,ctx,own)};
- return Object.assign([first,reply,last],{d,event,teach,adapt});
+ return Object.assign([first,reply,last],{d,event,teach,adapt,area:area+1});
 }
 // Screen capacity is a property of the illustration. Take a moving window of
 // ten recorded events, omitting duplicate residents and crowded placements.
 // Optional even allocation is a display preference, never a model input.
 function sceneFor(r,round=0,perPlace=0,focus=0,example=false){
  const {tape,order}=r.stage,n=order.length,chosen=[],seen=new Set(),counts=[0,0,0,0];
+ if(!n)return [];
  const limit=perPlace||3,offset=(round*10)%n;
  function include(k){
-  const e=tape[k],d=(e>>>18)&3,i=e&511,j=(e>>>9)&511;
+  const {i,j,d}=decodeEvent(tape[k]);
   if(counts[d]>=limit||seen.has(i)||seen.has(j))return false;
   counts[d]++;seen.add(i);seen.add(j);chosen.push(viewEvent(r,k));return true
  }
@@ -517,14 +719,14 @@ function sceneFor(r,round=0,perPlace=0,focus=0,example=false){
   const a=r.agents.findIndex(row=>row[0]===focus);
   if(a>=0){
    const possible=[];
-   for(const k of order){const e=tape[k];if((e&511)===a||((e>>>9)&511)===a)possible.push(k)}
+   for(const k of order){const e=tape[k];if((e&65535)===a||((e>>>16)&65535)===a)possible.push(k)}
    if(possible.length)include(possible[round%possible.length])
   }
  }
  // First overview shows the four locations if they have recorded conversations.
  if(round===0&&!perPlace){
   for(const k of order){
-   if(!counts[(tape[k]>>>18)&3])include(k);
+   if(!counts[decodeEvent(tape[k]).d])include(k);
    if(counts.every(Boolean))break
   }
  }
@@ -546,43 +748,37 @@ function sceneFor(r,round=0,perPlace=0,focus=0,example=false){
  return chosen
 }
 function simulation(params,seed=2026,years=50,samples=true){
- const intervention={...defaults,...params},people=population(),out=[];
+ const intervention={...defaults,...params},out=[];
+ let people=population().map(a=>prepare(a,Math.floor(a.h/30)));
  const normalized=par=>Object.fromEntries(Object.entries(par).map(([k,v])=>[k,v/100]));
  const base=normalized(defaults);
- // Ageing reuses array slots. Both directions of remembered interactions are cleared at turnover.
- const N=people.length,mem=new Float64Array(N*N),last=new Uint16Array(N*N);
  const decay=Array.from({length:years+1},(_,i)=>.8**i);
- // Prior-year contact tickets for peers, teachers, community and workplace.
- // Separate the two school pools, store adults as possible teachers for the student only.
- let ties=Array.from({length:N*4},()=>[]);
+ const idState={last:360};
  let norms=Array(16).fill(null),forms=Array(16).fill(null);
  const zeros=()=>Array(16).fill(0);
- let serial=360;
+
  for(let y=0;y<=years;y++){
   const effectiveSeed=y===0?202611:seed;
   const third=random((effectiveSeed^Math.imul(y+1,0x122817c9))>>>0);
   const rng=random((effectiveSeed^Math.imul(y+1,0x9e3779b1))>>>0);
   const q=y===0?base:normalized(settingsFor(intervention,y));
   const chooser=random((effectiveSeed^Math.imul(y+1,0x21e3f0cd))>>>0);
-  const nextTies=Array.from({length:N*4},()=>[]);
+  const boundary=yearBoundary(people,y,effectiveSeed,q,idState);
+  people=boundary.people;const life=boundary.life;
+  const {households,byId,active,school,work,teachers,outings,flows,numbers,phases,seats}=geography(people,effectiveSeed,y,q);
+  const zoneN=[0,0,0,0],zoneT=[0,0,0,0];
+  const N=people.length;
+  let area=0;
   const cellN=zeros(),cellT=zeros(),cellB=zeros(),beforeA=[],beforeB=[],route=[];
   const shifts=norms.map(n=>y?casShift(q,0,n):0);
   const formShift=forms.map(n=>y&&n!=null?q.formGain*(2*n-1):0);
   let nonKin=0,repeatN=0,routedN=0,alignedN=0,triples=0,path=0;
   const gain=y?1.2*q.memory:0;
   const pol=y===0?base.policy:base.policy+(q.policy-base.policy)*(intervention.delay===0?1:Math.min(1,y/intervention.delay));
-  const schools=[],workers=[],teachers=[],hoods=[[],[],[],[]],active=[];
-  for(let i=0;i<360;i++){
-   const a=people[i],age=a.age;
-   a.band=ageGroup(age);a.contacts=a.familiar=a.routed=0;
+  for(const a of people){
+   a.band=ageGroup(a.age);a.contacts=a.familiar=a.routed=0;
    a.hearM=a.followM=a.olderN=a.switchM=0;
    a.n=a.said=a.heard=a.got=a.bGot=a.bSaid=0;
-   if(age>=3){
-    active.push(i); hoods[Math.floor(a.h/30)].push(i);
-    if(age<18)schools.push(i);
-    else if(age<65)workers.push(i);
-    if(age>=25&&age<60)teachers.push(i);
-   }
   }
   const den=[0,0,0,0],num=[0,0,0,0], events=[],otherExamples=[];
   let bTotal=0,childN=0,childT=0,oldN=0,oldT=0,adultN=0,adultT=0,
@@ -594,14 +790,14 @@ function simulation(params,seed=2026,years=50,samples=true){
   // Same speakers, initial language, year and context. Only vary the younger partner's reply.
   let matchedN=0,expectedM=0,expectedT=0;
 
-  function between(a,b,d){return (d===2||d===3)&&a.age>=6&&b.age>=6&&Math.floor(a.h/30)!==Math.floor(b.h/30)}
+  function between(a,b,d){return (d===2||d===3)&&a.age>=6&&b.age>=6&&a.zone!==b.zone}
   function utter(a,b,d,previous,prob,draw,form){
    if(a.age<3)return -1;
    const minor=a.age<18;
    const t=+(draw<prob);
-   const g=cell(a,d),v0=a.v+q.innovation*(1-a.v);
+   const g=cell(a,d,area),v0=a.v+q.innovation*(1-a.v);
    const v=t && (form<clamp(v0+v0*(1-v0)*formShift[g]));
-   cellN[g]++;cellT[g]+=t;cellB[g]+=+v;
+   cellN[g]++;cellT[g]+=t;cellB[g]+=+v;zoneN[a.zone]++;zoneT[a.zone]+=t;
    const code=t?(v?2:1):0;
    a.n++;a.said+=t;a.bSaid+=+v;b.heard++;b.got+=t;b.bGot+=+v;
    if(a.band>=0){ageN[a.band]++;ageT[a.band]+=t}
@@ -616,12 +812,14 @@ function simulation(params,seed=2026,years=50,samples=true){
    if(d===0&&a.age>=18&&b.age>=6&&b.age<18){parentN++;parentT+=t}
    return code;
   }
-  function talk(i,j,d,teach=false){
+  function talk(i,j,d,place,teach=false){
+   if(i<0||j<0||i===j)return;
+   area=place;
    const a=people[i],b=people[j];
    const common=contextFor(a,b,d,teach,q,pol);
-   const ij=i*N+j,ji=j*N+i,fade=last[ij]?decay[y+1-last[ij]]:0;
-   const ma=mem[ij]*fade,mb=mem[ji]*fade;
-   const ctx=common+(gain*ma+shifts[cell(a,d)]),replyCtx=common+(gain*mb+shifts[cell(b,d)]);
+   const prior=a.memory.get(b.id),other=b.memory.get(a.id);
+   const ma=prior?prior.m*decay[y-prior.y]:0,mb=other?other.m*decay[y-other.y]:0;
+   const ctx=common+(gain*ma+shifts[cell(a,d,area)]),replyCtx=common+(gain*mb+shifts[cell(b,d,area)]);
    const x=utter(a,b,d,-1,probability(a,b,q,ctx,-1),rng(),rng());
    const z=utter(b,a,d,+(x>0),probability(b,a,q,replyCtx,+(x>0)),rng(),rng());
    // A silent listener has no reply. The initiator cannot accommodate a nonexistent turn.
@@ -642,8 +840,8 @@ function simulation(params,seed=2026,years=50,samples=true){
    if(d===1&&a.age>=18&&b.age<18&&x>0)back++;
    if(x>=0&&z>=0){
     // Commit at conversation boundaries, so both third-turn counterfactuals use identical history.
-    mem[ij]=trace(ma,+(z>0));mem[ji]=trace(mb,(+(x>0)+ +(w>0))/2);
-    last[ij]=last[ji]=y+1;
+    a.memory.set(b.id,{m:trace(ma,+(z>0)),y});
+    b.memory.set(a.id,{m:trace(mb,(+(x>0)+ +(w>0))/2),y});
     const match=+((x>0)===(z>0))+ +((z>0)===(w>0));
     triples++;alignedN+=+(match===2);
     if(d!==0){
@@ -653,62 +851,56 @@ function simulation(params,seed=2026,years=50,samples=true){
      const teacher=d===1&&a.age>=18,kind=d===1?(teacher?1:0):d;
      // Each interaction deposits 1–3 tickets. Both Mandarin and Taigi contribute equally.
      for(let u=0;u<=match;u++){
-      if(!teacher)nextTies[4*i+kind].push(j);
-      nextTies[4*j+kind].push(i);
+      if(!teacher)a.next[kind].push(b.id);
+      b.next[kind].push(a.id);
      }
     }
    }
    if(samples&&x>=0&&z>=0){
     beforeA.push(ma);beforeB.push(mb);route.push(d===0?0:path);
-    const k=events.push(encodeEvent(i,j,d,x,z,w,teach))-1;
+    const k=events.push(encodeEvent(i,j,d,x,z,w,teach,area))-1;
     if(a.age>b.age&&x>0&&z===0&&w===0){
      if(d===0&&b.age<18)examples.push(k);
      else otherExamples.push(k)
     }
    }
   }
+  // Weighted ties can change the choice within a destination but cannot put
+  // two residents in different places in the same conversation.
   function pick(pool,me,u,kind){
-   const n=Math.floor(u*pool.length);
-   const fresh=pool[n]===me?pool[(n+1)%pool.length]:pool[n];
-   const prior=ties[4*me+kind],draw=chooser(),unit=chooser();
    path=0;
-   if(!prior.length)return fresh;
-   // The unconstrained draw is always consumed. Eligibility follows current age and the
-   // chosen geographical pool. A school transition or exit invalidates old tickets.
-   if(draw<q.network){
-    let count=0;
-    const eligible=j=>{
-     const b=people[j];
-     if(kind===2)return b.age>=3&&(pool===active||Math.floor(b.h/30)===Math.floor(people[me].h/30));
-     return kind===3?b.age>=18&&b.age<65:kind===1?b.age>=25&&b.age<60:b.age>=3&&b.age<18;
-    };
-    for(const j of prior)if(eligible(j))count++;
-    let k=Math.floor(unit*count);
-    if(count)for(const j of prior)if(eligible(j)&&k--===0){path=2;return j}
+   if(!pool.length||(pool.length===1&&pool[0]===me))return -1;
+   const self=pool.indexOf(me),n=Math.floor(u*(pool.length-(self>=0?1:0)));
+   const fresh=pool[n+(self>=0&&n>=self?1:0)];
+   const prior=people[me].prior[kind],draw=chooser(),unit=chooser();
+   if(draw<q.network&&prior.length){
+    const eligible=[];
+    for(const id of prior){
+     const j=byId.get(id);
+     if(j!==undefined&&j!==me&&pool.includes(j))eligible.push(j)
+    }
+    if(eligible.length){path=2;return eligible[Math.floor(unit*eligible.length)]}
    }
-   if(prior.includes(fresh))path=1;
+   if(prior.includes(people[fresh].id))path=1;
    return fresh
   }
   for(const i of active){
-   const a=people[i],start=3*a.h;
-   const kin=[start,start+1,start+2].filter(j=>j!==i).sort((i,j)=>people[i].age-people[j].age);
-   const child=people[kin[0]].age<18;
-   const hood=hoods[Math.floor(a.h/30)];
+   const a=people[i],kin=households.get(a.h).filter(j=>j!==i);
    for(let k=0;k<4;k++){
-    const roll=rng();
-    const j=a.age<18?kin[+(roll<q.grand)]:kin[+(roll>=(child?(a.age>people[kin[1]].age?q.grand:.72):.5))];
-    talk(i,j,0);
-    const pool=rng()<q.cross?active:hood;
-    talk(i,pick(pool,i,rng(),2),2);
+    const j=familyChoice(a,kin,people,q.grand,rng(),rng());
+    if(j>=0)talk(i,j,0,a.zone);
+    const dest=a.visits[k];
+    talk(i,pick(outings[k][dest],i,rng(),2),2,dest);
    }
-   if(a.age<18){
+   if(a.study>=0){
+    const dest=a.study,peers=school[dest],staff=teachers[dest];
     for(let k=0;k<7;k++){
      const u=rng(),v=rng(),w=rng();
-     if(u<(.18+.55*q.school))talk(pick(teachers,i,v,1),i,1,w<q.school);
-     else talk(i,pick(schools,i,v,0),1);
+     if(staff.length&&(u<(.18+.55*q.school)||peers.length===1))talk(pick(staff,i,v,1),i,1,dest,w<q.school);
+     else talk(i,pick(peers,i,v,0),1,dest);
     }
-   }else if(a.age<65){
-    for(let k=0;k<4;k++)talk(i,pick(workers,i,rng(),3),3);
+   }else if(a.job>=0){
+    for(let k=0;k<4;k++)talk(i,pick(work[a.job],i,rng(),3),3,a.job)
    }
   }
   const total=den.reduce((a,b)=>a+b),tai=num.reduce((a,b)=>a+b);
@@ -737,35 +929,36 @@ function simulation(params,seed=2026,years=50,samples=true){
   const normOut=update(norms,cellT,cellN),formOut=update(forms,cellB,cellT);
   Object.assign(record,{nonKin,repeatN,routedN,triples,alignedN,repeatRate:y?ratio(repeatN,nonKin):null,
    viaRate:y?ratio(routedN,nonKin):null,aligned:ratio(alignedN,triples),cellN,cellT,cellB,normIn:norms,normOut,formIn:forms,formOut});
-  for(let c=0;c<4;c++)record['district'+c]=ratio(sum(cellT.slice(4*c,4*c+4)),sum(cellN.slice(4*c,4*c+4)));
-  norms=normOut;forms=formOut;ties=nextTies;
+  for(let c=0;c<4;c++)record['district'+c]=ratio(zoneT[c],zoneN[c]);
+  const outside=matrix=>sum(matrix.filter((_,i)=>i%4!==Math.floor(i/4)));
+  Object.assign(record,{population:N,households:households.size,life,flows,numbers,phases,seats,zoneN,zoneT,
+   under6:phases[0]+phases[1],students:phases[2],workers:phases[3],seniors:phases[4],
+   babies:life.births.length,died:life.deaths.length,started:life.enrolled.length,employed:life.hired.length,
+   retired:life.retired.length,relocated:life.moved.length,
+   visitAway:ratio(outside(flows[0]),sum(flows[0])),learnAway:ratio(outside(flows[1]),sum(flows[1])),
+   workAway:ratio(outside(flows[2]),sum(flows[2])),moveRate:y?ratio(life.moved.length,N-life.births.length):null});
+  norms=normOut;forms=formOut;
   if(samples){
    record.stage=stageFor(people,events,q,pol,effectiveSeed,y,examples,otherExamples);
    Object.assign(record.stage,{beforeA:Float64Array.from(beforeA),beforeB:Float64Array.from(beforeB),route:Uint8Array.from(route)});
-   record.agents=people.map(a=>[a.id,a.h+1,a.age,a.p,a.hb,a.v,a.n,a.said,a.heard,a.got,a.bSaid,a.initial,a.susceptibility,a.hearM,a.followM,a.olderN,a.switchM,a.contacts,a.familiar,a.routed]);
+   record.agents=people.map(a=>[a.id,a.h+1,a.age,a.p,a.hb,a.v,a.n,a.said,a.heard,a.got,a.bSaid,a.initial,a.susceptibility,a.hearM,a.followM,a.olderN,a.switchM,a.contacts,a.familiar,a.routed,a.zone+1,a.study+1,a.job+1,...a.visits.map(c=>c+1),a.from+1,a.caregiver]);
   }
   out.push(record);
-  for(let i=0;i<360;i++){
+  for(let i=0;i<N;i++){
    const a=people[i],kid=a.age<18,exposure=a.got/(a.heard||1),speaking=a.said/(a.n||1);
-   const lessons=kid?(a.age<3?0:q.school*.56):q.adult*.46;
+   const lessons=kid?(a.age<6?0:q.school*.56):q.adult*.46;
    const support=(.18*q.media+.12*q.revive+lessons*(.8+.4*pol))*a.opportunity;
    const learn=(kid?(a.age<6?.58:.34):.097)*(.28+.93*a.opportunity)*(exposure*.78+speaking*.42+support);
    a.p=clamp(a.p+learn*(1-a.p)-q.loss*a.p*(1-.7*exposure)*(1-.6*speaking));
    const target=clamp(.52*speaking+.34*exposure+.21*support+.11*pol+(.11*q.revive+.09*q.media)*a.opportunity+.08*(1-q.pressure));
    a.hb=clamp(a.hb+(kid?.32:.125)*(target-a.hb));
    if(a.got)a.v=clamp(a.v+(kid?.42:.18)*(a.bGot/a.got-a.v)+.14*(q.variant-.5)*a.v*(1-a.v));
-   a.age++;
-   if(a.age===90){
-    for(let j=0;j<N;j++){last[i*N+j]=last[j*N+i]=0;mem[i*N+j]=mem[j*N+i]=0}
-    for(let k=0;k<4;k++)ties[4*i+k]=[];
-    // A newborn cannot be matched for three years. The other side's tickets expire after one.
-    people[i]=person(++serial,a.h,0,0,rng);
-   }
+   a.prior=a.next;
   }
  }
  return out;
 }
-const api={casDefaults,noFeedback,settingsFor,casShift,trace,cell,sceneFor,viewEvent,decodeEvent,probability,ageGroup,ageBands,current,ideal1915,meets,population1915,main1915,extra1915,defaults,presets,simulation,names,margins};
+const api={lifeDefaults,lifeLabels,phase,risk,tailFit,casDefaults,noFeedback,settingsFor,casShift,trace,cell,sceneFor,viewEvent,decodeEvent,probability,ageGroup,ageBands,current,ideal1915,meets,population1915,main1915,extra1915,defaults,presets,simulation,names,margins};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.Taigi=api;
 })(typeof window!=='undefined'?window:this);
 </script>
@@ -958,7 +1151,7 @@ function actor(a,x,y,right,phase,talking,walking){
  b(x+5,top+2,2,5,dark);b(x+5,top+3,2,3,coat);
  b(x-6,top+6,2,2,skin);b(x+5,top+6,2,2,skin);
  if(talking){const s=right?6:-9;b(x+s,top+3,4,3,deep);b(x+s+1,top+2,2,3,skin)}
- if(a.age<18){b(x-flip*6-1,top+1,4,7,'#995034');b(x-flip*6,top+1,2,5,'#f8a138')}
+ if(a.age>=6&&a.age<18){b(x-flip*6-1,top+1,4,7,'#995034');b(x-flip*6,top+1,2,5,'#f8a138')}
  const h=top-11;
  b(x-5,h,11,12,dark);b(x-6,h+2,13,8,dark);b(x-4,h-1,9,2,dark);
  b(x-5,h+2,11,7,hair);b(x-4,h,9,4,hair);b(x-4+flip,h+4,9,6,skin);b(x-3+flip,h+9,7,2,skin);
@@ -1004,7 +1197,21 @@ function paint(canvas,pairs,time,staticView=false){
  }
  g.globalAlpha=1
 }
-window.Village={draw,paint,turnAt,duration};
+// The life card and scene draw the same person. A silent infant is shown here only.
+function portrait(canvas,row){
+ g=canvas.getContext('2d');g.clearRect(0,0,36,38);
+ if(!row)return;
+ const [id,h,age]=row;
+ if(age>=3){actor({age,h,id},18,33,true,1,false,false);return}
+ const coat=shirts[(id+h)%8],skin=['#ffd2a3','#ffcd9c','#e9ad82','#ffe0b3'][id%4];
+ oval(18,31,11,2,'#c7d4e3');
+ b(12,15,13,15,deep);b(10,17,17,10,deep);b(11,17,15,10,'#fff7ed');b(13,17,11,12,coat);b(14,29,9,2,deep);
+ b(12,7,13,11,deep);b(14,5,9,3,deep);b(13,8,11,9,'#fff7ed');b(14,7,9,4,'#fff7ed');
+ b(14,10,9,6,skin);b(16,11,1,2,deep);b(21,11,1,2,deep);b(18,14,2,1,'#ad6252');
+ for(let n=0;n<6;n++){b(11+n,17+n,2,2,'#fff7ed');b(24-2*n,17+n,2,2,'#fff7ed')}
+}
+window.Village={draw,paint,portrait,turnAt,duration};
+
 })();
 </script>
 <script>(function(){
@@ -1042,11 +1249,18 @@ const groups=[
  ['複雜自適應系統','branch','#087c75','#ddf6f0',[
   ['memory','對話記憶的影響','回想同一個對象過去使用的語言。對方曾多次回華語，下次與他說台語的機率便會降低。設為 0 仍保留同一段對話的即時順應。'],
   ['network','依既有關係選擇對象','家庭以外的互動，依這個機率從上年同場域、仍符合條件的對象中加權選人。接觸愈頻繁、語言愈一致，權重愈高。其餘從一般名單抽選。'],
-  ['normGain','場域慣例的影響','居民依自己所屬社區在各場域的台語使用經驗，調整開口及回話的機率。愈偏離轉折點，影響愈大，最後逐漸飽和。'],
-  ['turning','慣例的轉折點','場域慣例高於此值時，鼓勵使用台語。低於此值時，鼓勵使用華語。預設 18% 約等於第 0 年全體模擬發話率，屬於可調的參照點。'],
+  ['normGain','場域慣例的影響','居民依實際活動地在各場域的台語使用經驗，調整開口及回話的機率。愈偏離轉折點，影響愈大，最後逐漸飽和。'],
+  ['turning','慣例的轉折點','場域慣例高於此值時，鼓勵使用台語。低於此值時，鼓勵使用華語。預設 18% 是可調整的模型假設。'],
   ['normSpeed','當年經驗的權重','計算年末慣例時，當年觀察所占的比率。設為 0 會保留首次觀察值，100 則完全採用當年觀察值。台語與變體 B 的慣例各自更新。'],
   ['formGain','台語變體的在地慣例','選用台語後，同社區與同場域過去較常出現的變體更容易再被採用。A 和 B 為假想變體。']]],
 
+ ['生命歷程與跨區活動','community','#087c75','#def6f1',[
+  ['cross','跨區活動機率','每位滿 3 歲的居民每年有四次社區活動。每次按此機率前往其他三區中的一區，與同次在場的居民配對。活動結束後仍回原居地。'],
+  ['studyAway','跨區就學機率','6 至 17 歲學生按此機率在其他三區之一就讀。學區與居住區可以不同。同學及老師須在同區。'],
+  ['jobAway','跨區就業機率','18 至 64 歲的居民按此機率到其他三區之一工作。年滿 65 歲即退休，停止職場互動。'],
+  ['move','全戶年遷居機率','每戶每年依此機率遷往其他三區之一。全戶同步變更居住地，也會重新分配學校與工作地。'],
+  ['birth','出生率相對值','100% 以 2025 年台灣粗出生率 4.62‰ 為基準，200% 為兩倍。由 18 至 49 歲照顧者分擔出生機會，每位新生兒皆有新編號。',200],
+  ['mortality','死亡風險相對值','100% 採用 2025 年台灣生命表的各齡死亡機率。85 歲以上按平均餘命推估，110 歲為模型的年齡上限。死亡者退出人口及對話。',200]]],
  ['年齡與語言順應','branch','#6046c8','#f0edff',[
   ['ageBias','年齡對講台語的影響','控制口說能力、使用習慣及其他條件後，年齡愈高愈傾向選用台語。40 歲是參照點。設為 0 可單獨觀察原有的世代差異。'],
   ['mandarin','聽到華語就跟著講','所有年齡層適用。上一句聽到華語時，額外提高自己選用華語的機率。強度依個人順應傾向而異。'],
@@ -1064,8 +1278,7 @@ const groups=[
  ['社區與職場','community','#b66c19','#fff1d9',[
   ['local','社區台語使用環境','鄰里與公共活動中選用台語的便利程度。'],
   ['work','職場台語使用環境','職場中以台語工作、交談的便利程度。'],
-  ['link','跨社區優先講台語','在社區或職場，兩人都滿 6 歲且來自不同社區時，增加雙方選用台語的傾向。設為 0 時取消跨社區使用台語的額外誘因。'],
-  ['cross','跨社區接觸機會','社區互動時開放全體居民作為候選人的機率，仍可能選到同社區的人。其餘對象限定本社區。依既有關係選人時也適用。']]],
+  ['link','跨社區優先講台語','在社區或職場，兩人都滿 6 歲且來自不同社區時，增加雙方選用台語的傾向。設為 0 時取消跨社區使用台語的額外誘因。']]],
  ['政策與復振','policy','#426bb9','#e8f0ff',[
   ['policy','政策支持強度','提高公共場域的台語使用誘因，對家庭的影響較小，也提高學習資源的效益。'],
   ['delay','政策全面實施所需時間','由第 0 年的假設強度 35% 線性調整到指定強度。設為 0 或 1 年，都從第 1 年全面實施。',20,'年'],
@@ -1111,7 +1324,9 @@ Object.assign(keys,{
 const districts=Array.from({length:4},(_,i)=>'district'+i);
 districts.forEach((k,i)=>keys[k]=['社區 '+(i+1),[purple,green,orange,blue][i]]);
 Object.assign(keys,{repeatRate:['再次交談',purple],viaRate:['依關係選人',green],aligned:['三句同語',orange]});
-const views={districts,adapt:['repeatRate','viaRate','aligned'],layers:bandKeys,switches:['switchM','switchT'],matched:['matchM','matchT'],following:['follow','olderFollow'],population:['primary','primaryChild'],goals:['able','bridge','opening'],main:['use','kids','able'],ages:['kids','mature','elder'],trans:['input','response'],places:['home','school','local','work'],forms:['variant']};
+Object.assign(keys,{visitAway:['跨區活動',purple],learnAway:['跨區就學',green],workAway:['跨區就業',orange],moveRate:['跨區遷居',blue]});
+Object.assign(keys,{population:['總人口',purple],under6:['未滿 6 歲','#a14e91'],students:['就學',green],workers:['就業',blue],seniors:['退休',orange],babies:['出生',green],died:['死亡',orange]});
+const views={headcount:['population','under6','students','workers','seniors'],turnover:['babies','died'],mobility:['visitAway','learnAway','workAway','moveRate'],districts,adapt:['repeatRate','viaRate','aligned'],layers:bandKeys,switches:['switchM','switchT'],matched:['matchM','matchT'],following:['follow','olderFollow'],population:['primary','primaryChild'],goals:['able','bridge','opening'],main:['use','kids','able'],ages:['kids','mature','elder'],trans:['input','response'],places:['home','school','local','work'],forms:['variant']};
 function msg(s){$('status').textContent=s;$('status').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('status').hidden=true,3500)}
 function popup(title,html){
  pause();$('title').textContent=title;$('content').innerHTML=html;$('content').scrollTop=0;
@@ -1123,7 +1338,7 @@ function side(open){$('sidebar').classList.toggle('open',open);$('veil').hidden=
 $('showSide').onclick=()=>side(true);$('veil').onclick=$('closeSide').onclick=()=>side(false);
 function fill(el){el.style.setProperty('--pos',100*(el.value-el.min)/(el.max-el.min)+'%')}
 const ranges=Object.keys(configs);
-$('groups').innerHTML=groups.map(([title,ic,c,tint,lines],i)=>`<details style="--accent:${c};--tint:${tint}" ${i<6?'open':''}><summary>${icon(ic)}${title}${icon('down')}</summary>${lines.map(([k])=>{
+$('groups').innerHTML=groups.map(([title,ic,c,tint,lines],i)=>`<details style="--accent:${c};--tint:${tint}" ${i<7?'open':''}><summary>${icon(ic)}${title}${icon('down')}</summary>${lines.map(([k])=>{
  let {label,desc,max,unit,min}=configs[k];
  return `<div class="param"><div class="row"><label for="r-${k}">${label}</label><button class="q" title="${desc}" aria-label="${label}的說明" data-help="${k}">${icon('info')}</button><div class="val"><input type="number" id="n-${k}" min="${min}" max="${max}" aria-label="${label}數值"><span>${unit}</span></div></div><input type="range" id="r-${k}" min="${min}" max="${max}" step="1"></div>`
  }).join('')}${ic==='adjust'?`<div class="advanced"><label for="horizon">模擬年數</label><div class="selectbox"><select id="horizon">${[10,20,30,50,80,100].map(n=>`<option value="${n}">${n} 年</option>`).join('')}</select></div></div><div class="advanced"><label for="seed">隨機種子</label><input type="number" min="1" max="99999999" id="seed"></div>`:''}</details>`).join('');
@@ -1153,7 +1368,7 @@ function statusLine(s,at){
  return `<strong class="${meets(r,goals)?'hit':''}">${status}</strong>${first==null?'截至第 '+at+' 年，兩項尚未同時達標':'第 '+first+' 年首次同時達標'}`
 }
 function gapText(val,target){
- if(val==null)return '當年無符合對話';
+ if(val==null)return '當年無符合資料';
  const d=val-target;
  if(Math.abs(d)<1e-9)return '達到目標';
  const amount=Math.abs(d)<.05?'不到 0.1':Math.abs(d).toFixed(1);
@@ -1251,7 +1466,7 @@ function casMethod(){
  return `<p>台語的使用與變體由居民間的互動累積而成。模型追蹤個人、兩人關係與各地的場域慣例。日治時期的參照值只用來評估結果。整體台語使用率由實際模擬發話加總。</p>
  <div class="notice">第 0 年沿用 2026 年共同起點，記錄對話及各區的發話分布。第 1 年起，居民用這些經驗選擇交談對象與語言。下列參數皆為探索用假設，尚待台灣縱貫對話與社交網絡資料校準。</div>
  <h3>一段對話以後</h3>
- <p>甲對乙的記憶 m 從 0 開始。乙講台語記為 1，華語記為 −1。每段完整對話結束後，甲用乙的回答更新記憶，乙則用甲兩句話的平均訊號更新。每跨一年，既有記憶乘以 0.8。更換居民編號時雙向記憶歸零。未滿 3 歲者只聽，這類發話計入接觸和場域統計。</p>
+ <p>甲對乙的記憶 m 從 0 開始。乙講台語記為 1，華語記為 −1。每段完整對話結束後，甲用乙的回答更新記憶，乙則用甲兩句話的平均訊號更新。每跨一年，既有記憶乘以 0.8。居民死亡後，移除與該居民相關的記憶與關係。未滿 3 歲者只聽，這類發話計入接觸和場域統計。</p>
  <div class="noteBox">新記憶 ＝ 0.6 × 舊記憶 ＋ 0.4 × 對方的平均訊號<br>對話記憶效果 ＝ 1.2 × 記憶影響強度 × m</div>
  <p>同一段三句對話共用交談前的記憶。每句仍依年齡、能力、對方上一句的語言及其他條件決定。當年互動依固定的居民編號與場域順序處理，順序可能影響同年再次交談的結果。</p>
  <h3>來年和誰交談</h3>
@@ -1259,13 +1474,13 @@ function casMethod(){
  <div class="noteBox">舊識權重 ＝ 逐段累加〔1 ＋ 前兩句同語的指標 ＋ 後兩句同語的指標〕</div>
  <p>每個指標符合時為 1，否則為 0。三句全用台語或全用華語都得 3。台語 A、B 算同一種語言。這項假說讓用語改變次年接觸的機會，接觸也改變語言學習。權重只保留一年。個人對特定對象的語言記憶可跨年延續。</p>
  <h3>社區與場域的慣例</h3>
- <p>每句依發話者的居住社區與場域歸入 16 格之一。每格各自記錄台語占所有發話的比率 N 與變體 B 占台語發話的比率 B。兩者分別用年度資料更新。首次有觀察時採用該次比率，分母為零時沿用前值。年內固定使用年初慣例，跨區交談時雙方可能參照不同的慣例。</p>
+ <p>每句依交談發生的社區與場域歸入 16 格之一。每格各自記錄台語占所有發話的比率 N 與變體 B 占台語發話的比率 B。兩者分別用年度資料更新。首次有觀察時採用該次比率，分母為零時沿用前值。年內固定使用年初慣例，交談雙方參照同一個活動地的慣例。</p>
  <div class="noteBox">年末慣例 ＝ 年初慣例 ＋ 當年權重 ×（當年比率 − 年初慣例）<br>場域慣例效果 ＝ 1.5 × 慣例影響強度 × tanh〔4 ×（年初 N − 轉折點）〕</div>
- <p>記憶與場域效果加進原有選語公式的 Z。轉折點附近的變化較敏感，遠離後逐漸飽和。18% 取自第 0 年整體模擬發話率的整數近似，這個轉折點可以調整。未曾觀察的格子，該項效果為 0。</p>
+ <p>記憶與場域效果加進原有選語公式的 Z。轉折點附近的變化較敏感，遠離後逐漸飽和。轉折點預設為 18%，可依研究假設調整。未曾觀察的格子，該項效果為 0。</p>
  <p>台語變體在個人學習以外另受在地慣例影響。若個人的 B 基礎機率為 v，實際選 B 的機率為 v ＋ v(1 − v) × 變體慣例強度 × (2 × 年初 B − 1)。本版用兩種假想變體示範擴散，未對特定詞彙、音韻或句法估計效果。</p>
  <h3>如何檢查路徑依賴</h3>
  <p>在「政策與復振」調高政策、民間復振、成人學習或媒體接觸，將持續年數設為 10，其餘維持基準值。第 11 年起，這四項恢復基準值，先前形成的能力、習慣和社交關係則延續。與基準情境比較，可觀察差異是否持續。持續年數 0 表示不設定結束年。</p>
- <p>「與舊版比較」會用同一組參數、起點和種子，將對話記憶、關係選人、慣例影響及變體慣例四項強度歸零。保留原有個人學習與年齡順應。若設定限期介入，兩組都套用相同期限。可用重複試驗檢查結果對隨機種子的敏感度。</p>
+ <p>「比較關閉回饋」會用同一組參數、起點和種子，將對話記憶、關係選人、慣例影響及變體慣例四項強度歸零。保留個人學習、年齡順應、人口變化與跨區活動。若設定限期介入，兩組都套用相同期限。可用重複試驗檢查結果對隨機種子的敏感度。</p>
  <p>本模型借用複雜自適應系統與網絡共同演化的觀點。上述更新式是為本模擬設計的機制，研究文獻提供理論依據。</p><ol>${casRefs}</ol>`
 }
 const pctOf=(n,t)=>t?100*n/t:null;
@@ -1304,7 +1519,7 @@ function heatDetail(i){
  <g fill="#737d97" font-size="12">${[0,50,100].map(v=>`<path d="M40 ${130-1.15*v}h480" stroke="#dde4ef"/><text x="34" y="${134-1.15*v}" text-anchor="end">${v}%</text>`).join('')}
  ${[0,.5,1].map(v=>`<text x="${40+480*v}" y="152" text-anchor="middle">${years*v} 年</text>`).join('')}</g>
  ${ref?line(ref.series,'#8790a1','5 4'):''}${line(series,purple,'none')}<path d="M${x} 8V130" stroke="#969fb7" stroke-dasharray="2 3"/>${v==null?'':`<circle fill="${purple}" cx="${x}" cy="${130-1.15*v}" r="4"/>`}</svg>
- <p>依發話者的居住社區計算。當年共 ${pretty(r.cellN[i])} 句，有 ${pretty(r.cellT[i])} 句台語，其中 ${pretty(r.cellB[i])} 句選用變體 B。${ref?'灰色虛線為對照組。':''}</p>
+ <p>依交談實際發生的社區計算。當年共 ${pretty(r.cellN[i])} 句，有 ${pretty(r.cellT[i])} 句台語，其中 ${pretty(r.cellB[i])} 句選用變體 B。${ref?'灰色虛線為對照組。':''}</p>
  <div class="tablebox"><table><tr><th>指標</th><th>年初慣例</th><th>當年比率</th><th>年末慣例</th></tr>
  ${[false,true].map(b=>`<tr ${b===variant?'style="background:#f6f4ff"':''}><td>${b?'變體 B':'台語'}</td><td>${fmt(asPct((b?r.formIn:r.normIn)[i]))}</td><td>${fmt(heatValue(r,i,b?'variant':'use'))}</td><td>${fmt(heatValue(r,i,b?'form':'norm'))}</td></tr>`).join('')}</table></div>
  <p>${year?'當年經驗占 '+Math.round(r.stage.q.normSpeed*100)+'%。':'第 0 年先用觀察到的比率建立慣例。'}下一年會按設定的回饋強度套用年末慣例。分母為零時，當年比率留白並保留原有慣例。</p>`)
@@ -1312,7 +1527,7 @@ function heatDetail(i){
 function casPanel(r){
  const mode=$('heatMode').value||'use',off=isOff(p),shade=mode==='form'||mode==='variant'?'10,128,113':'86,60,194';
  $('casYear').textContent='第 '+year+' 年';
- $('casCompare').textContent=off?'開啟新增回饋':'與舊版比較';
+ $('casCompare').textContent=off?'開啟新增回饋':'比較關閉回饋';
  $('heatmap').innerHTML='<span></span>'+names.map(n=>'<span>'+n+'</span>').join('')+Array.from({length:16},(_,i)=>{
   const v=heatValue(r,i,mode),opacity=v==null?0:.06+.94*(v/100)**.8;
   const desc=cellName(i)+' '+heatNames[mode]+' '+fmt(v);
@@ -1361,8 +1576,8 @@ function contacts(r,id){
  const tape=r.stage.tape;
  for(let k=0;k<tape.length;k++){
   const val=tape[k];
-  if((val&511)!==i&&((val>>>9)&511)!==i)continue;
-  const e=decodeEvent(val),j=e.i===i?e.j:e.i,b=r.agents[j];
+  const e=decodeEvent(val);if(e.i!==i&&e.j!==i)continue;
+  const j=e.i===i?e.j:e.i,b=r.agents[j];
   if(!edges.has(j))edges.set(j,{id:b[0],age:b[2],count:0,t:0,places:new Set(),routed:0,again:0});
   const edge=edges.get(j);
   edge.count++;edge.t+=+(e.x>0)+ +(e.z>0)+ +(e.w>0);
@@ -1372,8 +1587,11 @@ function contacts(r,id){
 }
 $('inspectTies').onclick=()=>{
  pause();flush();
- const id=focusId&&here().agents.some(a=>a[0]===focusId)?focusId:visible[0]?.[0].id;
- if(id)tieView(id,year,-1)
+ const id=focusId||visible[0]?.[0].id;
+ if(!id)return msg('當年沒有完整對話。');
+ const life=profiles.get(id);
+ if(year<life.first||year>life.last)return msg('這位居民當年已離世或尚未出生。請回到在世的年份查看。');
+ tieView(id,year,-1)
 };
 function tieView(id,at,back){
  const active=series.filter(r=>r.agents.some(a=>a[0]===id)),from=active[0].year,to=active.at(-1).year;
@@ -1406,6 +1624,126 @@ function tieView(id,at,back){
 }
 
 
+// The timeline, activity table and exports all use the same annual snapshots as the scene.
+const {phase,lifeLabels}=window.Taigi;
+const traffic=['社區活動','就學','就業','遷居'],flowKeys=['visitAway','learnAway','workAway','moveRate'];
+const eventNames={births:'出生',enrolled:'入學',hired:'就業',retired:'退休',moved:'遷居',fostered:'轉換照顧家庭',deaths:'死亡'};
+const phaseColors=['#98a9c9','#3695c5','#058677','#674cd7','#c16b2a'];
+let lifeCache=-1,profiles=new Map(),exampleChild=0,lastLifeView='';
+const knownId=()=>profiles.has(focusId)?focusId:exampleChild;
+function indexLives(){
+ if(lifeCache===version)return;
+ profiles=new Map();
+ for(const r of series){
+  for(const a of r.agents){
+   const id=a[0];
+   if(!profiles.has(id))profiles.set(id,{id,first:r.year,age:a[2],records:[],steps:[]});
+   const t=profiles.get(id);
+   t.records[r.year]=a;t.last=r.year;
+   if(t.first===r.year||phase(a[2])!==phase(a[2]-1)){
+    t.steps.push([r.year,r.year===t.first?(r.year?'出生':'起點'):({3:'開始說話',6:'入學',18:'就業',65:'退休'})[a[2]],a[2]])
+   }
+  }
+  for(const d of r.life.deaths){const t=profiles.get(d.id);t.dead=r.year;t.steps.push([r.year,'死亡',d.age])}
+ }
+ exampleChild=series[0].agents.find(a=>!a[2])?.[0]||series[0].agents[0][0];
+ if(!profiles.has(focusId))focusId=0;
+ $('whoLife').innerHTML=Array.from(profiles.values(),t=>`<option value="${t.id}">#${t.id} · ${t.first?'第 '+t.first+' 年出生':'起始 '+t.age+' 歲'}</option>`).join('');
+ lifeCache=version
+}
+function whereabouts(a){
+ return '居住在社區 '+a[20]+'・第 '+a[1]+' 戶'+(a[21]?'　就學地為社區 '+a[21]:a[22]?'　工作地為社區 '+a[22]:'')+'。'+
+ (a[23]?'四次社區活動依序在 '+a.slice(23,27).map(z=>z+' 區').join('、')+'。':'在家聆聽家人說話。')
+}
+function followYear(id,at){
+ pause();flush();if(!profiles.has(id))return;
+ focusId=id;setYear(at)
+}
+function lifeTrack(){
+ indexLives();
+ const id=knownId(),t=profiles.get(id),a=t.records[year];
+ const key=[version,year,focusId].join('/');
+ if(key===lastLifeView)return;lastLifeView=key;
+ $('whoLife').value=id;
+ $('stopLife').hidden=!focusId;
+ const title=focusId?'跟隨中':'預覽';
+ const msg=a?`<strong>${title} #${id}　${a[2]} 歲 · ${lifeLabels[phase(a[2])]}</strong>${whereabouts(a)}${a[27]&&a[27]!==a[20]?'今年從社區 '+a[27]+' 遷入。':''}`:
+  year<t.first?`<strong>#${id} 尚未出生</strong>第 ${t.first} 年才加入家庭。可點選下方的出生年份。`:
+  `<strong>#${id} 已於第 ${t.dead} 年死亡，享年 ${t.records[t.last][2]} 歲</strong>此後已退出人口與對話。點選先前的年份可回看歷程。`;
+ $('portrait').hidden=!a;Village.portrait($('portrait'),a);
+ $('bioLife').innerHTML=msg+(a?`<small>聽到台語 ${fmt(a[8]?100*a[9]/a[8]:null)}　台語發話 ${fmt(a[6]?100*a[7]/a[6]:null)}</small>`:'');
+ $('lifeSteps').innerHTML=t.steps.map(([at,label,age])=>`<button data-at="${at}" aria-pressed="${at===year}" title="第 ${at} 年 · ${age} 歲 · ${label}"><span>第 ${at} 年</span>${label==='起點'?age+' 歲':label}</button>`).join('');
+ all('#lifeSteps button').forEach(b=>b.onclick=()=>followYear(id,+b.dataset.at))
+}
+$('whoLife').onchange=e=>{
+ const id=+e.target.value,t=profiles.get(id);
+ if(t)followYear(id,limit(year,t.first,t.last))
+};
+$('fullLife').onclick=()=>{
+ pause();flush();
+ if(years<100){years=100;sync();recalc(true)}
+ const id=knownId();followYear(id,profiles.get(id).first)
+};
+$('bioDetails').onclick=()=>{flush();track(knownId(),-1)};
+$('stopLife').onclick=()=>{pause();focusId=0;exampleMode=false;displayPairs()};
+function annualEvents(r){
+ return Object.keys(eventNames).flatMap(k=>r.life[k].map(x=>{
+  if(k==='deaths')return [eventNames[k],x.id,x.age,x.h,x.zone,null,null];
+  const a=profiles.get(x).records[r.year];
+  return [eventNames[k],x,a[2],a[1],a[27]||null,a[20],k==='births'?a[28]:null]
+ }))
+}
+function lifeDirectory(title,data,intro){
+ popup(title,`<p>${intro}</p>${data.length?`<div class="tablebox"><table><thead><tr><th>項目</th><th>居民</th><th>歲數</th><th>家戶</th><th>說明</th></tr></thead><tbody>${data.map(([label,id,age,h,detail])=>`<tr><td>${label}</td><td><button class="link" data-life-id="${id}">#${id}</button></td><td>${age}</td><td>${h}</td><td>${detail}</td></tr>`).join('')}</tbody></table></div>`:'<p>本年沒有符合的紀錄。</p>'}`);
+ all('[data-life-id]').forEach(el=>el.onclick=()=>{$('dialog').close();followYear(+el.dataset.lifeId,year)})
+}
+$('eventsBtn').onclick=()=>{
+ flush();const r=here();
+ const rows=annualEvents(r).map(([label,id,age,h,prev,home,parent])=>[label,id,age,h,parent?'照顧者 #'+parent:!home?'原居社區 '+prev:prev!==home?'社區 '+prev+' → '+home:whereabouts(profiles.get(id).records[year]).split('。')[0]]);
+ lifeDirectory('第 '+year+' 年・人口與家庭事件',rows,year?'點選編號追蹤居民。死亡者的歲數和家戶取自最後一次在世的紀錄。':'第 0 年建立起始人口。從第 1 年開始記錄入學、就業、退休、遷居、出生和死亡。')
+};
+function flowDetail(which,from,to){
+ const rows=[];
+ for(const a of here().agents){
+  if((which===3?a[27]:a[20])!==from)continue;
+  const n=which===0?a.slice(23,27).filter(x=>x===to).length:+((which===3?a[20]:a[20+which])===to&&!(which===3&&from===to));
+  if(n)rows.push([traffic[which],a[0],a[2],a[1],lifeLabels[phase(a[2])]+(which===0?'・'+n+' 次':'')])
+ }
+ lifeDirectory('第 '+year+' 年・社區 '+from+' → 社區 '+to,rows,'共 '+rows.length+' 位居民。點選編號可跟隨個人，觀察當年的活動與對話。')
+}
+function flowPanel(r){
+ const which=+$('flowMode').value||0,values=r.flows[which],max=Math.max(1,...values),unit=which?'人':'人次';
+ $('matrixLife').innerHTML='<span>'+(which===3?'原居':'居住')+' ↓</span>'+r.numbers.map((_,i)=>'<span>至 '+(i+1)+' 區</span>').join('')+
+ values.map((v,i)=>{
+  const from=1+Math.floor(i/4),to=1+i%4,desc=traffic[which]+'・社區 '+from+' 至社區 '+to+'，'+v+' '+unit;
+  const shade=from===to?'86,71,171':'0,117,107',alpha=v?.13+.84*Math.sqrt(v/max):.035;
+  return (to===1?'<span>'+from+' 區</span>':'')+`<button type="button" data-route="${i}" style="background:rgba(${shade},${alpha});color:${alpha>.66?'#fff':'#27324e'}" title="${desc}" aria-label="${desc}" ${v?'':'disabled'}>${v}</button>`
+ }).join('');
+ all('#matrixLife button').forEach(b=>b.onclick=()=>{const i=+b.dataset.route;flowDetail(which,1+Math.floor(i/4),1+i%4)});
+ const away=values.reduce((n,v,i)=>n+(i%5?v:0),0);
+ $('flowTotals').innerHTML=`<b>跨區 ${away} ${unit} · ${fmt(r[flowKeys[which]])}</b>${r.numbers.map((n,i)=>`<span>${i+1} 區 ${n} 人</span>`).join('')}`;
+ $('flowExplain').textContent=['每位滿 3 歲的居民每年活動四次，依人次計算。','每名 6–17 歲學生依就學地計一次。','每名 18–64 歲居民依工作地計一次。','按遷居人數計算，分母為上年居民中仍在世的人。'][which]+'點選格子可看名單。'
+}
+$('flowMode').onchange=()=>flowPanel(here());
+$('popPlot').onclick=()=>showSeries('headcount');
+$('flowChart').onclick=()=>showSeries('mobility');
+function lifePanel(r){
+ $('nPeople').textContent=r.population+' 位居民・'+r.households+' 戶';
+ $('lifeWhen').textContent='第 '+r.year+' 年 · '+r.calendar;
+ $('countsLife').innerHTML=[['人口',r.population],['出生',r.babies],['死亡',r.died],['入學',r.started],['就業',r.employed],['退休',r.retired],['遷居',r.relocated]].map(([k,n],i)=>`<div>${k}<strong>${i&&!year?'—':n}</strong></div>`).join('');
+ $('nHomes').textContent=r.households+' 戶 · '+r.population+' 人';
+ $('phasesBar').innerHTML=r.phases.map((n,i)=>`<span style="width:${100*n/(r.population||1)}%;background:${phaseColors[i]}"></span>`).join('');
+ $('phaseText').innerHTML=r.phases.map((n,i)=>`<span><i style="background:${phaseColors[i]}"></i>${['幼兒','學齡前','就學','就業','退休'][i]} ${n}</span>`).join('');
+ lifeTrack();flowPanel(r)
+}
+function flowCSV(){
+ const rows=(s,tag)=>s.flatMap(r=>r.flows.flatMap((a,k)=>a.map((n,i)=>[tag,seed,r.year,r.calendar,traffic[k],Math.floor(i/4)+1,i%4+1,n,k?'人':'人次',r.numbers[Math.floor(i/4)]])));
+ csv('四社區流向',[['組別','情境種子','模擬年','西元年','類別','出發社區','目的社區','數量','單位','出發社區當年常住人口'],...rows(series,'目前'),...(ref?rows(ref.series,'對照'):[])])
+}
+function lifeCSV(){
+ csv('居民生命事件',[['情境種子','模擬年','西元年','事件','居民編號','歲數','家庭編號','原社區','目前社區','出生時照顧者編號'],...series.flatMap(r=>annualEvents(r).map(row=>[seed,r.year,r.calendar,...row]))])
+}
+
 function showSeries(key){
  pause();flush();if($('dialog').open)$('dialog').close();
  side(false);mode=$('view').value=key;hidden.clear();makeLegend();chart();
@@ -1420,7 +1758,8 @@ function agePanel(r,control){
  $('switchBars').innerHTML=[['switchM','對方回華語',r.afterMM,r.afterMN],['switchT','對方回台語',r.afterTM,r.afterTN]].map(([k,label,v,n])=>`<div class="switchRow"><span>${label}<small>${v}／${n}</small></span><div class="barBg"><div class="barFg" style="width:${r[k]??0}%;background:${keys[k][1]}"></div>${control&&control[k]!=null?`<span class="mark" style="left:calc(${control[k]}% - 2px)" title="對照 ${fmt(control[k])}"></span>`:''}</div><strong>${fmt(r[k])}</strong></div>`).join('');
  $('fullRate').innerHTML=`<span>全體聽到華語後也用華語</span><strong>${fmt(r.follow)}　›</strong>`;
  $('fullRate').title=`${r.echoM}／${r.heardM} 次，點選查看全體與年長方的華語順應曲線`;
- $('example').textContent=r.stage.example>=0?'看模擬改口案例':'看三句對話'
+ $('example').disabled=!r.triples;$('changePairs').disabled=!r.triples;
+ $('example').textContent=!r.triples?'本年無完整對話':r.stage.example>=0?'看模擬改口案例':'看三句對話'
 }
 $('example').onclick=()=>{
  pause();flush();exampleMode=here().stage.example>=0;displayPairs();pairView(Math.max(0,visible.findIndex(pair=>pair.event===here().stage.example)))
@@ -1470,42 +1809,43 @@ for(const k of ranges){
 $('scenario').onchange=e=>{pause();showIntervention();p={...defaults,...presets[+e.target.value][1]};if(+e.target.value===presets.length-1){mode=$('view').value='goals';hidden.clear()}sync();recalc();side(false)};
 $('seed').onchange=e=>{pause();showIntervention();seed=limit(Math.floor(+e.target.value)||2026,1,99999999);sync();recalc(true)};
 $('horizon').onchange=e=>{pause();years=+e.target.value;year=Math.min(year,years);sync();recalc(true)};
-$('defaults').onclick=()=>{pause();p={...defaults};goals={...ideal1915};seed=2026;years=50;year=batch=0;ref=null;$('heatMode').value='use';pendingPreview=false;exampleMode=false;focusId=0;autoSwap=!reduced.matches;density=0;$('speed').value=1;$('view').value=mode='goals';hidden.clear();sync();recalc();msg('已還原基準情境與時間軸')};
+$('defaults').onclick=()=>{pause();p={...defaults};goals={...ideal1915};seed=2026;years=50;year=batch=0;ref=null;$('heatMode').value='use';$('flowMode').value='0';pendingPreview=false;exampleMode=false;focusId=0;autoSwap=!reduced.matches;density=0;$('speed').value=1;$('view').value=mode='goals';hidden.clear();sync();recalc();msg('已還原基準情境與時間軸')};
 function track(id,i){
  const seriesByMember=series.map(r=>{const a=r.agents.find(a=>a[0]===id);return a?{year:r.year,age:a[2],h:a[1],sus:a[12],heardM:a[13],echoM:a[14],eligibleM:a[15],switchedM:a[16],p:100*a[3],use:a[6]?100*a[7]/a[6]:null,heard:a[8]?100*a[9]/a[8]:null}:null}).filter(Boolean);
  const first=seriesByMember[0],last=seriesByMember.at(-1);
  const initial=series[0].agents.find(a=>a[0]===id)?.[11];
  const classification=initial==null?'在模擬期間出生。':initial===-1?'2026 年未滿 6 歲，未納入起始語言分組。':'2026 年模型分組為「'+['其他','次要使用台語','主要使用台語'][initial]+'」。';
- let selected=year;
+ let selected=limit(year,first.year,last.year);
  const x=n=>48+(n-first.year)/Math.max(1,last.year-first.year)*486,y=n=>160-1.37*n;
  const lines=[['use','台語使用率',purple],['heard','聽到台語的比率',green],['p','口說能力',orange]];
  function path(k,c){let d='',line=false;for(const item of seriesByMember){if(item[k]==null){line=false;continue}d+=(line?'L':'M')+x(item.year).toFixed(1)+','+y(item[k]).toFixed(1);line=true}return `<path d="${d}" stroke="${c}" stroke-width="2.6" fill="none" stroke-linejoin="round"/>`}
  const graph=`<svg width="100%" viewBox="0 0 560 196" role="img" aria-label="此居民在模擬期間使用台語、聽到台語的比率和口說能力"><g fill="#707a94" style="font-size:13px">${[0,25,50,75,100].map(n=>`<path d="M48 ${y(n)} H534" stroke="#dfe3ea" stroke-dasharray="4 4"/><text x="40" y="${y(n)+4}" text-anchor="end">${n}%</text>`).join('')}${[...new Set(Array.from({length:5},(_,j)=>first.year+Math.round(j*(last.year-first.year)/4)))].map(n=>`<text x="${x(n)}" y="184" text-anchor="middle">${n} 年</text>`).join('')}</g>${lines.map(([k,,c])=>path(k,c)).join('')}<path id="cursor" stroke="#4c536c" stroke-dasharray="4 3"/></svg>`;
- popup('追蹤居民 #'+id+'・家庭 '+first.h,`<p>這位居民在第 ${first.year} 年為 ${first.age} 歲，至第 ${last.year} 年為 ${last.age} 歲。${classification}下方時間軸只涵蓋此人參與模擬的期間。</p><div class="tLegend">${lines.map(([,label,c])=>`<span><b class="dot" style="--c:${c}"></b> ${label}</span>`).join('')}</div>${graph}<input type="range" id="trackYear" min="${first.year}" max="${last.year}" value="${year}" aria-label="居民追蹤年度" ${last.year===first.year?'disabled':''}><h3 id="familyTitle"></h3><div class="tablebox" id="familyTable"></div><div id="individualSwitch" class="noteBox"></div><small>表格列出當年同戶的三位居民。能力為年初數值，聽到與使用的比率涵蓋所有場域。年滿 90 歲者由新生兒接替，編號隨之更換。</small><div class="actions"><button class="outline" id="returnPair">回到對話</button><button class="primary" id="visitYear">前往這一年</button><button class="link" id="memberCSV">匯出個人歷程</button></div>`);
+ popup('追蹤居民 #'+id+'・起始家庭 '+first.h,`<p>這位居民在第 ${first.year} 年為 ${first.age} 歲，至第 ${last.year} 年為 ${last.age} 歲。${classification}下方時間軸只涵蓋此人參與模擬的期間。</p><div class="tLegend">${lines.map(([,label,c])=>`<span><b class="dot" style="--c:${c}"></b> ${label}</span>`).join('')}</div>${graph}<input type="range" id="trackYear" min="${first.year}" max="${last.year}" value="${selected}" aria-label="居民追蹤年度" ${last.year===first.year?'disabled':''}><h3 id="familyTitle"></h3><div class="tablebox" id="familyTable"></div><div id="individualSwitch" class="noteBox"></div><small>表格列出當年同戶的在世居民，編號隨個人一生。能力為年初數值，聽到與使用的比率涵蓋所有場域。${profiles.get(id).dead?'這位居民在第 '+profiles.get(id).dead+' 年死亡。':''}</small><div class="actions"><button class="outline" id="returnPair">回到對話</button><button class="primary" id="visitYear">前往這一年</button><button class="link" id="memberCSV">匯出個人歷程</button></div>`);
  function draw(){
-  const r=series[selected];$('cursor').setAttribute('d','M'+x(selected)+' 17V160');
-  $('familyTitle').textContent='第 '+selected+' 年的家庭成員';
-  $('familyTable').innerHTML=`<table><tr><th>居民</th><th>年齡</th><th>使用率</th><th>聽到台語</th><th>口說能力</th></tr>${r.agents.filter(a=>a[1]===first.h).sort((a,b)=>a[2]-b[2]).map(a=>`<tr style="${a[0]===id?'background:#f0edff;font-weight:650':''}"><td>#${a[0]}</td><td>${a[2]} 歲</td><td>${fmt(a[6]?a[7]*100/a[6]:null)}</td><td>${fmt(a[8]?a[9]*100/a[8]:null)}</td><td>${fmt(a[3]*100)}</td></tr>`).join('')}</table>`;
+  const r=series[selected],person=profiles.get(id).records[selected];$('cursor').setAttribute('d','M'+x(selected)+' 17V160');
+  $('familyTitle').textContent='第 '+selected+' 年・'+lifeLabels[phase(person[2])]+'。'+whereabouts(person);
+  $('familyTable').innerHTML=`<table><tr><th>居民</th><th>年齡</th><th>使用率</th><th>聽到台語</th><th>口說能力</th></tr>${r.agents.filter(a=>a[1]===person[1]).sort((a,b)=>a[2]-b[2]).map(a=>`<tr style="${a[0]===id?'background:#f0edff;font-weight:650':''}"><td>#${a[0]}</td><td>${a[2]} 歲</td><td>${fmt(a[6]?a[7]*100/a[6]:null)}</td><td>${fmt(a[8]?a[9]*100/a[8]:null)}</td><td>${fmt(a[3]*100)}</td></tr>`).join('')}</table>`;
   const line=seriesByMember.find(entry=>entry.year===selected);
   $('individualSwitch').textContent=`居民 #${id} 的華語順應係數為 ${line.sus.toFixed(2)}。這一年聽到華語後也講華語 ${line.echoM}／${line.heardM} 次。${line.eligibleM?'先用台語跟年幼者說話，對方以華語回應後，改口 '+line.switchedM+'／'+line.eligibleM+' 次。':'這一年沒有先講台語、年幼方回華語的紀錄。'}`;
   if(last.year>first.year)fill($('trackYear'))
  }
  $('trackYear').oninput=e=>{selected=+e.target.value;draw()};
- $('returnPair').onclick=()=>pairView(i);$('visitYear').onclick=()=>{$('dialog').close();setYear(selected)};
- $('memberCSV').onclick=()=>csv('居民'+id+'_個人歷程',[['當年種子','居民編號','年度','西元年','家庭','年齡','台語發話率(%)','聽到台語(%)','口說能力(%)','華語順應係數','聽到華語的回合','跟著講華語次數','向年幼方先講台語而對方回華語','年長方隨後改講華語次數'],...seriesByMember.map(a=>[a.year?seed:202611,id,a.year,current.baseYear+a.year,a.h,a.age,a.use,a.heard,a.p,a.sus,a.heardM,a.echoM,a.eligibleM,a.switchedM])]);draw()
+ $('returnPair').hidden=i<0;$('returnPair').onclick=()=>pairView(i);$('visitYear').onclick=()=>{$('dialog').close();followYear(id,selected)};
+ $('memberCSV').onclick=()=>csv('居民'+id+'_個人歷程',[['當年種子','居民編號','年度','西元年','家庭','年齡','台語發話率(%)','聽到台語(%)','口說能力(%)','華語順應係數','聽到華語的回合','跟著講華語次數','向年幼方先講台語而對方回華語','年長方隨後改講華語次數','階段','居住社區','就學社區','工作社區','活動1','活動2','活動3','活動4','死亡年份（模擬年）'],...seriesByMember.map(a=>[a.year?seed:202611,id,a.year,current.baseYear+a.year,a.h,a.age,a.use,a.heard,a.p,a.sus,a.heardM,a.echoM,a.eligibleM,a.switchedM,lifeLabels[phase(a.age)],...profiles.get(id).records[a.year].slice(20,27),profiles.get(id).dead??null])]);draw()
 }
 
 
 function pairView(i){
+ if(!sample()[i])return msg('這一年沒有完整對話。');
  const pair=sample()[i], [a,b,c]=pair;
  const word=turnLanguage;
  const follows=a.code>0&&!c.code?'從台語改講華語':!a.code&&c.code?'從華語改講台語':c.code?'繼續用台語':'繼續用華語';
  const turns=pair.map((t,k)=>`<section style="--turn:${t.code?'#5740c7':'#a7480c'}"><span>${['①','②','③'][k]} ${t.age} 歲 · #${t.id}</span><strong>${word(t.code)}</strong><small>講台語機率 ${fmt(t.chance)}</small></section>`).join('');
 
  function actor(a,index){
-  return `<section class="actor"><div class="say" style="color:${a.code?'#5a42cf':'#b45112'}">${icon('speech')}${index?'回應':'發話'}・${a.code?'台語 '+(a.code===1?'A':'B'):'華語'}</div><div class="actorName"><strong>${a.age} 歲</strong>　居民 #${a.id}</div><div>社區 ${Math.ceil(a.h/30)}・第 ${a.h} 戶</div><div>口說能力　${fmt(a.p)}</div><div>使用習慣　${fmt(a.hb)}</div><div>順應係數　${a.susceptibility.toFixed(2)}</div><div>全年講台語 ${a.t}／${a.n} 次</div><button class="link track" id="trace${index}">查看個人歷程</button><button class="followBtn" id="follow${index}">${focusId===a.id?'取消跟隨':'在場景跟隨 #'+a.id}</button></section>`
+  return `<section class="actor"><div class="say" style="color:${a.code?'#5a42cf':'#b45112'}">${icon('speech')}${index?'回應':'發話'}・${a.code?'台語 '+(a.code===1?'A':'B'):'華語'}</div><div class="actorName"><strong>${a.age} 歲</strong>　居民 #${a.id}</div><div>社區 ${a.zone}・第 ${a.h} 戶</div><div>口說能力　${fmt(a.p)}</div><div>使用習慣　${fmt(a.hb)}</div><div>順應係數　${a.susceptibility.toFixed(2)}</div><div>全年講台語 ${a.t}／${a.n} 次</div><button class="link track" id="trace${index}">查看個人歷程</button><button class="followBtn" id="follow${index}">${focusId===a.id?'取消跟隨':'在場景跟隨 #'+a.id}</button></section>`
  }
- popup(names[pair.d]+'對話・第 '+year+' 年 #'+(pair.event+1),`<div class="seqTurns">${turns}</div>
+ popup(names[pair.d]+'對話・社區 '+pair.area+'・第 '+year+' 年 #'+(pair.event+1),`<div class="seqTurns">${turns}</div>
  <p>${a.age} 歲的居民 #${a.id} 先用${a.code?'台語':'華語'}開口，${b.age} 歲的居民 #${b.id} 用${b.code?'台語':'華語'}回答。第三句，#${a.id} ${follows}。${isSwitch(pair)?'這一段計入年長者聽到華語後改口的次數。':''}</p>
  ${pairExperience(pair)}
  <h3>如果第二句換一種語言</h3>
@@ -1514,7 +1854,7 @@ function pairView(i){
  <div class="notice">兩人相差 ${Math.abs(a.age-b.age)} 歲。${a.age>b.age?'第二句若為華語，第一位居民的選擇會依一般順應、華語順應與年齡差的設定計算。':'第三句適用一般順應及華語順應規則，年齡差的額外效果只適用於較年長的一方。'}兩個條件的機率相差 ${Math.abs(c.ifM-c.ifT).toFixed(1)} 個百分點。</div>
  <div class="duo">${actor(a,0)}${actor(b,1)}</div>
  <div class="actions"><button class="link" id="tiesA">#${a.id} 的互動網絡</button><button class="link" id="tiesB">#${b.id} 的互動網絡</button></div>
- ${pair.d>=2&&a.age>=6&&b.age>=6&&Math.ceil(a.h/30)!==Math.ceil(b.h/30)?`<p>跨社區對話。${a.code&&b.code?'前兩句都講台語，計入雙向台語對話。':'雙向台語對話依前兩句判定。'}</p>`:''}
+ ${pair.d>=2&&a.age>=6&&b.age>=6&&a.zone!==b.zone?`<p>跨社區對話。${a.code&&b.code?'前兩句都講台語，計入雙向台語對話。':'雙向台語對話依前兩句判定。'}</p>`:''}
  <small>順應係數是個人對華語的敏感程度，1 為一般強度。台語 A、B 為假想變體。「在場景跟隨」會優先顯示這位居民在各場域的實際模擬對話。個人歷程可查看每年的使用率。</small><div class="actions"><button class="outline" id="another">換一組對話</button><button class="primary" id="back">返回場景</button></div>`);
  [a,b].forEach((actor,j)=>$('follow'+j).onclick=()=>{
   focusId=focusId===actor.id?0:actor.id;exampleMode=false;
@@ -1534,10 +1874,10 @@ $('unfollow').onclick=()=>{focusId=0;exampleMode=false;displayPairs()};
 $('stageHelp').onclick=()=>{
  flush();const r=here();
  const counts=[0,0,0,0];
- for(const event of r.stage.tape)counts[(event>>>18)&3]++;
+ for(const event of r.stage.tape)counts[decodeEvent(event).d]++;
  popup('場景中的對話從哪裡來？',`<div class="notice">第 ${year} 年的 ${pretty(r.stage.tape.length)} 段完整對話中，這一批顯示 ${visible.length} 組。每人同時只會出現一次。畫面下方的數字是兩人年齡，三個色點依序代表三句話。</div>
  <table><tr><th>場域</th><th>當年完整對話</th><th>畫面組數</th></tr>${names.map((name,d)=>`<tr><td>${name}</td><td>${pretty(counts[d])}</td><td>${visible.filter(v=>v.d===d).length}</td></tr>`).join('')}</table>
- <p>每年先將完成三句的對話打散。動態分配在第一批優先呈現四個場域，後續每批抽看十段，跳過居民重複或場域已有三組的對話。若不足四組，會繼續補抽。某一批有場域空著，仍可查看該場域的全年統計。</p>
+ <p>每年先將完成三句的對話打散。動態分配在第一批優先呈現四個場域，後續每批抽看十段，跳過居民重複或場域已有三組的對話。若不足四組，會繼續補抽。人口或對話不足時，按實際可配對組數顯示。某一批有場域空著，仍可查看該場域的全年統計。</p>
  <p>選擇每區固定組數可以比較場域。開啟「自動換組」後，同一年也會輪換。關閉後可按交錯箭頭手動換組。開始模擬後，每兩輪對話推進一年。暫停年份可繼續觀察當年其他對話。</p>
  <p>點選人物，再選「在場景跟隨」，每批都會優先選取這位居民的一段對話。若該年沒有紀錄，可切換年份繼續觀察。「看模擬改口案例」會暫時優先顯示年長方改講華語的案例。</p>
  <p>居民的配對、語言和回應均取自當年模擬。位置及步伐只供辨識。換組、跟隨、顯示密度和播放速度只改變呈現方式。年度統計包含所有發話，也包含未滿 3 歲者只聽的互動。</p>
@@ -1551,7 +1891,7 @@ function updateControls(){
  $('roll').title=autoSwap?'切換為手動換組':'開啟同年度自動換組';
  $('density').value=density;
  $('unfollow').hidden=!focusId;
- if(focusId)$('unfollow').textContent='跟隨 #'+focusId+(exampleMode?'・案例中':visible.some(v=>v.focus)?'':'・本年無對話')+' ×';
+ if(focusId)$('unfollow').textContent='跟隨 #'+focusId+(exampleMode?'・案例中':visible.some(v=>v.focus)?'':profiles.get(focusId)?.dead<=year?'・已死亡':profiles.get(focusId)?.first>year?'・尚未出生':'・本年無完整對話')+' ×';
  $('unfollow').title='取消跟隨居民';
  $('roundLabel').textContent='第 '+year+' 年・'+(exampleMode?'改口案例':'第 '+(batch+1)+' 批')+'・'+visible.length+' 組';
 }
@@ -1567,7 +1907,7 @@ function displayPairs(walk=false){
  $('labels').innerHTML=views.places.map((k,d)=>`<span>${icon(keys[k][2])}${keys[k][0]}<small>${counts[d]} 組</small></span>`).join('');
  $('targets').innerHTML=visible.map((pair,i)=>{
   const [a,b]=pair;
-  const title=names[pair.d]+'・#'+a.id+'（'+a.age+' 歲）與 #'+b.id+'（'+b.age+' 歲）・'+pair.map(t=>turnLanguage(t.code)).join(' → ');
+  const title=names[pair.d]+'・社區 '+pair.area+'・#'+a.id+'（'+a.age+' 歲）與 #'+b.id+'（'+b.age+' 歲）・'+pair.map(t=>turnLanguage(t.code)).join(' → ');
   pair.focusId=focusId;
   const caption=`<span class="pairCap">${a.age} · ${b.age}<span>${pair.map(t=>`<b style="--lang:${t.code?'#6043d8':'#e77a37'}"></b>`).join('')}</span></span>`;
   return `<button class="${pair.focus?'pinned':''}" data-index="${i}" data-first="${i===0||visible[i-1].d!==pair.d?1:0}" style="left:${(pair.cx-pair.width/2)/6.4}%;width:${pair.width/6.4}%" title="${title}" aria-label="${title}，點選查看對話">${caption}</button>`
@@ -1577,7 +1917,7 @@ function displayPairs(walk=false){
   btn.onpointerdown=()=>{stageLock=true};
   btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=()=>{stageLock=false};
  });
- stageLock=false;updateControls();renderScene()
+ stageLock=false;lifeTrack();updateControls();renderScene()
 }
 function animate(now){
  requestAnimationFrame(animate);
@@ -1632,14 +1972,15 @@ views.main.forEach(k=>$('help-'+k).onclick=()=>statHelp(k));
 $('barlist').innerHTML=views.places.map(k=>`<div><div class="barTop">${icon(keys[k][2])}${keys[k][0]}<strong id="bar-${k}"></strong></div><div class="barBg"><div class="barFg" id="fg-${k}" style="background:${keys[k][1]}"></div><span class="mark" id="mark-${k}" hidden></span></div></div>`).join('');
 $('barHelp').onclick=()=>{const r=here();popup('各場域台語發話率',`<p>各場域的分母是該場域的全部發話，一段完整對話依三句話分別計數。未滿 3 歲的孩子只接收語言輸入。</p><table><tr><th>場域</th><th>台語發話</th><th>全部發話</th><th>使用率</th></tr>${views.places.map((k,i)=>`<tr><td>${names[i]}</td><td>${r.num[i]}</td><td>${r.den[i]}</td><td>${fmt(r[k])}</td></tr>`).join('')}</table><small>家庭限同戶成員，學校包括師生與同儕，社區指一般居民交流，職場限 18 至 64 歲的工作人口。比較模式的黑色刻度為對照值。</small>`)};
 function spark(k){
- const data=series.map(r=>r[k]),lo=Math.min(...data),hi=Math.max(...data),span=Math.max(6,hi-lo),y=v=>36-(v-lo)*29/span,x=i=>4+102*i/years;
- const path='M'+data.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join('L');
- $('spark-'+k).innerHTML=`<defs><linearGradient id="gr-${k}" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${keys[k][1]}" stop-opacity=".22"/><stop offset="100%" stop-color="${keys[k][1]}" stop-opacity=".01"/></linearGradient></defs><path d="${path}L106 42H4Z" fill="url(#gr-${k})"/><path d="${path}" stroke="${keys[k][1]}" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="${x(year)}" cy="${y(data[year])}" r="3.2" fill="${keys[k][1]}" stroke="white" stroke-width="1.1"/>`;
+ const data=series.map(r=>r[k]),valid=data.filter(v=>v!=null),lo=Math.min(...valid),hi=Math.max(...valid),span=Math.max(6,hi-lo),y=v=>36-(v-lo)*29/span,x=i=>4+102*i/years;
+ const path=data.map((v,i)=>v==null?'':(data[i-1]==null?'M':'L')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('');
+ const color=keys[k][1];
+ $('spark-'+k).innerHTML=`<path d="${path}" stroke="${color}" stroke-width="2" fill="none" stroke-linejoin="round"/>${data[year]==null?'':`<circle cx="${x(year)}" cy="${y(data[year])}" r="3.2" fill="${color}" stroke="white" stroke-width="1.1"/>`}`
 }
 function makeLegend(){
  $('legend').innerHTML=views[mode].map(k=>`<button data-key="${k}" aria-pressed="${!hidden.has(k)}" class="${hidden.has(k)?'disabled':''}"><b class="stroke" style="--c:${keys[k][1]}"></b>${mode==='ages'&&k==='kids'?'6–17 歲':keys[k][0]}</button>`).join('')+(ref?'<span><b class="stroke" style="border-top:2px dashed #7c8296"></b>對照</span>':'');
  all('#legend button').forEach(b=>b.onclick=()=>{let k=b.dataset.key;if(hidden.has(k))hidden.delete(k);else if(hidden.size+1<views[mode].length)hidden.add(k);else hidden.clear();makeLegend();chart()});
- const explanation={adapt:'再次交談指上年在同一場域聊過。依關係選人只計採用舊關係加權抽樣者，兩項分母皆為家庭以外的對話數。三句同語包含台語和華語，分母為全場域完整對話數。',districts:'依發話者居住的社區分組，合併家庭、學校、社區與職場。每條線代表該區居民當年所有發話中使用台語的百分比。',layers:'各組以當年發話者的實歲分組，分母為該組全部發話。點選圖例可以隱藏曲線。',switches:'年長方用台語開口，依年幼方第二句的語言分組，計算年長方第三句改講華語的比率。無符合對話時留白。',matched:'固定同一組人及場域，只改變年幼方第二句的語言。曲線是年長方第三句改講華語的平均機率。',following:'前一句是華語時，第二、三句也講華語的比率。橘線限回話者比對方年長的情況。',population:'各年齡組中主要使用台語者的比例。第 0 年依普查推估分組，後續以年初台語使用習慣達 0.5 為準。兒童曲線只計 6–14 歲。',goals:`水平點線為復振理想值。橘線標示人口普及 ${fmt(goals.able)}，紫線標示雙向對話 ${fmt(goals.bridge)}。兩條跨社區曲線共用社區與職場的跨區對話總數作分母。`,trans:'兒少指 6–17 歲。回應率以家人先講台語的對話為分母。無符合對話時留白。',forms:'A、B 代表兩種假想的台語變體。曲線顯示台語發話中選用 B 的比率，分母為零時留白。'};
+ const explanation={headcount:'人數依當年實歲分組。6–17 歲就學，18–64 歲就業，65 歲起退休。',turnover:'每年人口等於上年人口加出生、減死亡。第 0 年為起始人口。四區內的遷居不改變總人口。',mobility:'活動按人次，就學與就業分別按學生與工作人口，遷居按上年居民中仍在世的人計算。跨區表示目的地與居住地不同，遷居則比較前後居住地。',adapt:'再次交談指上年在同一場域聊過。依關係選人只計採用舊關係加權抽樣者，兩項分母皆為家庭以外的對話數。三句同語包含台語和華語，分母為全場域完整對話數。',districts:'依發話者居住的社區分組，合併家庭、學校、社區與職場。每條線代表該區居民當年所有發話中使用台語的百分比。',layers:'各組以當年發話者的實歲分組，分母為該組全部發話。點選圖例可以隱藏曲線。',switches:'年長方用台語開口，依年幼方第二句的語言分組，計算年長方第三句改講華語的比率。無符合對話時留白。',matched:'固定同一組人及場域，只改變年幼方第二句的語言。曲線是年長方第三句改講華語的平均機率。',following:'前一句是華語時，第二、三句也講華語的比率。橘線限回話者比對方年長的情況。',population:'各年齡組中主要使用台語者的比例。第 0 年依普查推估分組，後續以年初台語使用習慣達 0.5 為準。兒童曲線只計 6–14 歲。',goals:`水平點線為復振理想值。橘線標示人口普及 ${fmt(goals.able)}，紫線標示雙向對話 ${fmt(goals.bridge)}。兩條跨社區曲線共用社區與職場的跨區對話總數作分母。`,trans:'兒少指 6–17 歲。回應率以家人先講台語的對話為分母。無符合對話時留白。',forms:'A、B 代表兩種假想的台語變體。曲線顯示台語發話中選用 B 的比率，分母為零時留白。'};
  $('extra').textContent=explanation[mode]||'';$('extra').hidden=!explanation[mode]
 }
 $('view').onchange=e=>{mode=e.target.value;hidden.clear();makeLegend();chart()};
@@ -1653,7 +1994,10 @@ function chart(){
  const L=42,R=w-14,T=11,B=h-27;
  let lines=views[mode].filter(k=>!hidden.has(k));
  const maximum=Math.max(...lines.flatMap(k=>series.map((r,i)=>Math.max(r[k]||0,ref?.series[i][k]||0))));
- const top=mode==='goals'?100:Math.min(100,Math.max(20,Math.ceil(maximum/20)*20));
+ const peopleChart=['headcount','turnover'].includes(mode);
+ const unit=mode==='turnover'?4:40;
+ const showVal=v=>peopleChart?(v==null?'—':v+' 人'):fmt(v);
+ const top=peopleChart?Math.max(unit,Math.ceil(maximum/unit)*unit):mode==='goals'?100:Math.min(100,Math.max(20,Math.ceil(maximum/20)*20));
  const x=n=>L+n/years*(R-L),y=v=>B-v/top*(B-T);
  graph={w,L,R,x};
  function stroke(pts,c,weight,dash=[]){
@@ -1662,7 +2006,7 @@ function chart(){
   g.stroke();g.setLineDash([])
  }
  g.font='12px -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif';g.fillStyle='#65708a';g.textAlign='right';g.textBaseline='middle';
- for(let i=0;i<=4;i++){let v=i*top/4;stroke([[L,y(v)],[R,y(v)]],'#e4e7f0',1,i?[3,4]:[]);g.fillText(v+'%',L-8,y(v))}
+ for(let i=0;i<=4;i++){let v=i*top/4;stroke([[L,y(v)],[R,y(v)]],'#e4e7f0',1,i?[3,4]:[]);g.fillText(v+(peopleChart?'人':'%'),L-8,y(v))}
  const ticks=w<445?4:5;g.textAlign='center';
  for(let i=0;i<=ticks;i++){const n=Math.round(i*years/ticks);g.fillText(n+(i===ticks?' 年':''),x(n)-(i===ticks?5:0),B+17)}
  if(mode==='goals')for(const k of goalKeys)if(!hidden.has(k)){
@@ -1677,7 +2021,7 @@ function chart(){
  for(let k of lines){if(series[pos][k]==null)continue;g.beginPath();g.arc(x(pos),y(series[pos][k]),4.1,0,Math.PI*2);g.fillStyle=keys[k][1];g.fill();g.lineWidth=1.6;g.strokeStyle='#fff';g.stroke()}
  const tip=$('tip');tip.hidden=hover<0;
  if(hover>=0){
-  tip.innerHTML=`<strong>第 ${pos} 年（${series[pos].calendar}）${ref?'　目前／對照':''}</strong>`+lines.map(k=>`<div><b class="dot" style="--c:${keys[k][1]}"></b>${keys[k][0]}　${fmt(series[pos][k])}${ref?'／'+fmt(ref.series[pos][k]):''}</div>`).join('');
+  tip.innerHTML=`<strong>第 ${pos} 年（${series[pos].calendar}）${ref?'　目前／對照':''}</strong>`+lines.map(k=>`<div><b class="dot" style="--c:${keys[k][1]}"></b>${keys[k][0]}　${showVal(series[pos][k])}${ref?'／'+showVal(ref.series[pos][k]):''}</div>`).join('');
   tip.style.left=limit(x(pos)+tip.offsetWidth+16>w?x(pos)-tip.offsetWidth-10:x(pos)+10,0,Math.max(0,w-tip.offsetWidth))+'px'
  }
 }
@@ -1692,18 +2036,18 @@ new ResizeObserver(chart).observe($('chartWrap'));
 function paint(walk=false){
  $('year').value=year;fill($('year'));$('yearLabel').textContent=year;$('year').setAttribute('aria-valuetext','第 '+year+' 年');
  $('step').disabled=year===years;$('rewind').disabled=!year&&!running;playLabel();if(shownRecord!==here())displayPairs(walk);
- const r=here(),base=ref?.series[year];goalPanel();agePanel(r,base);casPanel(r);
+ const r=here(),base=ref?.series[year];goalPanel();agePanel(r,base);casPanel(r);lifePanel(r);
  $('baseBadge').textContent=r.calendar+(year?' 模擬':' 模型起點');$('baseRate').textContent=fmt(r.primary);
  $('basePeople').textContent=r.core+'／'+r.eligible+' 人';$('baseRate').title=r.core+'／'+r.eligible+' 人，6–14 歲為 '+r.youngCore+'／'+r.youngN+' 人';
  $('year').setAttribute('aria-valuetext','第 '+year+' 年，西元 '+r.calendar+' 年');
- views.main.forEach(k=>{$('val-'+k).innerHTML=r[k].toFixed(1)+'<small>%</small><span class="simTag">模擬</span>';spark(k);
+ views.main.forEach(k=>{$('val-'+k).innerHTML=(r[k]==null?'—':r[k].toFixed(1)+'<small>%</small>')+'<span class="simTag">模擬</span>';spark(k);
  $('diff-'+k).hidden=!ref;if(ref)$('diff-'+k).textContent=delta(r[k],base[k])});
- views.places.forEach(k=>{$('bar-'+k).textContent=fmt(r[k]);$('fg-'+k).style.width=r[k]+'%';$('mark-'+k).hidden=!ref;if(ref)$('mark-'+k).style.left='calc('+base[k]+'% - 2px)'});
+ views.places.forEach(k=>{$('bar-'+k).textContent=fmt(r[k]);$('fg-'+k).style.width=(r[k]??0)+'%';$('mark-'+k).hidden=!ref||base[k]==null;if(ref&&base[k]!=null)$('mark-'+k).style.left='calc('+base[k]+'% - 2px)'});
  chart()
 }
 function recalc(resetRef=false){
  clearTimeout(redrawTimer);redrawTimer=null;hover=-1;version++;if(pendingPreview)showIntervention();pendingPreview=false;
- series=simulation(p,seed,years);
+ series=simulation(p,seed,years);indexLives();
  if(ref&&resetRef)ref.series=simulation(ref.p,seed,years,false);
  $('compared').hidden=!ref;
  if(ref){
@@ -1719,7 +2063,7 @@ $('compare').onclick=()=>{
  popup('情境比較',`<p>同一組虛擬居民、相同的隨機種子，分別套用兩套參數。先保留目前情境，再調整左側參數，就能比較兩條歷年曲線。</p>
  <div class="notice">目前為「${presetName(p)}」，${ref?'對照':'預設對照'}為「${presetName(base)}」。${!changes.length?'兩者數值相同。':'共有 '+changes.length+' 項參數不同。'}</div>
  ${changes.length?`<table><tr><th>參數</th><th>目前</th><th>對照</th></tr>${changes.map(k=>`<tr><td>${configs[k].label}</td><td>${p[k]}${configs[k].unit}</td><td>${base[k]}${configs[k].unit}</td></tr>`).join('')}</table>`:''}
- ${ref?`<h3>第 ${year} 年</h3><div class="tablebox"><table><tr><th>指標</th><th>目前</th><th>對照</th><th>相差</th></tr>${[...views.main,...views.population,'bridge','opening',...views.trans,...views.layers,...views.switches,...views.matched,...views.following,...views.adapt,...districts,'variant'].map(k=>`<tr><td>${keys[k][0]}</td><td>${fmt(here()[k])}</td><td>${fmt(ref.series[year][k])}</td><td>${delta(here()[k],ref.series[year][k])}</td></tr>`).join('')}</table></div>`:''}
+ ${ref?`<h3>第 ${year} 年</h3><div class="tablebox"><table><tr><th>指標</th><th>目前</th><th>對照</th><th>相差</th></tr>${[...views.main,...views.population,'bridge','opening',...views.trans,...views.layers,...views.switches,...views.matched,...views.following,...views.adapt,...views.mobility,...districts,'variant'].map(k=>`<tr><td>${keys[k][0]}</td><td>${fmt(here()[k])}</td><td>${fmt(ref.series[year][k])}</td><td>${delta(here()[k],ref.series[year][k])}</td></tr>`).join('')}</table></div>`:''}
  <div class="actions"><button class="primary" id="keep">${ref?'以目前情境取代對照':'保留目前情境作對照'}</button><button class="outline" id="pinDefault">以基準情境作對照</button>${ref?'<button class="link" id="swap">互換兩組參數</button>':''}</div>`);
  $('keep').onclick=()=>pin(p);$('pinDefault').onclick=()=>pin(defaults);if(ref)$('swap').onclick=()=>{let old=p;p={...ref.p};sync();pin(old)}
 };
@@ -1751,19 +2095,19 @@ function baselineCSV(){
  ])
 }
 function yearsCSV(){
- const kk=[...views.main,'mature','elder',...views.trans,...views.places,'bridge','opening','variant',...views.population,...views.layers,...views.switches,...views.matched,...views.following,...views.adapt,...districts];
- const countFields={nonKin:'家庭外對話數',repeatN:'與上年同場域對象交談次數',routedN:'依關係配對次數',triples:'完整對話數',alignedN:'三句同語次數',heardM:'聽到華語的回合',echoM:'跟著講華語次數',oldHeardM:'年長方聽到華語的回合',oldEchoM:'年長方跟著講華語次數',afterMN:'年長方先講台語而對方回華語',afterMM:'對方回華語後改講華語',afterTN:'年長方先講台語而對方回台語',afterTM:'對方回台語後改講華語',matchedN:'同組重算對話數'};
+ const kk=[...views.main,'mature','elder',...views.trans,...views.places,'bridge','opening','variant',...views.population,...views.layers,...views.switches,...views.matched,...views.following,...views.adapt,...views.mobility,...districts];
+ const countFields={population:'在世人口',under6:'未滿6歲人數',students:'就學人數',workers:'在職人數',seniors:'退休人數',households:'家戶數',babies:'出生人數',died:'死亡人數',started:'入學人數',employed:'開始就業人數',retired:'開始退休人數',relocated:'遷居人數',nonKin:'家庭外對話數',repeatN:'與上年同場域對象交談次數',routedN:'依關係配對次數',triples:'完整對話數',alignedN:'三句同語次數',heardM:'聽到華語的回合',echoM:'跟著講華語次數',oldHeardM:'年長方聽到華語的回合',oldEchoM:'年長方跟著講華語次數',afterMN:'年長方先講台語而對方回華語',afterMM:'對方回華語後改講華語',afterTN:'年長方先講台語而對方回台語',afterTM:'對方回台語後改講華語',matchedN:'同組重算對話數'};
  const head=['組別','情境','情境種子','模擬年','西元年','階段','當年種子','6歲以上主要使用人數','6至14歲主要使用人數','6至14歲人數',...kk.map(k=>keys[k][0]+(views.places.includes(k)||districts.includes(k)||views.layers.includes(k)||['mature','elder'].includes(k)?'台語發話率':views.matched.includes(k)?'時年長方改講華語機率':'')+'(%)'),...Object.values(countFields),...ageBands.flatMap(g=>['人數','全部發話','台語發話'].map(v=>g+'歲'+v)),'總發話','台語發話','台語變體B發話','兒少總發話','兒少台語發話','達門檻人數','6歲以上人數','成人對兒少家庭發話','成人對兒少家庭台語發話','成人先講台語的家庭對話','兒少以台語回應次數',...names.flatMap(n=>[n+'總發話',n+'台語發話']),'當年政策強度(%)','跨社區對話總次數','跨社區台語開口次數','跨社區雙向台語對話次數','能說台語人口目標(%)','跨社區雙向台語對話目標(%)','兩項同時達標(1為是)','人口距目標(百分點，正值為超過)','雙向對話距目標(百分點，正值為超過)',...ranges.map(k=>configs[k].label+'('+configs[k].unit+')')];
- const rows=(s,par,tag)=>s.map(r=>{const active=settingsFor(par,r.year);return [tag,presetName(par),seed,r.year,r.calendar,r.year?'情境模擬':'現況推估',r.year?seed:202611,r.core,r.youngCore,r.youngN,...kk.map(k=>r[k]),...Object.keys(countFields).map(k=>r[k]),...r.ageN.flatMap((n,i)=>[r.agePop[i],n,r.ageT[i]]),r.total,r.tai,r.bTotal,r.childN,r.childT,r.ableN,r.eligible,r.parentN,r.parentT,r.sent,r.returned,...r.den.flatMap((v,i)=>[v,r.num[i]]),r.policy,r.crossN,r.crossStart,r.crossBoth,goals.able,goals.bridge,+meets(r,goals),r.able-goals.able,r.bridge==null?null:r.bridge-goals.bridge,...ranges.map(k=>active[k])]});
+ const rows=(s,par,tag)=>s.map(r=>{const active=settingsFor(par,r.year);return [tag,presetName(par),seed,r.year,r.calendar,r.year?'情境模擬':'現況推估',r.year?seed:202611,r.core,r.youngCore,r.youngN,...kk.map(k=>r[k]),...Object.keys(countFields).map(k=>r[k]),...r.ageN.flatMap((n,i)=>[r.agePop[i],n,r.ageT[i]]),r.total,r.tai,r.bTotal,r.childN,r.childT,r.ableN,r.eligible,r.parentN,r.parentT,r.sent,r.returned,...r.den.flatMap((v,i)=>[v,r.num[i]]),r.policy,r.crossN,r.crossStart,r.crossBoth,goals.able,goals.bridge,+meets(r,goals),r.able==null?null:r.able-goals.able,r.bridge==null?null:r.bridge-goals.bridge,...ranges.map(k=>active[k])]});
  csv('年度統計',[head,...rows(series,p,'目前'),...(ref?rows(ref.series,ref.p,'對照'):[])])
 }
 function agentCSV(){
- csv('第'+year+'年_虛擬居民',[['當年種子','年度','西元年','居民編號','家庭編號','年齡','年初口說能力(0–1)','年初使用習慣(0–1)','年初變體B傾向(0–1)','總發話','台語發話','接收發話','接收台語','變體B發話','2026使用類別（2主要、1次要、0其他、-1未滿6歲或後加入）','個人華語順應係數','聽到華語的回合','跟著講華語次數','對年幼者先講台語而對方回華語','隨後改講華語次數','家庭外對話數','與上年同場域對象交談次數','依關係配對次數'],...here().agents.map(row=>[year?seed:202611,year,here().calendar,...row])])
+ csv('第'+year+'年_虛擬居民',[['當年種子','年度','西元年','居民編號','家庭編號','年齡','年初口說能力(0–1)','年初使用習慣(0–1)','年初變體B傾向(0–1)','總發話','台語發話','接收發話','接收台語','變體B發話','2026使用類別（2主要、1次要、0其他、-1未滿6歲或後加入）','個人華語順應係數','聽到華語的回合','跟著講華語次數','對年幼者先講台語而對方回華語','隨後改講華語次數','家庭外對話數','與上年同場域對象交談次數','依關係配對次數','居住社區','就學社區(0無)','工作社區(0無)','活動1(0無)','活動2(0無)','活動3(0無)','活動4(0無)','原社區(0新生)','出生時照顧者(0無紀錄)'],...here().agents.map(row=>[year?seed:202611,year,here().calendar,...row])])
 }
 function pairCSV(allYear=false){
  const part=a=>[a.id,a.h,a.age,['華語','台語 A','台語 B'][a.code]];
  const events=allYear?Array.from(here().stage.tape,(_,i)=>viewEvent(here(),i)):visible;
- csv('第'+year+'年_'+(allYear?'全年完整對話':'畫面對話_第'+(batch+1)+'批'),[['當年種子','年度','西元年','畫面批次','年度對話編號','場域','發話者編號','家庭編號','年齡','發話語言','回應者編號','家庭編號','年齡','回應語言','發話者社區','回應者社區','計入跨社區對話','前兩句雙向台語','第三句居民編號','第三句語言','第一句台語機率(%)','第二句台語機率(%)','第三句台語機率(%)','若對方回華語則第三句華語機率(%)','若對方回台語則第三句華語機率(%)','第一人年齡減第二人年齡','年長方台華華改口','第一人順應係數','第二人順應係數','配對來源','第一人對第二人的記憶_交談前','第一人對第二人的記憶_交談後','第二人對第一人的記憶_交談前','第二人對第一人的記憶_交談後','第一人年初場域慣例(%)','第二人年初場域慣例(%)','首句移除當下記憶及慣例後台語機率(%)','第二句移除當下記憶及慣例後台語機率(%)'],...events.map(([a,b,c],i)=>[year?seed:202611,year,here().calendar,allYear?null:batch+1,events[i].event+1,names[events[i].d],...part(a),...part(b),Math.ceil(a.h/30),Math.ceil(b.h/30),+(events[i].d>=2&&a.age>=6&&b.age>=6&&Math.ceil(a.h/30)!==Math.ceil(b.h/30)),+(a.code>0&&b.code>0),c.id,turnLanguage(c.code),a.chance,b.chance,c.chance,c.ifM,c.ifT,a.age-b.age,+isSwitch([a,b,c]),a.susceptibility,b.susceptibility,...pairFields(events[i])])])
+ csv('第'+year+'年_'+(allYear?'全年完整對話':'畫面對話_第'+(batch+1)+'批'),[['當年種子','年度','西元年','畫面批次','年度對話編號','場域','發話者編號','家庭編號','年齡','發話語言','回應者編號','家庭編號','年齡','回應語言','發話者社區','回應者社區','計入跨社區對話','前兩句雙向台語','第三句居民編號','第三句語言','第一句台語機率(%)','第二句台語機率(%)','第三句台語機率(%)','若對方回華語則第三句華語機率(%)','若對方回台語則第三句華語機率(%)','第一人年齡減第二人年齡','年長方台華華改口','第一人順應係數','第二人順應係數','配對來源','第一人對第二人的記憶_交談前','第一人對第二人的記憶_交談後','第二人對第一人的記憶_交談前','第二人對第一人的記憶_交談後','第一人年初場域慣例(%)','第二人年初場域慣例(%)','首句移除當下記憶及慣例後台語機率(%)','第二句移除當下記憶及慣例後台語機率(%)','實際對話地社區'],...events.map(([a,b,c],i)=>[year?seed:202611,year,here().calendar,allYear?null:batch+1,events[i].event+1,names[events[i].d],...part(a),...part(b),a.zone,b.zone,+(events[i].d>=2&&a.age>=6&&b.age>=6&&a.zone!==b.zone),+(a.code>0&&b.code>0),c.id,turnLanguage(c.code),a.chance,b.chance,c.chance,c.ifM,c.ifT,a.age-b.age,+isSwitch([a,b,c]),a.susceptibility,b.susceptibility,...pairFields(events[i]),events[i].area])])
 }
 function chartPNG(){
  hover=-1;chart();
@@ -1776,19 +2120,22 @@ function chartPNG(){
  g.drawImage(cv,20,103,w-44,h);g.fillStyle='#65708a';g.font='13px sans-serif';g.fillText(mode==='goals'?`模擬第 ${year} 年　｜　點線目標　能說台語人口 ${fmt(goals.able)}・跨社區雙向台語對話 ${fmt(goals.bridge)}（假設）`:'虛擬人口情境模擬　｜　橫軸為模擬年度，圓點為第 '+year+' 年。',24,h+131);
  c.toBlob(blob=>{if(blob)download('台語模擬_趨勢圖.png',blob);else msg('無法產生圖片')})
 }
-function state(){return {model:'taigi-generations-v1',revision:'2.0',scene:{heatMode:$('heatMode').value,batch,autoSwap,focusId,density,exampleMode},baseYear:current.baseYear,languageCensus:current.censusYear,goals,params:p,seed,years,year,mode,reference:ref?.p||null}}
+function state(){return {model:'taigi-generations-v1',revision:'2.1',scene:{flowMode:$('flowMode').value,heatMode:$('heatMode').value,batch,autoSwap,focusId,density,exampleMode},baseYear:current.baseYear,languageCensus:current.censusYear,goals,params:p,seed,years,year,mode,reference:ref?.p||null}}
 function loadState(s){
  if(!s||!s.params)throw Error('format');
  const restored=s.goals??ideal1915;
  if(!goalKeys.every(k=>Number.isFinite(restored[k])&&restored[k]>=.1&&restored[k]<=100&&Math.abs(Math.round(restored[k]*10)-restored[k]*10)<1e-6))throw Error('goals');
  if(!s.revision){s.params={link:0,...s.params};if(s.reference)s.reference={link:0,...s.reference}}
 
- if(![undefined,'1.0','1.1','1.2','1.3','1.4','2.0'].includes(s.revision))throw Error('revision');
- if(s.revision!=='2.0'){
+ if(![undefined,'1.0','1.1','1.2','1.3','1.4','2.0','2.1'].includes(s.revision))throw Error('revision');
+ if(s.revision!=='2.1'){
+  const upgradeLife=a=>({...window.Taigi.lifeDefaults,...a});s.params=upgradeLife(s.params);if(s.reference)s.reference=upgradeLife(s.reference)
+ }
+ if(!['2.0','2.1'].includes(s.revision)){
   const classic=a=>({...a,...casDefaults,...noFeedback});
   s.params=classic(s.params);if(s.reference)s.reference=classic(s.reference)
  }
- if(!['1.3','1.4','2.0'].includes(s.revision)){
+ if(!['1.3','1.4','2.0','2.1'].includes(s.revision)){
   const upgrade=obj=>({ageBias:defaults.ageBias,mandarin:defaults.mandarin,downward:defaults.downward,...obj});
   s.params=upgrade(s.params);if(s.reference)s.reference=upgrade(s.reference)
  }
@@ -1797,6 +2144,7 @@ function loadState(s){
  const copy=v=>Object.fromEntries(ranges.map(k=>[k,v[k]]));
  pause();goals={able:restored.able,bridge:restored.bridge};p=copy(s.params);seed=s.seed;years=s.years;year=s.year;
  const view=s.scene||{};
+ $('flowMode').value=['0','1','2','3'].includes(view.flowMode)?view.flowMode:'0';
  $('heatMode').value=['use','norm','variant','form'].includes(view.heatMode)?view.heatMode:'use';
  pendingPreview=false;batch=Number.isSafeInteger(view.batch)&&view.batch>=0&&view.batch<10000000?view.batch:0;
  density=[0,1,2,3].includes(view.density)?view.density:0;
@@ -1805,7 +2153,7 @@ function loadState(s){
  exampleMode=view.exampleMode===true;
  ref=s.reference?{p:copy(s.reference)}:null;$('view').value=mode=s.mode;hidden.clear();sync();recalc(true)
 }
-$('file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>100000)throw Error();const state=JSON.parse(await file.text());loadState(state);msg(state.revision==='2.0'?'已載入情境與場景設定':'已重現舊版設定。可在「複雜自適應系統」開啟新增回饋。')}catch{msg('請選用本模擬室匯出的情境 JSON 檔')}finally{e.target.value=''}};
+$('file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>100000)throw Error();const state=JSON.parse(await file.text());loadState(state);msg(state.revision==='2.1'?'已載入情境與場景設定':'已載入舊參數，依新版生命歷程與流動規則重新模擬。')}catch{msg('請選用本模擬室匯出的情境 JSON 檔')}finally{e.target.value=''}};
 async function offline(){
  try{
   let doc;
@@ -1823,7 +2171,7 @@ async function offline(){
   download('台語世代模擬室.html',doc,'text/html;charset=utf-8')
  }catch{msg('下載失敗，請確認網路連線後重試')}
 }
-const actions={cells:cellsCSV,baseline:baselineCSV,years:yearsCSV,agents:agentCSV,pairs:()=>pairCSV(),allPairs:()=>pairCSV(true),chart:chartPNG,save:()=>download('台語世代模擬室_情境.json',JSON.stringify(state(),null,2),'application/json'),load:()=>$('file').click(),offline};
+const actions={events:lifeCSV,flows:flowCSV,cells:cellsCSV,baseline:baselineCSV,years:yearsCSV,agents:agentCSV,pairs:()=>pairCSV(),allPairs:()=>pairCSV(true),chart:chartPNG,save:()=>download('台語世代模擬室_情境.json',JSON.stringify(state(),null,2),'application/json'),load:()=>$('file').click(),offline};
 all('[data-action]').forEach(b=>b.onclick=()=>{menu(false);flush();actions[b.dataset.action]()});
 function quant(a,t){const v=a.filter(n=>n!=null).sort((a,b)=>a-b);if(!v.length)return null;const i=(v.length-1)*t;return v[Math.floor(i)]+(i%1)*(v[Math.ceil(i)]-v[Math.floor(i)])}
 let experimentId=0;
@@ -1831,7 +2179,7 @@ $('dialog').addEventListener('close',()=>experimentId++);
 $('ensemble').onclick=()=>{
  flush();popup('重複試驗',`<p>第 0 年固定，從第 1 年起改變種子。從種子 ${seed} 起，每次加 1，重複模擬至第 ${years} 年。${ref?'目前與對照情境使用配對的種子。':''}表格會顯示最後一年的中位數與第 10、90 百分位數。</p><div class="actions"><div class="selectbox"><select id="runs" aria-label="重複次數"><option value="10">10 次</option><option value="30" selected>30 次</option><option value="50">50 次</option></select></div><button class="primary" id="runBatch">開始試驗</button></div><div id="batchOutput"></div>`);
  $('runBatch').onclick=async()=>{
-  $('runBatch').disabled=true;$('runs').disabled=true;const id=++experimentId,ver=version,n=+$('runs').value,rr=[],kk=[...views.main,...views.population,'bridge','opening',...views.trans,...views.layers,...views.switches,...views.matched,...views.following,...views.adapt,...districts,'variant'];
+  $('runBatch').disabled=true;$('runs').disabled=true;const id=++experimentId,ver=version,n=+$('runs').value,rr=[],kk=[...views.main,...views.population,'bridge','opening',...views.trans,...views.layers,...views.switches,...views.matched,...views.following,...views.adapt,...views.mobility,...districts,'variant'];
   $('batchOutput').innerHTML='<progress id="progress" max="'+n+'" value="0"></progress><small id="count"></small>';
   for(let j=0;j<n;j++){
    await new Promise(resolve=>setTimeout(resolve,10));if(experimentId!==id||!$('dialog').open||ver!==version)return;
@@ -1855,9 +2203,13 @@ $('guide').onclick=()=>{
  <h3>復振理想值與介入條件</h3><p>台語在日治前期具有通用語功能。以 1915 年常用或副用台語的人口比例 85.3% 作為人口普及的參照，另訂 50% 為跨社區雙向台語對話的假設目標。目標只用於評估。左側「跨社區優先講台語」才會直接改變居民的語言選擇。</p><button class="link" id="guideHistory">檢視史料、計算方法與限制</button>
  <h3>如何進行一次比較</h3><p>在「情境比較」保留目前設定，調整一個參數，再按「開始模擬」或拖曳時間軸。折線圖畫出完整模擬期，圓點代表選取年度。實線為目前結果，虛線為對照。各組共用第 0 年的居民與對話。參數從第 1 年起影響互動，年末更新口說能力和使用習慣。若調整口說門檻，第 1 年起的分類標準也會改變。</p>
  <p>點選場景中的任一對居民，就能查閱發話紀錄。選「查看個人歷程」可比較個人與同戶成員的歷年變化。紫色代表台語，橘色代表華語。每輪呈現三句對話，人物下方是兩人的年齡，三個色點依序代表每一句的語言。播放鍵控制年度，每兩輪推進一年。「自動換組」讓同一年也能觀察不同居民。點選人物可在場景跟隨同一位居民。切換情境或調整參數時，若在第 0 年會移至第 1 年。</p>
- <details><summary>人口、家庭與互動網絡</summary><p>模型設有四個社區，各有 30 戶。起始人口依 2026 年的年齡結構配置，將居民依年齡排序，分為三等份，每戶由各組相同順位者組成。這是為了觀察跨代互動所做的簡化。每年年末全體增齡一歲，年滿 90 歲者退出，原戶加入一名新生兒。居民編號跟隨個人，家庭編號固定。居民在不同年齡會改變參與的場域。</p>
- <p>每年每位 3 歲以上居民發起四次家庭、四次社區交流。3 至 17 歲者另有七次校園互動，與同學或 25 至 59 歲的成人交談。師生互動由成人先發話。18 至 64 歲者另有四次職場互動。每次對話由甲開口、乙回答、甲再回話。若乙未滿 3 歲，只聽第一句，這段對話在此結束。跨社區雙向對話與家庭兒少回應均依前兩句判定。每一句都計入發話、接觸與年末學習。互動為抽樣單位，無法換算成實際談話時數。</p>
- <p>家庭以戶為單位。家庭外的對象依一般抽選及前一年的互動關係配對。第 0 年固定採用種子 202611。第 1 年起按照設定的種子抽樣。改變祖孫互動、跨區機會或教學等參數，可能改變配對對象。每年將完成三句的模擬對話另行打散，逐批顯示。第一批優先涵蓋各場域。後續動態分配每批選看十段，同一居民每批只出現一次，每區至多三組，若少於四組則繼續補抽。也可指定每區顯示一至三組。「看模擬改口案例」才會特別挑出改口對話。年度統計使用全部互動，畫面上的組數只代表本批樣本。人物外觀為示意。</p></details>
+ <details><summary>人口、家庭與互動網絡</summary><p>模型從四個居住區出發，每區 30 戶。起始人口依 2026 年的年齡結構配置，將居民依年齡排序，分為三等份，每戶由各組相同順位者組成。這是用來觀察跨代互動的合成家庭。居民終身沿用相同編號，語言能力與使用習慣逐年累積。家戶人數隨出生、死亡與照顧安排改變。</p>
+ <p>從第 1 年起，年初先依上一年實歲和<a href="https://ws.moi.gov.tw/Download.ashx?icon=..pdf&amp;n=MTE05bm05YWo5ZyLd2ViLnBkZg%3D%3D&amp;u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMzQ4OC8zODVmZDg5My03ZGYxLTRjMzItOGE0My1lMTM4MGU1ZjM3YWMucGRm" target="_blank" rel="noopener">內政部 114 年全國生命表</a>的各齡死亡機率乘上相對值抽樣，最高為 100%。85 歲以上為開放組，以 84 歲的風險為起點，假設死亡強度隨年齡指數增加，按 85 歲平均餘命 7.03 年擬合。110 歲為模型上限。死亡者退出當年人口及互動網絡，過往紀錄仍可查詢。</p>
+ <p>存活者增齡一歲，按戶抽選是否遷居。未成年者若無同戶成人，優先安排同區的成人照顧。另依<a href="https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2025.pdf#page=8" target="_blank" rel="noopener">內政部 2025 年粗出生率</a>估算出生機會。每名 18 至 49 歲照顧者的機率為上年總人口 × 0.00462 × 出生率相對值 ÷ 合資格人數，至多 1。無合資格者即無出生。每名新生兒自 0 歲起取得新編號，加入照顧者家戶。年齡分界與照顧配置皆為簡化假設。</p>
+ <p>未滿 3 歲者在家聆聽。每年每位 3 歲以上居民有四次家庭與四次社區互動機會。6 至 17 歲者另有七次校園互動，與同區就學的同學或在該區工作的 25 至 59 歲成人交談。師生互動由成人先發話。18 至 64 歲者另有四次職場互動。65 歲起退休，繼續參與家庭和社區活動。缺少適合的對象時略過該次互動。</p>
+ <p>跨區就學、就業及各次社區活動分別抽樣，跨區時其餘三個地區機會均等。第 1 年依情境種子分派就學、工作地，此後相同身分和居住地維持相同目的地。活動同一輪且到達同一區的居民才能在社區相遇。當地慣例依實際對話地點更新，四區居民的歷年發話率則按居住地分組。</p>
+ <p>每次對話由甲開口、乙回答、甲再回話。若乙未滿 3 歲，只聽第一句，這段對話在此結束。跨社區雙向對話與家庭兒少回應均依前兩句判定。每一句都計入發話、接觸與年末學習。互動為抽樣單位，無法換算成實際談話時數。</p>
+ <p>家庭以戶為單位。家庭外的對象依一般抽選及前一年的互動關係配對。第 0 年固定採用種子 202611。第 1 年起按照設定的種子抽樣。改變祖孫互動、跨區機會或教學等參數，可能改變配對對象。每年將完成三句的模擬對話另行打散，逐批顯示。第一批優先涵蓋各場域。後續動態分配每批選看十段，同一居民每批只出現一次，每區至多三組，若少於四組則繼續補抽，直到滿四組或無其他合適的配對為止。也可指定每區顯示一至三組。「看模擬改口案例」才會特別挑出改口對話。年度統計使用全部互動，畫面上的組數只代表本批樣本。人物外觀為示意。</p></details>
  <details><summary>台灣調查與起始條件</summary><p>2020 年普查的 6 歲以上本國籍常住人口中，31.7% 主要使用台語，54.3% 次要使用台語。按出生世代推移六年，以 2026 年人口加權後，推估主要使用 ${fmt(current.main)}、次要使用 ${fmt(current.secondary)}。詳細方法見「起點依據」。</p>
  ${ageTable}
  <p>假定兩類互斥。主要使用者的口說能力在 0.77–0.99 間均勻抽樣，使用習慣為 0.65–0.97。次要使用者依序為 0.28–0.68、0.12–0.38，其餘居民為 0.04–0.22、0.02–0.10。未滿 6 歲者以年齡乘上 0.06 與 0.045 初始化。這些換算區間都是研究假設。</p></details>
@@ -1872,7 +2224,7 @@ $('guide').onclick=()=>{
  <div class="noteBox">Z ＝ −0.65 ＋ 3(H − 0.35) ＋ 1.38(P − 0.42) ＋ 場域效果 ＋ 個人差異 ＋ 1.48 × 順應程度 × (對方訊號 − 0.4) ＋ 政策效果 − 1.85 × 華語壓力 ＋ 兒少回應效果 ＋ 年齡效果 − 華語順應效果 ＋ 第三句延續效果 ＋ 對話記憶效果 ＋ 場域慣例效果</div>
  <p>發話時的對方訊號是聽者的 H，回應時改用上一句的語言（台語為 1、華語為 0）。未滿 18 歲者聽到台語後，回應效果為鼓勵強度的兩倍。個人差異在 −1.075 到 1.075 間均勻抽樣，終生固定。</p>
  <ul><li>家庭有兒少參與時，場域效果為 3.2 × (家庭強度 − 0.42)，其餘家庭對話為 0.48。</li><li>師生配對機率為 0.18 ＋ 0.55 × 沉浸強度。配對後以沉浸強度為機率進行沉浸互動，其效果為 1.25 ＋ 2 × 沉浸強度，一般校園互動為 −1.1 ＋ 2.7 × 同儕風氣。</li><li>社區為 −0.95 ＋ 1.9 × 社區環境 ＋ 1.15 × 民間復振，職場為 −1.1 ＋ 2.1 × 職場環境。在這兩個場域，雙方皆滿 6 歲且來自不同社區時，兩人各自的場域效果再加上 1.8 × 跨社區優先講台語的強度。</li><li>政策強度由第 0 年的 35% 在設定年數內線性調整至指定值，家庭效果為當年強度的 0.35 倍，其餘為 1.05 倍。</li></ul></details>
- <details><summary>如何學習、流失與改用台語變體</summary><p>用 E 表示全年聽到的台語比率，S 表示全年說出的台語比率。分母為零時學習式按 0 計算。O 為每人固定的資源取得程度，從 0.06 至 1 均勻抽取。F 為當年政策強度，R 為民間復振，M 為媒體接觸。課程量 C 在未滿 3 歲時為 0，3 至 17 歲為 0.56 × 沉浸強度，成人為 0.46 × 成人學習資源。</p>
+ <details><summary>如何學習、流失與改用台語變體</summary><p>用 E 表示全年聽到的台語比率，S 表示全年說出的台語比率。分母為零時學習式按 0 計算。O 為每人固定的資源取得程度，從 0.06 至 1 均勻抽取。F 為當年政策強度，R 為民間復振，M 為媒體接觸。課程量 C 在未滿 6 歲時為 0，6 至 17 歲為 0.56 × 沉浸強度，成人為 0.46 × 成人學習資源。</p>
  <div class="noteBox">支援量 D ＝ (0.18M ＋ 0.12R ＋ C × (0.8 ＋ 0.4F)) × O<br>學習量 L ＝ 年齡係數 × (0.28 ＋ 0.93O) × (0.78E ＋ 0.42S ＋ D)<br>次年 P ＝ P ＋ L(1 − P) − 流失上限 × P × (1 − 0.7E) × (1 − 0.6S)</div>
  <p>學習的年齡係數依未滿 6 歲、6–17 歲和成人分別為 0.58、0.34、0.097。使用習慣每年向目標值移動，兒少調整 32%，成人調整 12.5%。</p>
  <div class="noteBox">目標值 ＝ 0.52S ＋ 0.34E ＋ 0.21D ＋ 0.11F ＋ (0.11R ＋ 0.09M) × O ＋ 0.08 × (1 − 華語壓力)</div>
@@ -1888,7 +2240,7 @@ $('guide').onclick=()=>{
  <li><a href="https://doi.org/10.1073/pnas.1703509114" target="_blank" rel="noopener">Kandler 與 Steele（2017）</a>。語言轉移模型的機制與解讀限制。</li>
  <li><a href="https://doi.org/10.1075/lplp.00055.tem" target="_blank" rel="noopener">Templin（2020）</a>。家庭、教育與成人學習在語言政策模型中的作用。</li>
  <li><a href="https://doi.org/10.1103/PhysRevE.73.046118" target="_blank" rel="noopener">Baxter 等人（2006）</a>。藉由發話與接觸觀察語言變體的變化。</li></ol>
- <small>模型版本 2.0。人口結構、語言分組與歷史目標依上列資料設定。行為規則與係數皆為模型假設。所有計算都在瀏覽器中執行。</small>`);$('guideHistory').onclick=historyInfo;$('guideBase').onclick=baseInfo
+ <small>模型版本 2.1。人口結構、語言分組與歷史目標依上列資料設定。行為規則與係數皆為模型假設。所有計算都在瀏覽器中執行。</small>`);$('guideHistory').onclick=historyInfo;$('guideBase').onclick=baseInfo
 };
 if(window.INITIAL)loadState(window.INITIAL);
 })();

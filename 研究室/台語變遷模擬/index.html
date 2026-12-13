@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="台語佇厝裡、學校、社區佮職場按怎變化？家模擬觀察360个居民對話佮共語言選擇對台語變遷ê影響。">
+  <meta name="description" content="台語佇厝裡、學校、社區佮職場按怎變化？綴居民對細漢到大漢，看逐家ê語言選擇按怎影響台語ê變遷。">
   <title>台語變遷模擬｜Marang Khu</title>
 <style id="mk-site-style">
 :root {
@@ -241,6 +241,13 @@ body {
 #guide .ts-demo p { font-size:.9rem; color:var(--muted); line-height:1.7; margin-top:12px; }
 .ts-manual,.ts-notes { background:var(--paper); border:1px solid #e6e1d7; border-radius:19px; }
 .ts-manual { padding:clamp(20px,3vw,34px); }
+#guide .ts-method { margin-bottom:clamp(24px,4vw,46px); }
+#guide .ts-methods { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,3vw,42px); margin:20px 0; }
+#guide .ts-methods h3 { color:var(--ts-olive); font-size:1.16em; margin:0 0 10px; }
+#guide .ts-methods p { margin:0 0 .85em; }
+#guide .ts-methods p:last-child { margin-bottom:0; }
+#guide .ts-scope { padding:14px 18px; border-left:3px solid var(--ts-olive); background:#f3f6ef; border-radius:0 9px 9px 0; }
+@media(max-width:790px){#guide .ts-methods {grid-template-columns:1fr}}
 .ts-steps,.ts-copy ol { padding-left:1.45em; margin:12px 0; }
 .ts-steps li,.ts-copy li { padding-left:.25em; margin-bottom:10px; }
 .ts-steps li::marker,.ts-copy li::marker { font-weight:700; color:var(--ts-olive); }
@@ -374,6 +381,26 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
   </div>
   <section id="guide" role="tabpanel" aria-labelledby="guide-tab" lang="nan-Hant-TW" tabindex="0">
     <div class="ts-wrap">
+      <section class="ts-manual ts-method" aria-labelledby="ts-method">
+        <h2 id="ts-method">模擬ê假設佮方法</h2>
+        <p>一个囡仔佇厝裡聽阿公阿媽講台語，去學校了後，同學攏佮伊講華語。等伊大漢，去別个社區做工課，伊會揀啥物話佮人開講？咱用仝一个人一世人ê經歷，來看台語按怎傳落去、按怎改變，閣有啥物款ê條件會當幫贊台語復振。</p>
+        <div class="ts-methods">
+          <div>
+            <h3>咱先假設啥物？</h3>
+            <p><strong>人會大漢，嘛會老。</strong>囡仔未滿 3 歲，佇厝裡聽大人講話。3 歲起會佮人開講，6 歲入學，18 歲開始做工課，65 歲退休。退休了後，猶原會佮厝裡ê人、厝邊頭尾來往。這寡歲數是模型為著方便比較所設ê界線。</p>
+            <p><strong>社區是逐家活動ê所在。</strong>蹛佇第 1 區ê人，會使去第 2 區讀冊，去第 3 區做工課，嘛會使去第 4 區揣朋友。去別區活動佮規家伙仔徙厝，這兩項分開算。</p>
+            <p><strong>人會互相影響。</strong>歲數較大ê人，起頭較捷講台語。若聽著對方講華語，家己嘛較有可能綴咧講華語。對方若閣較少年，這个影響就閣較大。這寡影響有偌強，攏會使調整。</p>
+          </div>
+          <div>
+            <h3>模型按怎算？</h3>
+            <p><strong>對這馬ê台灣開始。</strong>咱用 2020 年人口普查ê語言資料，配合 2026 年ê人口年齡分布，來估第 0 年ê情形。起頭有 360 个居民、120 戶，分做 4 个社區。逐个人攏有家己ê編號，徙厝、換所在讀冊抑是開始做工課，編號攏仝款。</p>
+            <p><strong>逐年算人口。</strong>先照歲數佮生命表ê死亡機率抽籤。過身ê人就對人口佮對話網絡退場。猶在生ê人加一歲，閣來算徙厝佮照顧囡仔ê安排。嬰仔出世另外照出生率抽籤，逐个攏有新編號。按呢，逐年ê人口就會有增減。</p>
+            <p><strong>逐擺對話攏會留落經驗。</strong>模型先看逐个人去佗位，閣對彼个所在揀對象。一个人先講，另外一个人應，頭一个人閣應一擺。模型會記落雙方講啥物話，逐年更新講台語ê能力、習慣佮各地ê用語情形。這寡經驗閣會影響後一擺佮啥人講、講啥物話。這就是「複雜自適應系統」ê模擬方法。</p>
+          </div>
+        </div>
+        <p class="ts-scope"><strong>結果欲按怎看？</strong>日治時期台語做通用語ê情形，是咱欲比較ê復振理想值。家庭、學校、政策佮復振活動ê條件若改變，結果嘛會綴咧變。這个模擬是予咱比較無仝ê假設，袂使提來斷定台灣將來有偌濟人講台語。</p>
+        <a href="#simulation" class="ts-start" data-start>來試看覓</a>
+      </section>
       <section class="ts-example" aria-labelledby="ts-question">
         <div class="ts-intro">
           <h2 id="ts-question">孫仔若用華語應，阿公kám會用台語應？</h2>
@@ -402,6 +429,7 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
         <ol class="ts-steps">
           <li><strong>揀情境。</strong>揤頂懸正爿ê「模擬」，先用「基準情境」。電腦ê畫面，左爿會使調整參數，正爿會使看動畫佮圖表。用手機仔看就先揤「模擬參數」。</li>
           <li><strong>看人對話。</strong>佇第 0 年揤「看模擬改口案例」，就會看著頂懸彼兩个人ê對話。紫色是台語，柑仔色是華語。人物下跤ê數字是歲數，三粒色點照順序代表頭一句、應話佮第三句。</li>
+          <li><strong>綴一个人對細漢看到老。</strong>佇「居民的一生與四社區往來」揤「追蹤一生（100 年）」，就會對一个 0 歲ê囡仔開始。揤「入學」、「就業」抑是「退休」，跳去彼一年看伊幾歲、蹛佗位、佮啥人講話。若有揀別人，就對彼个人頭一擺出現ê年份開始看。</li>
           <li><strong>看時間按怎過。</strong>揤「開始模擬」，每兩輪對話就過一年。你會使揤「暫停年份」、一年一年看，嘛會使拖時間軸，跳去你欲看ê彼一年。調速度干焦會改變動畫ê緊慢。</li>
         </ol>
         <a href="#simulation" class="ts-start" data-start>來試看覓</a>
@@ -426,6 +454,8 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
             <dl>
               <dt>複雜自適應系統</dt>
               <dd>調看覓進前講過ê話對後一擺有偌大ê影響，閣有舊年講過話ê人今年閣再開講ê機會。逐个社區、逐个所在攏會累積家己ê用語習慣。「當年經驗的權重」愈懸，新ê經驗就愈緊改變舊習慣。</dd>
+              <dt>生命歷程與跨區活動</dt>
+              <dd>調去別區活動、讀冊、做工課佮規家伙仔徙厝ê機率。出生率佮死亡風險若設 100%，就照 2025 年台灣ê粗出生率（4.62‰）佮生命表來算。85 歲以上ê死亡機率，模型照 85 歲ê平均餘命 7.03 年來推估，上限設做 110 歲。若設 200%，就是兩倍。</dd>
               <dt>年齡與語言順應</dt>
               <dd>會使調年歲對講台語ê影響，嘛會使分開看兩種情形。一種是聽著華語就綴咧講華語，另外一種是對方比家己較少年，聽伊講華語了後閣較容易改口。</dd>
               <dt>家庭與傳承</dt>
@@ -433,7 +463,7 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
               <dt>學校與同儕</dt>
               <dd>調老師用台語教冊ê機會，嘛調同學佮同學用台語開講ê風氣，看這兩項對囡仔講台語各有啥物影響。</dd>
               <dt>社區與職場</dt>
-              <dd>調佇社區佮做工課ê所在講台語有偌方便。你嘛會使調無仝社區ê人相拄著ê機會，佮見面彼陣先講台語ê意願。</dd>
+              <dd>調佇社區佮做工課ê所在講台語有偌方便。揤「跨社區優先講台語」，會使調無仝社區ê人相拄著ê時先講台語ê意願。</dd>
               <dt>政策與復振</dt>
               <dd>調政策支持、實施ê時間、民間復振、成人學習佮台語媒體。「復振措施持續年數」若填 10，第 11 年起，政策支持、民間復振、成人學習佮媒體接觸就轉去基準值。進前學著ê台語佮熟似ê人攏有留落來。填 0 就一直實施到模擬結束。</dd>
               <dt>語言選擇與變遷</dt>
@@ -444,9 +474,17 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
           </div>
         </details>
         <details>
+          <summary>看囡仔大漢，閣看四个社區ê人按怎來往</summary>
+          <div class="ts-copy">
+            <p><strong>揀人佮揀年份。</strong>「居民歷程」會使照編號揀人。揤時間軸頂ê年份，動畫、人口佮圖表攏會綴咧換。揤「個人語言與家庭」，會使看伊逐年聽佮講台語ê比例、口說能力佮仝厝ê人。過身了後，猶原會使倒轉去看進前ê紀錄。</p>
+            <p><strong>看人口按怎變。</strong>「本年事件與名單」會列出這一年出世、入學、開始做工課、退休、徙厝、換人照顧佮過身ê居民。頂懸ê「入學」算今年拄入學ê人，下跤ê「就學」算今年猶咧讀冊ê人。揤編號就會使綴彼个人看。揤「人口趨勢」看逐年讀冊、做工課佮退休ê人有偌濟，嘛會使佇「歷年變化」揀「出生與死亡人數」。</p>
+            <p><strong>看社區流向。</strong>直直排落來ê是原底蹛ê所在，對倒爿讀到正爿就知影去佗一區。揀「社區活動」看人次，滿 3 歲ê人逐年有四擺活動。揀「就學」、「就業」抑是「遷居」看人數。揤格仔看名單，揤「歷年比率」比較逐年跨區ê比例。</p>
+          </div>
+        </details>
+        <details>
           <summary>看對話，綴一个人看伊佮啥人開講</summary>
           <div class="ts-copy">
-            <p><strong>換一批人。</strong>「動態分配」逐擺對彼一年ê對話內底抽 4 到 10 組出來。揀「每區 1 組」到「每區 3 組」，就會使固定逐个所在ê組數。「自動換組」若有開，年份停落來猶原會換人。欲慢慢仔看，就共伊切做「手動換組」，欲換人彼陣才揤交叉箭頭。</p>
+            <p><strong>換一批人。</strong>「動態分配」逐擺對彼一年ê對話內底抽上濟 10 組出來。若人較少抑是對話無夠，畫面頂ê組數嘛會減少。揀「每區 1 組」到「每區 3 組」，就會使固定逐个所在ê組數。「自動換組」若有開，年份停落來猶原會換人。欲慢慢仔看，就共伊切做「手動換組」，欲換人彼陣才揤交叉箭頭。</p>
             <p><strong>看仝一段話。</strong>揤畫面頂ê人物，看頭一句是啥人講、對方按怎應、講頭一句ê人有改口無。展開「查看記憶與場域回饋」，會使看兩个人對話進前佮了後，各自記得對方較捷講啥物話。</p>
             <p><strong>綴仝一个人。</strong>揤「在場景跟隨」，換組ê時陣就會優先揀彼个人ê對話。「查看個人歷程」會使看伊逐年講台語、聽台語ê比例佮口說能力，嘛會使看仝厝ê人。揤人物編號邊仔ê「×」就解除跟隨。</p>
             <p><strong>看人佮人ê關係。</strong>揤「查看居民的互動網絡」，拖時間軸看伊逐年佮啥人講話。線愈粗，兩个人就愈捷講話。紫色是台語較濟，柑仔色是華語較濟。虛線表示這一年有照舊關係配對過。揤表格內底ê編號，會使換看彼个人ê網絡。</p>
@@ -462,7 +500,7 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
               <dt>能說台語人口</dt><dd>6 歲以上ê人當中，有偌濟人ê口說能力有到你設定ê門檻。一个人會曉講台語，嘛有可能真少講。</dd>
             </dl>
             <p><strong>各年齡層佮改口。</strong>七組年齡層會使看無仝歲數ê人講台語ê情形。「年長者改講華語」看較老歲ê人先講台語，聽著對方應話了後，第三句有改講華語無。揤「同一組人換個回答」，會當固定人物佮所在，干焦換第二句ê語言來比。</p>
-            <p><strong>社區佮場域。</strong>四个社區直直排落來，橫ê是家庭、學校、社區佮職場。揤色塊看歷年變化。揀「當年台語發話率」看彼一年講ê話，揀「年末台語慣例」看歷年累積落來ê習慣。嘛會使換看變體 B。</p>
+            <p><strong>社區佮場域。</strong>四个社區直直排落來，橫ê是家庭、學校、社區佮職場。照實際開講ê所在來算。揤色塊看歷年變化。揤「依居住地看趨勢」，就會改照逐个人蹛ê所在來分組。揀「當年台語發話率」看彼一年講ê話，揀「年末台語慣例」看歷年累積落來ê習慣。嘛會使換看變體 B。</p>
             <p><strong>互動網絡。</strong>「再次交談」是舊年佇仝一个所在講過話，今年閣相拄著。「依關係選人」是模型照舊年ê關係揀對象。這兩項攏干焦算家庭以外ê對話。「三句同語」連家庭嘛算，三句攏講台語抑是攏講華語攏算入去。</p>
             <p><strong>歷年變化。</strong>揀你欲看ê指標，揤圖例通共一條線收起來抑是閣叫出來。拖圖頂ê直線，動畫佮其他數字就會跳去仝一年。「台語通用語復振」看兩項目標敢有佇仝一年達標。</p>
           </div>
@@ -476,14 +514,14 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
               <li>共時間軸拖到第 10 年，佇「歷年變化」揀「家庭傳承」，看大人佮囡仔講台語ê比例，閣看囡仔用台語應ê比例。實線是新設定，虛線是對照組。</li>
               <li>到上尾揤「重複試驗」，揀 10、30 抑是 50 擺，閣揤「開始試驗」。模型會換種子閣做，兩組逐擺攏用仝款ê隨機種子。看上尾彼一年ê中位數佮第 10、第 90 百分位數，比看覓結果相差偌濟。</li>
             </ol>
-            <p>若想欲單獨看新加ê回饋有啥物影響，佇「複雜自適應系統」揤「與舊版比較」。對照組會共對話記憶、照舊關係選人、場域慣例佮變體慣例這四項影響關起來。</p>
+            <p>若想欲單獨看新加ê回饋有啥物影響，佇「複雜自適應系統」揤「比較關閉回饋」。對照組會共對話記憶、照舊關係選人、場域慣例佮變體慣例這四項影響關起來。兩組攏有算居民大漢、過身佮跨區活動。</p>
           </div>
         </details>
         <details>
           <summary>共結果存落來，後擺閣繼續</summary>
           <div class="ts-copy">
             <p>揤正爿頂懸ê「匯出資料」。手機頂揤下載符號。欲閣做仝一擺試驗，就揀「儲存情境 JSON」。後擺揀「載入情境 JSON」，共彼个檔案讀入來，設定、對照組佮看甲佗一年攏會轉來。</p>
-            <p>欲分析數字，揀 CSV。會使分開存起點、年度統計、社區佮場域、個人資料，嘛會使存畫面頂彼一批抑是規年完整ê三句對話。欲提圖去用，揀「趨勢圖 PNG」。欲離線操作，揀「下載離線版 HTML」。</p>
+            <p>欲分析數字，揀 CSV。會使分開存起點、年度統計、居民生命事件、四社區流向、社區佮場域、個人資料，嘛會使存畫面頂彼一批抑是規年完整ê三句對話。欲提圖去用，揀「趨勢圖 PNG」。欲離線操作，揀「下載離線版 HTML」。</p>
           </div>
         </details>
       </div>
@@ -493,6 +531,8 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
         <ul>
           <li><a href="https://www.twlls.org.tw/Attachment/Journal/13.2-4.pdf#page=8" target="_blank" rel="noopener">葉高華（2018），〈臺灣歷次語言普查回顧〉</a></li>
           <li><a href="https://ws.dgbas.gov.tw/001/Upload/463/relfile/11064/230649/b2ae65e2-86fe-416a-b02c-8376e1f4f73d.pdf#page=18" target="_blank" rel="noopener">行政院主計總處，109 年人口及住宅普查總報告，表 4-1</a></li>
+          <li><a href="https://ws.moi.gov.tw/Download.ashx?icon=..pdf&amp;n=MTE05bm05YWo5ZyLd2ViLnBkZg%3D%3D&amp;u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8yMzQ4OC8zODVmZDg5My03ZGYxLTRjMzItOGE0My1lMTM4MGU1ZjM3YWMucGRm" target="_blank" rel="noopener">內政部，114 年全國生命表（逐歲死亡機率佮平均餘命）</a></li>
+          <li><a href="https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2025.pdf#page=8" target="_blank" rel="noopener">內政部，114 年人口統計季刊，冬季刊（粗出生率）</a></li>
           <li><a href="https://doi.org/10.1111/j.1467-9922.2009.00533.x" target="_blank" rel="noopener">Beckner 等人（2009），語言做為複雜自適應系統</a></li>
           <li><a href="https://doi.org/10.3389/fcpxs.2023.1304448" target="_blank" rel="noopener">Charalambous 等人（2023），語言佮社交網絡按怎做伙演變</a></li>
         </ul>
@@ -502,18 +542,18 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
   </section>
   <section id="simulation" role="tabpanel" aria-labelledby="simulation-tab" tabindex="0" hidden>
     <div class="ts-tools">
-      <span>台語世代模擬室 2.0</span>
+      <span>台語世代模擬室 2.1</span>
       <span class="ts-tools-links">
-        <a href="./simulator.html" target="_blank" rel="noopener">另開視窗</a>
+        <a href="./simulator.html?v=2.1" target="_blank" rel="noopener">另開視窗</a>
         <button id="ts-expand" type="button" aria-pressed="false">放大畫面</button>
       </span>
     </div>
     <div class="ts-stage">
       <p class="ts-loading" id="ts-loading" role="status">當咧載入模擬器…</p>
-      <iframe id="ts-frame" data-src="./simulator.html" title="台語世代模擬室 2.0，複雜自適應系統互動模擬" allowfullscreen></iframe>
+      <iframe id="ts-frame" data-src="./simulator.html?v=2.1" title="台語世代模擬室 2.1，複雜自適應系統互動模擬" allowfullscreen></iframe>
     </div>
   </section>
-  <noscript><p class="ts-wrap">欲用模擬器，愛先共瀏覽器ê JavaScript 拍開。<a href="./simulator.html">台語世代模擬室 2.0</a></p></noscript>
+  <noscript><p class="ts-wrap">欲用模擬器，愛先共瀏覽器ê JavaScript 拍開。<a href="./simulator.html?v=2.1">台語世代模擬室 2.1</a></p></noscript>
 </main>
 <footer class="site-footer"><a href="mailto:formosaner@gmail.com">佮Marang Khu連繫</a></footer>
 <script id="mk-site-nav-script">
@@ -551,7 +591,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const chrome = [document.querySelector('.mk-header'), document.querySelector('.ts-banner'), strip, document.querySelector('.site-footer')];
   let large = false, restoreRoll = false, loadTimer;
 
-  // The two conditional third-turn probabilities for the same pair, 2026 baseline, event 1818.
+  // The two conditional third-turn probabilities for the same pair, 2026 baseline, event 1795.
   function showReply() {
     const tai = document.querySelector('input[name="reply"]:checked').value === 'tai';
     const rate = tai ? '21.4%' : '73.4%';
