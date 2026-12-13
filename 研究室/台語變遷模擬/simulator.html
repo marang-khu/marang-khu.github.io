@@ -1,0 +1,1896 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5744ce">
+<title>台語世代模擬室｜複雜自適應系統・語言變遷、轉移與復振</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#20243d;--muted:#69738a;--edge:#e3e6ef;--purple:#6045d7;--soft:#f0edff;--bg:#f4f6fa;--green:#009f85;--orange:#dc752b;--pad:clamp(16px,1.7vw,30px);--gap:clamp(14px,1.3vw,22px);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0}body:has(dialog[open]){overflow:hidden}
+[hidden]{display:none!important}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer;transition:background .16s,color .16s,box-shadow .16s}button{background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:.9rem;font-weight:550;padding:0;white-space:nowrap}button:disabled{opacity:.4;cursor:default}
+button:not(:disabled):active{transform:translateY(1px)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #a394ef;outline-offset:3px}i{display:inline-flex;flex-shrink:0}i svg{width:18px;height:18px}h2{display:flex;align-items:center;gap:9px;font-size:1.1rem;letter-spacing:.025em;font-weight:700;white-space:nowrap}
+header{background:white;border-bottom:1px solid var(--edge)}.head,main{max-width:1690px;margin:0 auto;padding:0 var(--pad)}
+.head,.brand,nav,.sidehead,.sceneHead,.charthead,.transport,.time,.player,.key,.key>span,footer,.dhead,.compact{display:flex;align-items:center}
+.head,.sidehead,.sceneHead,.charthead,footer,.dhead,.compact{justify-content:space-between}
+.head{height:70px}.brand{gap:12px}.brand>svg{width:39px}h1{font-size:1.32rem;letter-spacing:.035em;font-weight:760;white-space:nowrap}.subtitle{margin-left:5px;border-left:1px solid #dce0e9;padding-left:17px;font-size:.91rem;color:#677188;letter-spacing:.035em}
+nav{gap:12px}.outline,.dark,.primary,.ghost{height:38px;padding:0 15px;border-radius:9px}.ghost:hover,.icononly:hover,.outline:hover{background:#f3f2fc;color:var(--purple)}.outline{border:1px solid #d9deea;background:white}.dark{color:white;background:#292d46}.dark:hover{background:#383d59}.dark i:last-child svg{width:14px}.primary{background:var(--purple);color:white;box-shadow:0 2px 3px #472bb526}.primary:hover{background:#5133c8}
+.dl{position:relative}#menu{position:absolute;top:calc(100% + 9px);right:0;z-index:12;background:white;border:1px solid var(--edge);border-radius:12px;box-shadow:0 12px 35px #28234420;padding:6px}#menu button{display:block;text-align:left;width:100%;border-radius:7px;padding:10px 14px}#menu button:hover{background:var(--soft);color:var(--purple)}hr{border:0;border-top:1px solid var(--edge)}
+main{display:grid;grid-template-columns:clamp(282px,22.5vw,350px) minmax(0,1fr);gap:var(--gap);padding-block:var(--gap);align-items:start}.card{background:#fff;border:1px solid var(--edge);border-radius:16px;box-shadow:0 2px 4px #29325905}
+#sidebar{overflow:hidden;position:sticky;top:12px;max-height:calc(100dvh - 88px - var(--gap));display:flex;flex-direction:column}.sidehead{padding:20px 20px 15px}.sidehead h2 i{color:var(--purple)}.sidehead h2 svg{width:21px;height:21px}.link{color:var(--purple);gap:5px}.link:hover{text-decoration:underline}.link svg{width:16px;height:16px}.sidebody{overflow:auto;scrollbar-width:thin;scrollbar-color:#d6d8e5 transparent;padding:0 19px 12px;overscroll-behavior:contain}.scenario{padding:1px 0 18px}.selectbox{position:relative;display:flex;align-items:center}.selectbox>i{position:absolute;left:12px;color:var(--purple);pointer-events:none}select{width:100%;appearance:none;-webkit-appearance:none;background:#fff;border:1px solid #dbe0eb;height:34px;font-weight:550;font-size:.875rem;padding:0 31px 0 12px;border-radius:8px}.selectbox:after{position:absolute;content:"";pointer-events:none;width:6px;height:6px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);right:14px;top:calc(50% - 5px)}.scenario select{height:41px;padding-left:38px;text-indent:0;font-size:.96rem;background:#f7f6ff;border-color:#dcd7fb;color:#5037bb}.scenario .selectbox{color:var(--purple)}
+details{border-top:1px solid var(--edge)}summary{display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none;padding:16px 0;font-size:1rem;font-weight:660}summary::-webkit-details-marker{display:none}summary i:first-child{color:var(--accent);background:var(--tint);border-radius:8px;padding:6px}summary i:last-child{margin-left:auto;color:var(--muted)}details[open] summary i:last-child{transform:rotate(180deg)}details[open]{padding-bottom:3px}
+.param{margin-bottom:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:.91rem;color:#394158}.row label{flex:1}.val{min-width:51px;border-radius:6px;background:var(--soft);color:#573dca;font-weight:630;font-size:.87rem;padding:3px 6px;display:flex;align-items:center;justify-content:center;line-height:1.38}.val input{width:3ch;padding:0;border:0;appearance:textfield;-moz-appearance:textfield;text-align:right;outline-offset:0;background:none;font-weight:inherit}.val input::-webkit-inner-spin-button,.val input::-webkit-outer-spin-button{appearance:none;-webkit-appearance:none}.val span{font-size:.82rem}.row .q{color:#8790a6;padding-right:6px}.q svg{width:15px;height:15px}
+input[type=range]{width:100%;height:18px;margin:4px 0 0;display:block;-webkit-appearance:none;appearance:none;cursor:pointer;background:transparent;--fill:var(--purple);--track:#e8eaf2;min-width:0}
+input[type=range]::-webkit-slider-runnable-track{border-radius:9px;height:5px;background:linear-gradient(to right,var(--fill) var(--pos,0%),var(--track) var(--pos,0%))}
+input[type=range]::-moz-range-track{border-radius:9px;height:5px;background:linear-gradient(to right,var(--fill) var(--pos,0%),var(--track) var(--pos,0%))}
+input[type=range]::-webkit-slider-thumb{appearance:none;height:15px;width:15px;border-radius:50%;background:#fff;border:3px solid var(--fill);margin-top:-5px;box-shadow:0 1px 3px #35229835}
+input[type=range]::-moz-range-thumb{height:10px;width:10px;border-radius:50%;background:white;border:3px solid var(--fill);box-shadow:0 1px 3px #35229835}
+.advanced{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:5px 0 16px;font-size:.9rem}.advanced>input,.field{width:105px;height:34px;border:1px solid var(--edge);border-radius:7px;padding:0 8px}.footnote{font-size:.84rem;color:var(--muted);line-height:1.65;border-top:1px solid var(--edge);padding:15px 0 5px}
+#stage{min-width:0;display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr)}.scene{overflow:hidden}.sceneHead{height:52px;padding:0 20px}.live{width:9px;height:9px;background:#12ac89;box-shadow:0 0 0 4px #e2f7f1;border-radius:100%;margin:0 3px}.population{font-size:.84rem;letter-spacing:0;color:var(--muted);font-weight:500;padding-left:4px}.key,.key span{gap:16px;font-size:.89rem}.key span{gap:7px}.dot{display:inline-block;width:10px;height:10px;border-radius:100%;background:var(--c)}.key em{width:1px;height:16px;background:var(--edge);margin-right:-5px}.icononly{border-radius:7px;width:31px;height:31px;color:#59657c}.key .icononly{margin:0 -6px}.icononly svg{height:18px;width:18px}
+#villageScroll{overflow-x:auto;scrollbar-width:thin}#village{width:100%;min-width:660px;aspect-ratio:640/162;position:relative;background:#b6e1ff;isolation:isolate}
+#village canvas,#targets,#labels{width:100%;height:100%;position:absolute;inset:0;image-rendering:pixelated}#labels{display:flex;justify-content:space-around;align-items:flex-start;padding-top:1.45%;pointer-events:none}#labels>span{font-size:clamp(.85rem,1.03vw,1.04rem);font-weight:650;display:flex;gap:6px;align-items:center;background:#fffffff5;padding:5px 12px;border-radius:8px;box-shadow:0 2px 0 #5f88ac35,0 2px 9px #607da51a;letter-spacing:.06em;color:#263754}#labels svg{width:16px;height:16px}#targets button{position:absolute;border-radius:16px;bottom:5%;height:38%;width:10.4%;background:transparent;border:2px solid transparent}#targets button:hover,#targets button:focus-visible{background:#ffffff26;border-color:#ffffffe6;box-shadow:0 2px 5px #41397320}
+.player{gap:22px;min-height:70px;padding:12px 20px}.transport{gap:8px}.transport .icononly{color:#48506d}.transport svg{width:18px;height:18px}.transport .primary{min-width:116px;font-size:.95rem;height:40px}.player .time{flex:1;gap:18px;white-space:nowrap;min-width:0}.time label{font-size:.92rem;font-weight:550}.time strong{font-weight:740;font-size:1.14rem;color:#533bd2}.time small{color:var(--muted);font-weight:400;font-size:.84rem}.time input{margin:0}.speed select{height:34px;min-width:74px}.scene:fullscreen,.scene.expanded{display:flex;flex-direction:column;justify-content:center;overflow:auto;background:#fff}.scene.expanded{position:fixed;inset:0;z-index:20;border:0;border-radius:0}
+#stats{display:grid;gap:var(--gap);grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:16px 19px;min-width:0;position:relative;overflow:hidden}.metricTitle{font-size:.91rem;font-weight:560;color:#48516a;display:flex;gap:8px;align-items:center}.metricTitle i{color:var(--c)}.metricTitle svg{width:19px;height:19px}.metricTitle .q{margin-left:auto}.metricTitle .q i{color:#8e98ae}.metricTitle .q svg{width:15px;height:15px}.big{margin-top:7px;font-weight:680;font-size:clamp(1.65rem,2.25vw,2.25rem);letter-spacing:-.025em;line-height:1.16}.big small{font-size:.65em;font-weight:580;padding-left:2px}.spark{position:absolute;width:36%;height:42px;right:18px;bottom:15px}.delta{display:block;font-size:.81rem;color:var(--muted);margin-top:7px}
+.charts{display:grid;grid-template-columns:minmax(0,1.77fr) minmax(278px,1fr);gap:var(--gap)}.charthead{height:35px}.charthead h2{font-size:1.04rem}.trends,.bars{padding:16px 19px 12px;min-width:0}.trends{display:flex;flex-direction:column}#legend{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin:9px 0 11px;color:#596078}#legend button,#legend span{font-size:.84rem;font-weight:500;display:inline-flex;align-items:center;gap:6px}.disabled{opacity:.42;text-decoration:line-through}.stroke{border-top:3px solid var(--c);width:16px;border-radius:5px}
+#chartWrap{position:relative;min-height:clamp(152px,18vh,255px);flex:1}#plot{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}#tip{position:absolute;top:0;background:#252945ee;color:white;border-radius:9px;padding:10px 12px;font-size:.82rem;pointer-events:none;line-height:1.8;box-shadow:0 4px 16px #22223b1a}#tip b{margin-right:6px}#extra{font-size:.82rem;color:var(--muted);line-height:1.6;padding-top:5px}
+.bars{display:flex;flex-direction:column}#barlist{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:12px;padding:7px 0}.barTop{display:flex;align-items:center;gap:8px;font-size:.9rem}.barTop i{color:#646e87}.barTop svg{width:17px;height:17px}.barTop strong{margin-left:auto;font-size:.96rem}.barBg{background:#edf0f6;height:8px;margin-top:8px;border-radius:6px;position:relative}.barFg{height:100%;border-radius:6px;transition:width .22s;background:#7060de}.mark{position:absolute;border:1px solid white;height:16px;width:5px;background:#292a43;top:-4px;border-radius:4px}
+footer{font-size:.83rem;color:var(--muted);padding:0 3px 9px;gap:8px}footer .link{font-size:.86rem}#compared{padding:11px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#ebe7ff;color:#4831aa;font-size:.9rem;border-radius:12px}
+#closeSide,.compact{display:none}
+dialog{width:min(690px,94vw);max-width:96vw;padding:0;border:0;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 24px 90px #13244d40;max-height:88dvh;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop,#veil{background:#151c3d61;backdrop-filter:blur(3px)}.dhead{padding:17px 22px;border-bottom:1px solid var(--edge)}.dhead h2{font-size:1.15rem}.dhead .icononly{background:var(--bg)}
+#content{padding:20px 24px 24px;line-height:1.7;overflow:auto;overscroll-behavior:contain}#content h3{font-size:1.03rem;margin:17px 0 7px}#content p{font-size:.98rem;color:#47536e;margin-bottom:12px}#content a{color:var(--purple);text-underline-offset:3px;overflow-wrap:anywhere}#content details{padding:0 0 7px}#content summary{padding:12px 0}#content summary:before{content:'＋';color:var(--purple)}#content details[open] summary:before{content:'−'}
+#content ul,#content ol{padding-left:20px;font-size:.93rem;line-height:1.65;color:#45516b}#content li{margin-bottom:8px}
+#content small,.hint{color:var(--muted);font-size:.86rem}#content table{width:100%;border-collapse:collapse;text-align:right;font-size:.91rem;margin:8px 0 16px}#content td,#content th{padding:8px 7px;border-bottom:1px solid var(--edge);white-space:nowrap}#content th{background:var(--bg);font-weight:600}#content td:first-child,#content th:first-child{text-align:left}.tablebox{overflow:auto}.notice{background:#f3f1ff;color:#433592;border-radius:10px;font-size:.94rem;padding:12px 15px;margin:0 0 15px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.actor{border-radius:12px;background:#f6f7fb;padding:15px}.actor .say{display:flex;gap:7px;align-items:center;margin-bottom:7px;font-size:.89rem;font-weight:650}.actor strong{font-size:1.1rem}.actor>div{font-size:.92rem}.actorName{margin-bottom:8px}.noteBox{font-size:.93rem;background:var(--bg);color:#364060;padding:12px 14px;margin-bottom:12px;border-radius:10px}#status{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:12px 18px;background:#262945;color:white;box-shadow:0 4px 26px #30314230;border-radius:12px;font-size:.94rem;z-index:30}progress{width:100%;accent-color:var(--purple)}
+@media(min-width:1600px){.metric{padding:20px 24px}.sidebody{padding:0 23px 14px}.param{margin-bottom:16px}.charts .card{padding:20px 23px}.player{padding:15px 24px}}
+@media(max-width:1170px){.charts{grid-template-columns:minmax(0,1.55fr) minmax(245px,1fr)}.metric,.trends,.bars{padding:14px}.metricTitle{gap:6px;font-size:.88rem}.player{gap:12px;padding:10px 15px}.player .time{gap:10px}.transport{gap:4px}.spark{right:12px;width:30%;height:35px;bottom:13px}.subtitle{display:none}.metricTitle .q{display:none}.sidebody{padding-inline:16px}.metricTitle .q{display:flex}.charthead h2{font-size:1rem}.big{font-size:1.76rem}}
+.inspect{color:var(--muted);font-size:.82rem}
+@media(max-width:1080px){.inspect{display:none}}
+@media(min-width:925px) and (max-width:1010px){main{grid-template-columns:255px minmax(0,1fr)}#village{min-width:595px}.charts{grid-template-columns:minmax(0,1.5fr) minmax(218px,1fr)}.player{gap:10px}.metricTitle>i{display:none}.sidebody{padding-inline:13px}.row{font-size:.85rem}.key{gap:12px}.transport .primary{min-width:102px}}
+@media(max-width:924px){main{grid-template-columns:minmax(0,1fr)}#sidebar{position:fixed;inset:0 auto 0 0;z-index:22;display:none;max-height:100dvh;width:min(360px,90vw);border-radius:0 18px 18px 0}#sidebar.open{display:flex}#veil{position:fixed;inset:0;z-index:21}.compact,#closeSide{display:flex}.compact span{font-size:.94rem;color:#52607a}.compact .outline{height:35px}.sidehead .link{margin-left:auto;margin-right:12px}.sidebody{padding-inline:20px}.head{height:60px}nav{gap:8px}.brand{gap:9px}.brand>svg{width:34px}.ghost,.outline,.dark{padding:0 12px}.sceneHead{padding-inline:16px}.charts{grid-template-columns:minmax(0,1.65fr) minmax(225px,1fr)}}
+@media(max-width:735px){.head,main{padding-inline:12px}.head h1{font-size:1.1rem}.head nav button:not(#menu button){width:36px;height:36px;padding:0;gap:0}.head nav button span,.dark i:last-child{display:none}
+.charts{grid-template-columns:minmax(0,1fr)}.population{display:none}.sceneHead{height:47px;padding-inline:12px}.sceneHead h2{font-size:1rem}.key{gap:10px}.key span{gap:5px;font-size:.83rem}.key em{display:none}.key .icononly{margin:0 -3px}.player{flex-wrap:wrap;padding:12px;gap:8px}.time{order:-1;flex-basis:100%!important}.speed{margin-left:auto}
+#stats{gap:7px}.metric{padding:12px 9px;border-radius:12px}.metricTitle{font-size:.83rem;white-space:nowrap}.metricTitle>i{display:none}.metricTitle .q{display:none}.big{font-size:1.45rem}.spark{position:static;width:100%;height:24px;margin-top:7px;display:block}.bars{gap:4px}#barlist{gap:14px}#chartWrap{min-height:189px}#legend{gap:6px 10px}#legend button{font-size:.81rem}#content{padding:15px}.dhead{padding:12px 16px}.dhead h2{font-size:1rem}.actor{padding:10px}.duo{gap:6px}.actor>div{font-size:.83rem}.actor strong{font-size:.93rem}.actor .say{font-size:.8rem}#village{min-width:760px}#villageScroll{scroll-snap-type:x proximity}#targets button:nth-child(odd){scroll-snap-align:start}#status{width:max-content;max-width:90vw}#labels>span{font-size:.82rem;padding:4px 10px}footer{align-items:start;font-size:.81rem}.delta{font-size:.76rem}.trends,.bars{padding:14px}}
+@media(max-width:390px){.metric{padding:11px 6px}.metricTitle{font-size:.76rem}.head h1{font-size:1rem}.brand>svg{width:29px}.key .icononly{width:26px}.head nav{gap:4px}.head nav button:not(#menu button){width:32px}#legend button{font-size:.76rem}.actor>div{font-size:.79rem}.head,main{padding-inline:9px}.sceneHead{padding-inline:9px}.dhead h2{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(min-width:925px){#veil{display:none!important}}
+@media(max-width:735px){.scene.expanded #village{min-width:1040px}}
+.track{margin-top:10px}.tLegend{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
+
+/* 1915 年通用語參照 */
+.idealSettings{padding:13px 12px 12px;background:#f5f8fd;border:1px solid #dde5f2;border-radius:12px;margin:0 0 15px}
+.idealTitle,.idealSettings label,.idealActions,.revHead,.revFoot,.goalText,.goalMeter>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.idealTitle strong{font-size:.95rem}.idealTitle .link,.idealActions .link,.revival .link{font-size:.83rem}
+.idealName{color:#485770;font-size:.84rem;margin:5px 0 12px}
+.idealSettings label{margin:6px 0;font-size:.88rem;line-height:1.5}
+.idealSettings label span{background:#fff;border:1px solid #d6dfec;color:#324763;font-weight:600;display:inline-flex;gap:1px;align-items:center;border-radius:6px;padding:4px 6px;font-size:.86rem}
+.idealSettings input{width:4.7ch;padding:0;appearance:textfield;-moz-appearance:textfield;border:0;text-align:right}
+.idealSettings input::-webkit-outer-spin-button,.idealSettings input::-webkit-inner-spin-button{-webkit-appearance:none}
+.idealSettings small{color:#5c6d85;line-height:1.5;font-size:.8rem;display:block;margin:8px 0}
+.idealActions{border-top:1px solid #dfe6f0;padding-top:10px}
+.revival{padding:14px 20px}.revHead h2{font-size:1.04rem}#goalResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:14px 0 10px}
+.goalMeter>div:first-child{font-size:.92rem;font-weight:580}.goalMeter b{font-size:1rem}.goalMeter .barBg{height:9px;margin:10px 0 8px}
+.goalMeter .mark{height:17px;background:#202e50;width:4px}.goalText,.revFoot{font-size:.84rem;color:#576581;line-height:1.55;flex-wrap:wrap}
+.revFoot{border-top:1px solid #e8ebf4;padding-top:10px}.hit{color:#007d6a;font-weight:600}#goalStatus strong{margin-right:12px}.goalText b{font-size:.84rem}.revHead .link{gap:4px}
+@media(max-width:735px){#goalResults{grid-template-columns:minmax(0,1fr);gap:14px}.revival{padding:13px}.revHead h2{font-size:.99rem}.revHead .link,.revFoot .link{font-size:.81rem}.revFoot{align-items:flex-start}#goalStatus strong{display:block}.goalText{font-size:.82rem}}
+@media(min-width:925px) and (max-width:1180px){.idealSettings{padding:10px 8px}.idealSettings label{font-size:.83rem}.goalText{font-size:.8rem}}
+
+
+.fixedStart{margin:-6px 0 14px;color:#496079;font-size:.85rem;line-height:1.6}
+.baseStrip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 19px;font-variant-numeric:tabular-nums}
+.baseLead,.baseValue{display:flex;align-items:baseline;gap:9px;line-height:1.5;white-space:nowrap}
+.baseStrip h2{font-size:1.01rem}.baseStrip small,.baseValue span,.baseStrip .link{font-size:.86rem}.baseStrip small,.baseValue span{color:#59667f}.baseValue strong{font-size:1.2rem}.baseValue.selected{padding:4px 12px;border-radius:9px;background:#e7f7f3}.baseValue.selected *{color:#086b5d}
+@media(max-width:1310px){.baseLead,.baseValue{display:block}.baseValue strong{display:block}.baseStrip{padding:10px 15px}.baseValue.selected{padding:4px 10px}.baseStrip .link{white-space:nowrap}}
+@media(max-width:680px){.baseStrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px 12px}.baseStrip .baseLead{grid-column:1/3;display:flex;gap:6px}.baseStrip .link{grid-column:3;grid-row:1;justify-self:end}.baseValue{text-align:center}.baseStrip h2{font-size:.94rem}.baseStrip small,.baseValue span,.baseStrip .link{font-size:.8rem}.baseValue.selected{padding:3px}}
+@media(max-width:370px){.baseStrip small{display:none}.baseStrip{padding-inline:6px;gap:4px}.baseValue span{font-size:.73rem}.baseStrip .baseLead{padding-left:5px}.baseValue strong{font-size:1.08rem}}
+
+.simTag{display:inline-block;vertical-align:middle;font-size:.73rem;font-weight:500;color:#65708a;margin-left:6px;letter-spacing:0}
+#basePeople{font-size:.78rem}
+@media(max-width:1310px){#basePeople{display:none}}
+@media(max-width:1170px){.simTag{font-size:.69rem;margin-left:3px}.sceneHead .population{font-size:.77rem}}
+@media(min-width:925px) and (max-width:1010px){.inspect{display:none}}
+@media(max-width:680px){.simTag{display:block;margin:4px 0 0}.baseValue.selected span{font-size:.74rem}}
+@media(max-width:480px){#content table small{display:block;font-size:.75rem}#content td,#content th{padding:6px 3px;font-size:.8rem}.baseValue.selected span{font-size:.72rem}}
+@media(min-width:681px) and (max-width:1279px){.spark{width:27%;right:10px}.simTag{font-size:.68rem;margin-left:3px}}
+@media(min-width:681px) and (max-width:730px){.inspect{display:none}}
+@media(min-width:1280px) and (max-width:1490px){.spark{width:32%;right:15px}}
+
+/* Age-specific speech and same-speaker transitions */
+#villageScroll{padding-bottom:29px;border-bottom:1px solid #ebedf5}
+#targets button{bottom:-28px;height:calc(41% + 28px);border-radius:9px}
+.pairCap{position:absolute;bottom:0;display:flex;align-items:center;justify-content:center;gap:5px;min-height:24px;font-size:clamp(11px,.83vw,13px);font-variant-numeric:tabular-nums;color:#535c78;font-weight:550}
+.pairCap span{display:inline-flex;gap:2px}.pairCap b{display:inline-block;width:6px;height:6px;background:var(--lang);border-radius:999px}
+#targets[data-turn="0"] b:first-child,#targets[data-turn="1"] b:nth-child(2),#targets[data-turn="2"] b:nth-child(3){outline:1px solid var(--lang);outline-offset:1px}
+#targets button:hover .pairCap{color:#533bc8}
+.ageCard{display:grid;grid-template-columns:1.18fr 1fr;padding:17px 20px;gap:20px}
+.ageCard .link{font-size:.82rem}.byAge,.switchCard{min-width:0;display:flex;flex-direction:column}
+.switchCard{border-left:1px solid var(--edge);padding-left:20px}
+.ageCard .revHead{gap:6px}.ageCard h2{font-size:1.02rem}
+#bandPlot{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0 7px;flex:1}
+.bandCol{display:grid;grid-template-rows:18px minmax(56px,1fr) 18px;gap:3px;text-align:center;justify-items:center;font-size:clamp(11px,.84vw,14px);line-height:18px;color:#5d6681;font-variant-numeric:tabular-nums}
+.bandCol strong{font-weight:640;color:#383456}.bandCol label{pointer-events:none}
+.bandTrack{position:relative;display:flex;align-items:flex-end;background:#f1f2f8;width:min(60%,38px);border-radius:4px;min-height:58px}
+.bandTrack i{background:var(--band);width:100%;border-radius:4px;transition:height .2s}
+.bandTrack b{border-bottom:2px solid #313954;position:absolute;width:112%;left:-6%}
+.ageFoot{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;font-size:.78rem;color:#68748b;line-height:1.65;margin-top:auto}
+.seqIntro{font-size:.84rem;color:#59637b;line-height:1.55;margin-top:8px}
+#switchBars{display:grid;gap:12px;margin:12px 0 14px}
+.switchRow{display:grid;grid-template-columns:max-content minmax(15px,1fr) 53px;align-items:center;gap:9px;font-size:.88rem}
+.switchRow .barBg{height:8px}.switchRow strong{text-align:right;font-size:1rem;color:#343751}
+.switchRow span{white-space:nowrap}.switchRow small{font-size:.76rem;color:#67718a;margin-left:5px}
+.seqTurns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 13px}
+.seqTurns section{padding:10px;border:1px solid var(--edge);border-radius:10px;border-top:3px solid var(--turn);background:#fcfcff}
+.seqTurns span,.seqTurns strong,.seqTurns small{display:block}.seqTurns span{font-size:.86rem;color:#5c6581}.seqTurns strong{color:var(--turn);font-size:1.13rem}
+#content .seqTurns small{font-size:.79rem}
+.probPair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:6px 0 12px}
+.probPair>div{padding:9px 12px;border-radius:8px;font-size:.88rem;line-height:1.6;background:#f4f6fc}
+.probPair strong{display:block;font-size:1.18rem}.probPair .heardTai{color:#553cc2;background:#f2effe}.probPair .heardMan{color:#97400c;background:#fff2e6}
+@media(max-width:1190px){.ageCard{grid-template-columns:1.05fr 1fr;gap:13px;padding:14px}.switchCard{padding-left:13px}.ageCard h2{font-size:.96rem}.ageFoot{font-size:.74rem}.switchRow{gap:6px;font-size:.8rem}.switchRow strong{font-size:.92rem}.switchRow small{font-size:.7rem;margin-left:4px}#bandPlot{gap:1px}.pairCap{gap:4px}}
+@media(max-width:760px){.ageCard{grid-template-columns:minmax(0,1fr)}.switchCard{border-left:0;border-top:1px solid var(--edge);padding:14px 0 0}.bandCol{font-size:clamp(10.5px,2.94vw,13px)}.bandTrack{min-height:63px}.pairCap{font-size:11px}}
+@media(max-width:540px){.seqTurns{gap:4px}.seqTurns section{padding:7px 4px}.seqTurns span,#content .seqTurns small{font-size:.73rem}.seqTurns strong{font-size:1rem}.probPair>div{padding:8px;font-size:.8rem}.ageCard .link{font-size:.79rem}.ageCard{padding:12px}}
+
+#switchBars{margin:10px 0;gap:9px}.switchRow .barBg{margin-top:0}.switchRow>span{width:11.35em;display:flex;align-items:center;justify-content:space-between}
+.fullRate{display:flex;justify-content:space-between;align-items:center;width:100%;color:#315b99;font-size:.83rem;margin:0 0 9px;padding:6px 9px;background:#edf4fd;border-radius:7px}.fullRate:hover{background:#dceafb}
+.fullRate strong{font-variant-numeric:tabular-nums}
+@media(max-width:1150px){.pairCap{font-size:10.5px;gap:3px}.pairCap b{width:5px;height:5px}.pairCap span{gap:3px}}
+@media(max-width:400px){.switchRow>span{width:10.65em}.switchRow{gap:5px}.fullRate{font-size:.78rem}}
+
+/* Display controls operate on the recorded event stream, independently of annual playback. */
+.sceneTools,.screenRead,.sceneOpts{display:flex;align-items:center;gap:10px}
+.sceneTools{padding:9px 20px;border-bottom:1px solid var(--edge);flex-wrap:wrap;gap:6px 12px;background:#fafbfe}
+.screenRead{font-size:.85rem;color:#53607c;font-variant-numeric:tabular-nums;gap:4px}
+.screenRead .q{width:21px;height:24px}
+.sceneOpts{margin-left:auto;gap:7px}.sceneOpts select,.roll{font-size:.83rem;height:32px;border-radius:8px}
+.sceneOpts select{min-width:105px;padding-left:10px}.roll{padding:0 11px;gap:5px;border:1px solid #dce1ed;color:#535f77;background:#fff}
+.roll[aria-pressed=true]{color:#4936bb;border-color:#d8d0fb;background:#f0edff}.roll svg{width:15px;height:15px}
+.followed{font-size:.8rem;font-weight:600;padding:4px 8px;border:1px solid #ebdaa5;border-radius:7px;background:#fff6d9;color:#815110}
+#labels{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center}
+#labels>span small{font-size:.75em;color:#5a6380;letter-spacing:0;font-weight:500}
+#villageScroll{padding-bottom:42px}
+#targets button{bottom:-41px;height:calc(43% + 41px);border-radius:10px;scroll-snap-align:none}
+#targets button:nth-child(odd){scroll-snap-align:none}
+#targets button[data-first="1"]{scroll-snap-align:start}
+#targets button.pinned{box-shadow:inset 0 0 0 2px #e5ab2f;background:#fff1a91f}
+#targets button:hover,#targets button:focus-visible{background:#ffffff21;border-color:#ffffffca;box-shadow:0 2px 5px #41397320}
+#targets .pairCap{min-height:36px;gap:6px;flex-direction:column;bottom:1px;justify-content:center;line-height:1;font-size:clamp(10.5px,.86vw,13px)}
+#targets .pairCap span{gap:4px}#targets .pairCap b{width:6px;height:6px}
+#targets button.pinned .pairCap{color:#845203;font-weight:700}
+#targets button:hover .pairCap{color:#4f36c2}
+.scene .live.still{background:#959fb6;box-shadow:0 0 0 4px #ebeff7}
+.actor .followBtn{font-size:.84rem;height:31px;display:flex;margin:7px 0 0;border:1px solid #d8d2fa;background:#f5f3ff;color:#513dc3;padding:0 10px;border-radius:7px}
+.actor .followBtn:hover{background:#e6e1ff}
+@media(max-width:1180px){.sceneTools{padding-inline:13px;font-size:.83rem}.screenRead{font-size:.8rem}.sceneOpts select,.roll{font-size:.79rem}.sceneOpts select{min-width:96px}}
+@media(max-width:760px){.sceneTools{padding:8px 11px}.sceneOpts select,.roll{height:33px}.sceneTools .followed{order:3}#labels>span{padding:4px 9px}.screenRead{font-size:.78rem}.sceneOpts{gap:5px}}
+@media(max-width:500px){.sceneTools{gap:7px 4px}.screenRead{font-size:.75rem}.sceneOpts select{min-width:88px;padding-right:22px}.sceneOpts .roll{padding-inline:8px}.sceneOpts .roll i{display:none}.screenRead .q{width:16px}.actor .followBtn{font-size:.76rem}}
+
+/* Feedback views */
+.casLaunch{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:12px 0;color:#385568;font-size:.84rem;font-weight:650}
+.casLaunch .link,.casCard .link{font-size:.83rem}
+.casCard{padding:15px 19px;min-width:0}
+.casTitle{margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.casTitle h2{font-size:1.05rem}
+.casActions{display:flex;align-items:center;gap:15px}
+.casActions .outline{font-size:.83rem;height:32px;padding:0 12px}
+#casYear{font-size:.79rem;font-weight:550;color:#6750bc;border-radius:6px;padding:4px 8px;background:#f1edff}
+.casGrid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:20px;margin-bottom:13px}
+.casGrid>div{display:flex;flex-direction:column;min-width:0}
+.casGrid h3{font-size:.91rem;color:#434e68;margin:0}
+.casGrid .revHead{min-height:32px;flex-wrap:wrap}
+.casGrid select{height:32px;font-size:.84rem}
+#heatmap{display:grid;grid-template-columns:max-content repeat(4,minmax(0,1fr));align-items:center;gap:4px;text-align:center;margin:8px 0 9px}
+#heatmap span{font-size:.81rem;color:#636d83;line-height:1.65}
+#heatmap button{border-radius:5px;height:31px;font-variant-numeric:tabular-nums;font-size:.82rem;font-weight:600}
+#heatmap button:hover{outline:2px solid #5942c9}
+.networkSide{border-left:1px solid var(--edge);padding-left:20px}
+#adaptStats{display:flex;flex-direction:column;flex:1;justify-content:space-evenly;gap:14px;margin:8px 0 13px}
+.adaptRow{display:grid;grid-template-columns:max-content 1fr max-content;gap:7px;align-items:center;font-size:.86rem;color:#414b67}
+.adaptRow small{text-align:right;font-size:.79rem;color:#647088}
+.adaptRow strong{font-size:1rem}
+.adaptRow div{grid-column:1/-1;background:#edeff6;height:7px;border-radius:7px;overflow:hidden}
+.adaptRow i{display:block;height:100%;border-radius:7px;transition:width .18s}
+#casFoot{font-size:.81rem}
+.ego{display:block;margin:6px auto 12px;max-height:286px;background:#f8f9fd;border-radius:12px}
+#content .pairAdapt{margin:12px 0;border:1px solid #dcd7fa;border-radius:9px;padding-inline:12px;background:#fafaff}
+#content .pairAdapt summary{color:#4a3c9e;line-height:1.5;font-size:.91rem;white-space:normal}
+#menu{max-height:calc(100dvh - 84px);overflow:auto}
+@media(max-width:1180px){.casCard{padding:14px}.casGrid{gap:13px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.networkSide{padding-left:13px}#heatmap span,#heatmap button{font-size:.76rem}.casCard .link{font-size:.79rem}}
+@media(max-width:760px){.casGrid{grid-template-columns:1fr}.networkSide{border-left:none;border-top:1px solid var(--edge);padding:10px 0 0}#heatmap span,#heatmap button{font-size:.83rem}}
+@media(max-width:445px){.casTitle h2{font-size:1rem}.casActions{flex:1;justify-content:space-between}.casCard{padding:12px}#heatmap span,#heatmap button{font-size:.77rem}.casGrid select{font-size:.79rem}}
+
+</style>
+</head>
+<body><script id="settings">window.OFFLINE_MODE=true;</script>
+<header>
+ <div class="head">
+  <div class="brand"><svg viewBox="0 0 44 42" aria-hidden="true"><path fill="#14b498" d="M22 14h15a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-1v5l-7-5h-7a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6Z"/><path fill="#6046df" stroke="white" stroke-width="2" d="M9 2h17a8 8 0 0 1 8 8v11a8 8 0 0 1-8 8H16l-9 7v-7a8 8 0 0 1-6-8V10a8 8 0 0 1 8-8Z"/><path stroke="white" stroke-width="2.7" stroke-linecap="round" d="M10 14v4m5-8v12m5-10v8m5-6v3"/></svg>
+  <h1>台語世代模擬室</h1><span class="subtitle">複雜自適應系統 2.0</span></div>
+  <nav>
+   <button id="guide" class="ghost"><i data-i="book"></i><span>模型說明</span></button>
+   <button id="compare" class="outline"><i data-i="compare"></i><span>情境比較</span></button>
+   <div class="dl"><button id="export" class="dark" aria-expanded="false"><i data-i="download"></i><span>匯出資料</span><i data-i="down"></i></button>
+   <div id="menu" hidden><button data-action="years">年度統計 CSV</button><button data-action="baseline">現況起點與推估 CSV</button><button data-action="cells">社區與場域 CSV</button><button data-action="agents">本年度個體 CSV</button><button data-action="pairs">目前畫面對話 CSV</button><button data-action="allPairs">當年完整三句對話 CSV</button><button data-action="chart">趨勢圖 PNG</button><hr><button data-action="save">儲存情境 JSON</button><button data-action="load">載入情境 JSON</button><button data-action="offline">下載離線版 HTML</button></div></div>
+   <input type="file" id="file" accept=".json,application/json" hidden>
+  </nav>
+ </div>
+</header>
+<main>
+ <div id="veil" hidden></div>
+ <aside class="card" id="sidebar">
+   <div class="sidehead"><h2><i data-i="adjust"></i>模擬參數</h2><button class="link" id="defaults"><i data-i="reset"></i>重設</button><button class="icononly" id="closeSide" aria-label="關閉參數"><i data-i="x"></i></button></div>
+   <div class="sidebody">
+    <div class="scenario"><div class="selectbox"><i data-i="layers"></i><select id="scenario" aria-label="選擇模擬情境"></select></div></div>
+    <p class="fixedStart">第 0 年為 2026 年現況推估。各情境共用同一起點。調整條件時會從第 0 年切到第 1 年，方便觀察變化。</p>
+    <section class="idealSettings" aria-label="台語通用語復振理想值">
+     <div class="idealTitle"><strong>復振理想值</strong><button id="goalInfo" class="link" title="史料與指標定義">1915 年依據 <i data-i="info"></i></button></div>
+     <div class="idealName">日治時期・台語作為台灣通用語</div>
+     <label for="targetAble">能說台語人口<span><input id="targetAble" type="number" min="0.1" max="100" step="0.1" value="85.3">%</span></label>
+     <label for="targetBridge">跨社區雙向台語對話<span><input id="targetBridge" type="number" min="0.1" max="100" step="0.1" value="50">%</span></label>
+     <small>人口目標參照史料。對話目標為模擬假設。</small>
+     <div class="idealActions"><button class="link" id="restoreGoal">還原目標</button><button class="link" id="tryGoal">試跑復振情境</button></div>
+    </section>
+    <div class="casLaunch"><span id="casFlag"></span><button class="link" id="casJump">觀察回饋 <i data-i="chart"></i></button></div>
+    <div id="groups"></div>
+    <div class="footnote">調整參數後，從第 1 年重新計算。可在「情境比較」保留調整前的結果。</div>
+   </div>
+ </aside>
+ <section id="stage">
+  <div class="compact"><button class="outline" id="showSide"><i data-i="adjust"></i>模擬參數</button><span id="nowScene"></span></div>
+  <section class="card baseStrip" aria-label="現況與主要使用台語人口">
+   <div class="baseLead"><h2>主要使用台語人口</h2><small>6 歲以上</small></div>
+   <div class="baseValue"><span>2020 普查</span><strong id="measured"></strong></div>
+   <div class="baseValue"><span>2026 推估</span><strong id="projected"></strong></div>
+   <div class="baseValue selected"><span id="baseBadge"></span><strong id="baseRate"></strong><small id="basePeople"></small></div>
+   <button id="baseInfo" class="link">起點依據 <i data-i="info"></i></button>
+  </section>
+  <section class="card scene" aria-label="社群互動動畫">
+   <div class="sceneHead">
+    <h2><span class="live"></span>社群互動<span class="population">360 位虛擬居民・120 戶</span></h2>
+    <div class="key"><small class="inspect">點選人物可跟隨居民</small><span><b class="dot" style="--c:#6649df"></b>台語</span><span><b class="dot" style="--c:#ed8441"></b>華語</span><em></em><button class="icononly" id="changePairs" title="換下一批當年對話" aria-label="換下一批當年對話"><i data-i="shuffle"></i></button><button class="icononly" id="fullscreen" title="放大場景" aria-label="放大場景"><i data-i="expand"></i></button></div>
+   </div>
+   <div id="villageScroll">
+    <div id="village">
+     <canvas id="town" width="640" height="162" aria-label="虛擬社區中的家庭、學校、社區與職場"></canvas>
+     <canvas id="people" width="640" height="162" aria-hidden="true"></canvas>
+     <div id="labels"></div><div id="targets"></div>
+    </div>
+   </div>
+   <div class="sceneTools">
+    <div class="screenRead"><span id="roundLabel"></span><button id="stageHelp" class="q" title="畫面如何選擇對話" aria-label="畫面如何選擇對話"><i data-i="info"></i></button></div>
+    <button class="followed" id="unfollow" hidden></button>
+    <div class="sceneOpts">
+     <div class="selectbox"><select id="density" aria-label="各場域顯示組數"><option value="0">動態分配</option><option value="1">每區 1 組</option><option value="2">每區 2 組</option><option value="3">每區 3 組</option></select></div>
+     <button class="roll" id="roll" aria-pressed="true" title="切換同年度自動換組"><i data-i="repeat"></i>自動換組</button>
+    </div>
+   </div>
+   <div class="player">
+    <div class="transport">
+     <button id="play" class="primary" title="播放或暫停（空白鍵）"></button>
+     <button class="icononly" id="step" title="前進一年" aria-label="前進一年"><i data-i="step"></i></button>
+     <button class="icononly" id="rewind" title="回到第 0 年" aria-label="回到第 0 年"><i data-i="reset"></i></button>
+    </div>
+    <div class="time"><label for="year">第 <strong id="yearLabel">0</strong> 年 <small id="length">／ 50 年</small></label><input id="year" type="range" min="0" max="50" value="0" aria-label="目前模擬年度"></div>
+    <div class="selectbox speed"><select id="speed" aria-label="播放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select></div>
+   </div>
+  </section>
+  <div id="compared" hidden></div>
+  <div id="stats" aria-label="模擬結果"></div>
+  <section class="card ageCard" aria-label="年齡階層與華語順應">
+   <div class="byAge">
+    <div class="revHead"><h2>各年齡層台語發話率</h2><button id="seeLayers" class="link">歷年曲線</button></div>
+    <div id="bandPlot"></div>
+    <div class="ageFoot"><span>依當年實歲分組，單位為歲</span><button id="ageHelp" class="link">人數與發話次數</button></div>
+   </div>
+   <div class="switchCard">
+    <div class="revHead"><h2>年長者改講華語</h2><button class="link" id="seeSwitch">歷年曲線</button></div>
+    <div class="seqIntro">年長者先講台語，聽完回應後，下一句改講華語的比率</div>
+    <div id="switchBars"></div>
+    <button id="fullRate" class="fullRate" title="查看全體與年長方的華語順應歷年曲線"></button>
+    <div class="ageFoot"><button class="link" id="example">看三句對話</button><button class="link" id="switchHelp">同一組人換個回答</button></div>
+   </div>
+  </section>
+  <section class="card casCard" id="casCard" aria-label="複雜自適應系統的回饋">
+    <div class="revHead casTitle">
+     <h2>複雜自適應系統 <span id="casYear"></span></h2>
+     <div class="casActions"><button class="link" id="casHelp">回饋機制 <i data-i="info"></i></button><button id="casCompare" class="outline">與舊版比較</button></div>
+    </div>
+    <div class="casGrid">
+     <div>
+      <div class="revHead"><h3>社區與場域</h3>
+       <div class="selectbox"><select id="heatMode" aria-label="選擇社區與場域指標"><option value="use">當年台語發話率</option><option value="norm">年末台語慣例</option><option value="variant">當年變體 B 比率</option><option value="form">年末變體 B 慣例</option></select></div>
+      </div>
+      <div id="heatmap"></div><div class="ageFoot"><span>點選色塊可查看年度變化</span><button id="seeDistricts" class="link">四區趨勢</button></div>
+     </div>
+     <div class="networkSide">
+      <div class="revHead"><h3>互動網絡</h3><button id="seeAdapt" class="link">歷年曲線</button></div>
+      <div id="adaptStats"></div>
+      <div class="ageFoot"><button class="link" id="inspectTies">查看居民的互動網絡</button><button id="casControls" class="link">調整參數</button></div>
+     </div>
+    </div>
+    <div class="revFoot" id="casFoot"></div>
+  </section>
+  <section class="card revival" aria-label="台語通用語復振進度">
+   <div class="revHead"><h2>台語通用語復振</h2><button id="goalDetail" class="link">理想值與史料 <i data-i="info"></i></button></div>
+   <div id="goalResults"></div>
+   <div class="revFoot"><span id="goalStatus"></span><button class="link" id="seeGoals">查看歷年進度</button></div>
+  </section>
+  <div class="charts">
+    <section class="card trends">
+     <div class="charthead"><h2>歷年變化</h2><div class="selectbox"><select id="view" aria-label="趨勢圖指標"><option value="goals" selected>通用語復振</option><option value="population">主要使用台語人口</option><option value="main">發話與能力</option><option value="layers">七個年齡層</option><option value="switches">年長者改講華語</option><option value="matched">同組對話比較</option><option value="following">華語順應</option><option value="ages">兒少、成人與長者</option><option value="trans">家庭傳承</option><option value="places">各場域</option><option value="forms">台語變體</option><option value="adapt">互動網絡</option><option value="districts">四社區發話率</option></select></div></div>
+     <div id="legend"></div>
+     <div id="chartWrap"><canvas id="plot" aria-label="各年度折線圖，拖曳或使用左右鍵選擇年度" tabindex="0"></canvas><div id="tip" hidden></div></div>
+     <div id="extra" hidden></div>
+    </section>
+    <section class="card bars">
+     <div class="charthead"><h2>各場域台語發話率</h2><button class="icononly" id="barHelp" aria-label="各場域統計說明"><i data-i="info"></i></button></div>
+     <div id="barlist"></div>
+    </section>
+  </div>
+  <footer><span>發話、口說能力與跨社區對話均為模擬值。</span><button id="ensemble" class="link"><i data-i="repeat"></i>重複試驗</button></footer>
+ </section>
+</main>
+<dialog id="dialog"><div class="dhead"><h2 id="title"></h2><button class="icononly" id="close" aria-label="關閉"><i data-i="x"></i></button></div><div id="content"></div></dialog>
+<div id="status" role="status" hidden></div>
+<script>/* 台語世代模擬室 2.0 — multiscale complex adaptive system; discrete events, adaptive ties, local norms
+ * No DOM dependencies. simulation(p, seed, years) is deterministic.
+ * The age margins initialize speakers. The 1915 ratio is a benchmark only. Other numbers are
+ * transparent hypotheses for experiments, not fitted estimates. */
+(function(root){
+'use strict';
+const margins = [[15,.074,.694],[25,.109,.718],[35,.155,.695],[45,.216,.654],[55,.319,.564],[65,.489,.40],[90,.659,.215]];
+// Yap (2018), Table 1, p.254. Six historical census categories. Use raw counts, never the mean of the group percentages.
+const census1915={population:[135401,2753212,478557,158,47676,46152],
+ primary:[162,2744566,70543,109,41281,977],additional:[14801,5406,70360,17,3722,385]};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const population1915=sum(census1915.population),main1915=sum(census1915.primary),extra1915=sum(census1915.additional);
+const ideal1915=Object.freeze({able:Math.round(1000*(main1915+extra1915)/population1915)/10,bridge:50});
+const meets=(r,goals=ideal1915)=>r.able>=goals.able && r.bridge!=null && r.bridge>=goals.bridge;
+// Setting these four gains to zero recovers the 1.4 kernel with its original random streams.
+const noFeedback=Object.freeze({memory:0,network:0,normGain:0,formGain:0});
+const casDefaults=Object.freeze({memory:55,network:48,normGain:42,normSpeed:35,turning:18,formGain:45,duration:0});
+const defaults={...casDefaults,ageBias:55,mandarin:55,downward:65,link:0,home:43,grand:40,reply:32,school:18,peer:20,local:47,work:23,cross:25,policy:35,delay:3,revive:20,adult:10,media:22,pressure:55,accom:55,loss:3,variant:50,innovation:1,threshold:60};
+const temporary=['policy','revive','adult','media'];
+function settingsFor(params,y){
+ if(!y)return defaults;
+ const p={...defaults,...params};
+ if(p.duration>0&&y>p.duration)for(const k of temporary)p[k]=defaults[k];
+ return p
+}
+const presets=[
+ ['基準情境',{}],
+ ['家庭傳承', {home:90,grand:80,reply:85}],
+ ['校園沉浸', {school:90,peer:75}],
+ ['社區復振', {local:85,revive:85,adult:65,media:65}],
+ ['全面復振', {home:85,grand:70,reply:80,school:75,peer:70,local:75,work:60,policy:85,delay:2,revive:75,adult:55,media:60,pressure:25}],
+ ['加速轉移',{home:15,grand:10,reply:10,school:5,local:20,work:10,media:5,policy:10,adult:0,revive:0,pressure:90}],
+ ['台語通用語復振',{home:68,grand:55,reply:65,school:54,peer:55,local:70,work:65,cross:65,link:80,policy:68,delay:5,revive:60,adult:50,media:55,pressure:38}]
+];
+const clamp=x=>Math.max(0,Math.min(1,x));
+const sigmoid=x=>1/(1+Math.exp(-x));
+function random(seed){
+ let x=seed>>>0;
+ return function(){x=(x+0x6D2B79F5)>>>0;let z=x;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return ((z^(z>>>14))>>>0)/4294967296}
+}
+function person(id,h,age,group,r){
+ let p=0,hb=0,v=.5;
+ if(age>=6){
+  p=[.04,.28,.77][group]+[.18,.4,.22][group]*r();
+  hb=[.02,.12,.65][group]+[.08,.26,.32][group]*r();
+  v=clamp(.72-age*.006+(r()-.5)*.44);
+ }else{p=.06*age;hb=.045*age;}
+ // Separate from the initial group and age draws. This follows each individual until exit.
+ const susceptibility=.65+.70*random((0x492601ab^Math.imul(id,0x9e3779b1))>>>0)();
+ return {id,h,age,p,hb,v,susceptibility,initial:age<6?-1:group,style:(r()-.5)*2.15,opportunity:.06+.94*r()};
+}
+// 2026-11 MOI registered population. Within broad bands, use the
+// 2026-01 DGBAS resident 5-year age profile (thousands, rounded).
+const baseYear=2026, censusYear=2020, cohortLag=baseYear-censusYear;
+const registered=[2585546,15769367,4842598];
+const fiveYear=[668,905,1037,983,1262,1650,1771,1719,1972,2025,1724,1731,1716,1553,1299,777,458,461];
+const broad=age=>age<15?0:age<65?1:2;
+const bins=Array.from({length:90},(_,a)=>fiveYear[Math.floor(a/5)]/5);
+const weights=bins.map((n,a)=>n*registered[broad(a)]/sum(bins.filter((_,j)=>broad(a)===broad(j))));
+const surveyAge=age=>Math.max(6,age-cohortLag);
+const marginIndex=age=>margins.findIndex(m=>surveyAge(age)<m[0]);
+const mass6=sum(weights.slice(6));
+const projected=j=>sum(weights.map((w,a)=>a<6?0:w*margins[marginIndex(a)][j]))*100/mass6;
+const current={baseYear,censusYear,registered,fiveYear,cohortLag,main:projected(1),secondary:projected(2),mass6,classic:[31.7,54.3,7.4],marginIndex};
+// Discrete systematic quantiles approximate the target age structure, without
+// assigning all communities the same ages or adding error from independent draws.
+function population(){
+ const r=random(202611), N=360, total=sum(registered);
+ let a=0,cumulative=weights[0];
+ const ages=Array.from({length:N},(_,i)=>{
+  const target=total*(i+.5)/N;
+  while(a<89&&cumulative<target)cumulative+=weights[++a];
+  return a;
+ });
+ // Rank the household ages in thirds and distribute the triples across four neighbourhoods.
+ const households=Array.from({length:120},(_,i)=>i);
+ function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+ shuffle(households);
+ const people=ages.map((age,i)=>{
+  const rank=households[i%120]+Math.floor(i/120)*120;
+  const h=i%120,slot=Math.floor(i/120),id=h*3+slot+1;
+  return {age:ages[rank],h,id,group:-1}
+ }).sort((u,v)=>u.id-v.id);
+ const grouped=margins.map((m,i)=>shuffle(people.filter(v=>v.age>=6&&marginIndex(v.age)===i)));
+ // Largest remainders with an overall quota computed before rounding.
+ function allocate(j,group,goal){
+  const targets=grouped.map((g,i)=>margins[i][j]*g.length);
+  const n=targets.map(Math.floor);
+  const priority=n.map((_,i)=>i).sort((a,b)=>(targets[b]-n[b])-(targets[a]-n[a]));
+  const target=Math.round(goal*sum(grouped.map(g=>g.length))/100);
+  for(const i of priority)if(sum(n)<target)n[i]++;
+  for(const [i,g] of grouped.entries())for(const a of g.filter(v=>v.group===-1).slice(0,n[i]))a.group=group;
+ }
+ allocate(1,2,current.main);allocate(2,1,current.secondary);
+ return people.map(({id,h,age,group})=>person(id,h,age,Math.max(0,group),r))
+}
+const ratio=(x,n)=>n?100*x/n:null;
+const names=['家庭','學校','社區','職場'];
+const ageBands=['6–14','15–24','25–34','35–44','45–54','55–64','65+'];
+const ageGroup=age=>age<6?-1:Math.min(6,Math.floor((age-5)/10));
+// q contains sliders as fractions. previous = -1 for an opening, 0 for Mandarin, 1 for Taigi.
+// priorOwn codes the initiator's first turn when deciding the third. No RNG or learning in this function.
+function probability(a,b,q,context,previous,priorOwn=-1){
+ if(a.age<3)return 0;
+ const partner=previous===-1?b.hb:previous;
+ const ageTerm=1.6*q.ageBias*(a.age-40)/40;
+ const gap=clamp((a.age-b.age)/40);
+ const accommodation=previous===0?a.susceptibility*(1.1*q.mandarin+1.55*q.downward*gap):0;
+ const inertia=priorOwn<0?0:priorOwn===1?.55:-.55;
+ const logit=-.65+3*(a.hb-.35)+1.38*(a.p-.42)+context+a.style+
+   1.48*q.accom*(partner-.4)-1.85*q.pressure+(a.age<18&&previous===1?2*q.reply:0)
+   +ageTerm-accommodation+inertia;
+ return Math.pow(a.p,.65)*sigmoid(logit)
+}
+// One 27-bit record for each complete conversation. Codes are results of the
+// original three draws. No simulated speech or feedback is generated by the view.
+function encodeEvent(i,j,d,x,z,w,teach){
+ return i|(j<<9)|(d<<18)|(x<<20)|(z<<22)|(w<<24)|(+teach<<26)
+}
+function decodeEvent(v){
+ return {i:v&511,j:(v>>>9)&511,d:(v>>>18)&3,x:(v>>>20)&3,z:(v>>>22)&3,w:(v>>>24)&3,teach:!!(v&(1<<26))}
+}
+function contextFor(a,b,d,teaching,q,pol){
+ const childPair=a.age<18||b.age<18;
+ let context;
+ if(d===0)context=childPair?3.2*(q.home-.42):.48;
+ else if(d===1)context=teaching?1.25+2*q.school:-1.1+2.7*q.peer;
+ else if(d===2)context=-.95+1.9*q.local+1.15*q.revive;
+ else context=-1.1+2.1*q.work;
+ if((d===2||d===3)&&a.age>=6&&b.age>=6&&Math.floor(a.h/30)!==Math.floor(b.h/30))context+=1.8*q.link;
+ return context+pol*(d===0?.35:1.05);
+}
+function stageFor(people,events,q,pol,seed,y,examples,otherExamples){
+ const tape=Uint32Array.from(events),order=Uint16Array.from(events,(_,i)=>i);
+ // The view's shuffle is independent from both the social and learning draws.
+ let h=(seed^Math.imul(y+1,0x5e7c415b))>>>0;
+ for(const e of events)h=Math.imul(h^e,0x01000193)>>>0;
+ const u=random(h);
+ for(let i=order.length-1;i>0;i--){const j=Math.floor(u()*(i+1)),k=order[j];order[j]=order[i];order[i]=k}
+ const cases=examples.length?examples:otherExamples;
+ const example=cases.length?cases[Math.floor(random((seed^0xa511e9b3^y)>>>0)()*cases.length)]:-1;
+ return {tape,order,q,pol,style:people.map(a=>a.style),example}
+}
+function personSnapshot(r,i){
+ const row=r.agents[i];
+ return {id:row[0],h:row[1]-1,age:row[2],p:row[3],hb:row[4],v:row[5],n:row[6],said:row[7],susceptibility:row[12],style:r.stage.style[i]}
+}
+// Community norms store the actual usage of speakers from that community in each domain.
+// Ties are directed: hearing the other participant, not one's own use, updates the trace.
+const cell=(a,d)=>4*Math.floor(a.h/30)+d;
+const casShift=(q,memory,norm)=>1.2*q.memory*memory+(norm==null?0:1.5*q.normGain*Math.tanh(4*(norm-q.turning)));
+const trace=(prior,heard)=>.6*prior+.4*(2*heard-1);
+const asPercent=v=>v==null?null:100*v;
+function viewEvent(r,event){
+ const {tape,q,pol}=r.stage;
+ const {i,j,d,x,z,w,teach}=decodeEvent(tape[event]),a=personSnapshot(r,i),b=personSnapshot(r,j);
+ const ctx=contextFor(a,b,d,teach,q,pol),own=+(x>0);
+ const profile=(a,code,chance)=>({chance:100*chance,susceptibility:a.susceptibility,id:a.id,h:a.h+1,age:a.age,p:a.p*100,hb:a.hb*100,v:a.v*100,n:a.n,t:a.said,code});
+ const {beforeA,beforeB,route}=r.stage;
+ const ma=beforeA[event],mb=beforeB[event],na=r.normIn[cell(a,d)],nb=r.normIn[cell(b,d)];
+ const ca=ctx+(r.year?casShift(q,ma,na):0),cb=ctx+(r.year?casShift(q,mb,nb):0);
+ const first=profile(a,x,probability(a,b,q,ca,-1));
+ const reply=profile(b,z,probability(b,a,q,cb,own));
+ const last=profile(a,w,probability(a,b,q,ca,+(z>0),own));
+ last.ifM=100*(1-probability(a,b,q,ca,0,own));
+ last.ifT=100*(1-probability(a,b,q,ca,1,own));
+ const adapt={ma,mb,nextA:trace(ma,+(z>0)),nextB:trace(mb,(own+ +(w>0))/2),
+   na:asPercent(na),nb:asPercent(nb),route:route[event],
+   unshifted:100*probability(a,b,q,ctx,-1),baseReply:100*probability(b,a,q,ctx,own)};
+ return Object.assign([first,reply,last],{d,event,teach,adapt});
+}
+// Screen capacity is a property of the illustration. Take a moving window of
+// ten recorded events, omitting duplicate residents and crowded placements.
+// Optional even allocation is a display preference, never a model input.
+function sceneFor(r,round=0,perPlace=0,focus=0,example=false){
+ const {tape,order}=r.stage,n=order.length,chosen=[],seen=new Set(),counts=[0,0,0,0];
+ const limit=perPlace||3,offset=(round*10)%n;
+ function include(k){
+  const e=tape[k],d=(e>>>18)&3,i=e&511,j=(e>>>9)&511;
+  if(counts[d]>=limit||seen.has(i)||seen.has(j))return false;
+  counts[d]++;seen.add(i);seen.add(j);chosen.push(viewEvent(r,k));return true
+ }
+ if(example&&r.stage.example>=0)include(r.stage.example);
+ else if(focus){
+  const a=r.agents.findIndex(row=>row[0]===focus);
+  if(a>=0){
+   const possible=[];
+   for(const k of order){const e=tape[k];if((e&511)===a||((e>>>9)&511)===a)possible.push(k)}
+   if(possible.length)include(possible[round%possible.length])
+  }
+ }
+ // First overview shows the four locations if they have recorded conversations.
+ if(round===0&&!perPlace){
+  for(const k of order){
+   if(!counts[(tape[k]>>>18)&3])include(k);
+   if(counts.every(Boolean))break
+  }
+ }
+ const initial=chosen.length;
+ for(let m=0;m<n;m++){
+  if(perPlace?chosen.length===perPlace*4:m>=10-initial&&chosen.length>=4)break;
+  include(order[(offset+m)%n]);
+ }
+ chosen.sort((a,b)=>a.d-b.d);
+ const rank=[0,0,0,0];
+ for(const pair of chosen){
+  const d=pair.d,k=rank[d]++,count=counts[d],width=160/count;
+  const u=random((pair.event+1)^Math.imul(round+1,0x32e7c6a9)^pair[0].id);
+  const space=count===1?33:count===2?11:1;
+  pair.cx=Math.round(d*160+(k+.5)*width+(2*u()-1)*space);
+  pair.y=Math.round(132+16*u());pair.width=count===1?86:count===2?56:50;
+  pair.focus=!!focus&&pair.some(t=>t.id===focus);
+ }
+ return chosen
+}
+function simulation(params,seed=2026,years=50,samples=true){
+ const intervention={...defaults,...params},people=population(),out=[];
+ const normalized=par=>Object.fromEntries(Object.entries(par).map(([k,v])=>[k,v/100]));
+ const base=normalized(defaults);
+ // Ageing reuses array slots. Both directions of remembered interactions are cleared at turnover.
+ const N=people.length,mem=new Float64Array(N*N),last=new Uint16Array(N*N);
+ const decay=Array.from({length:years+1},(_,i)=>.8**i);
+ // Prior-year contact tickets for peers, teachers, community and workplace.
+ // Separate the two school pools, store adults as possible teachers for the student only.
+ let ties=Array.from({length:N*4},()=>[]);
+ let norms=Array(16).fill(null),forms=Array(16).fill(null);
+ const zeros=()=>Array(16).fill(0);
+ let serial=360;
+ for(let y=0;y<=years;y++){
+  const effectiveSeed=y===0?202611:seed;
+  const third=random((effectiveSeed^Math.imul(y+1,0x122817c9))>>>0);
+  const rng=random((effectiveSeed^Math.imul(y+1,0x9e3779b1))>>>0);
+  const q=y===0?base:normalized(settingsFor(intervention,y));
+  const chooser=random((effectiveSeed^Math.imul(y+1,0x21e3f0cd))>>>0);
+  const nextTies=Array.from({length:N*4},()=>[]);
+  const cellN=zeros(),cellT=zeros(),cellB=zeros(),beforeA=[],beforeB=[],route=[];
+  const shifts=norms.map(n=>y?casShift(q,0,n):0);
+  const formShift=forms.map(n=>y&&n!=null?q.formGain*(2*n-1):0);
+  let nonKin=0,repeatN=0,routedN=0,alignedN=0,triples=0,path=0;
+  const gain=y?1.2*q.memory:0;
+  const pol=y===0?base.policy:base.policy+(q.policy-base.policy)*(intervention.delay===0?1:Math.min(1,y/intervention.delay));
+  const schools=[],workers=[],teachers=[],hoods=[[],[],[],[]],active=[];
+  for(let i=0;i<360;i++){
+   const a=people[i],age=a.age;
+   a.band=ageGroup(age);a.contacts=a.familiar=a.routed=0;
+   a.hearM=a.followM=a.olderN=a.switchM=0;
+   a.n=a.said=a.heard=a.got=a.bGot=a.bSaid=0;
+   if(age>=3){
+    active.push(i); hoods[Math.floor(a.h/30)].push(i);
+    if(age<18)schools.push(i);
+    else if(age<65)workers.push(i);
+    if(age>=25&&age<60)teachers.push(i);
+   }
+  }
+  const den=[0,0,0,0],num=[0,0,0,0], events=[],otherExamples=[];
+  let bTotal=0,childN=0,childT=0,oldN=0,oldT=0,adultN=0,adultT=0,
+  sent=0,back=0,returned=0,parentN=0,parentT=0;
+  let crossN=0,crossBoth=0,crossStart=0;
+  const ageN=ageBands.map(()=>0),ageT=ageBands.map(()=>0),agePop=ageBands.map(()=>0),examples=[];
+  for(const a of people)if(a.band>=0)agePop[a.band]++;
+  let heardM=0,echoM=0,oldHeardM=0,oldEchoM=0,afterMN=0,afterMM=0,afterTN=0,afterTM=0;
+  // Same speakers, initial language, year and context. Only vary the younger partner's reply.
+  let matchedN=0,expectedM=0,expectedT=0;
+
+  function between(a,b,d){return (d===2||d===3)&&a.age>=6&&b.age>=6&&Math.floor(a.h/30)!==Math.floor(b.h/30)}
+  function utter(a,b,d,previous,prob,draw,form){
+   if(a.age<3)return -1;
+   const minor=a.age<18;
+   const t=+(draw<prob);
+   const g=cell(a,d),v0=a.v+q.innovation*(1-a.v);
+   const v=t && (form<clamp(v0+v0*(1-v0)*formShift[g]));
+   cellN[g]++;cellT[g]+=t;cellB[g]+=+v;
+   const code=t?(v?2:1):0;
+   a.n++;a.said+=t;a.bSaid+=+v;b.heard++;b.got+=t;b.bGot+=+v;
+   if(a.band>=0){ageN[a.band]++;ageT[a.band]+=t}
+   if(previous===0){
+    heardM++;echoM+=1-t;a.hearM++;a.followM+=1-t;
+    if(a.age>b.age){oldHeardM++;oldEchoM+=1-t}
+   }
+   den[d]++;num[d]+=t;bTotal+=+v;
+   if(a.age>=6&&minor){childN++;childT+=t}
+   else if(a.age>=65){oldN++;oldT+=t}
+   else if(!minor){adultN++;adultT+=t}
+   if(d===0&&a.age>=18&&b.age>=6&&b.age<18){parentN++;parentT+=t}
+   return code;
+  }
+  function talk(i,j,d,teach=false){
+   const a=people[i],b=people[j];
+   const common=contextFor(a,b,d,teach,q,pol);
+   const ij=i*N+j,ji=j*N+i,fade=last[ij]?decay[y+1-last[ij]]:0;
+   const ma=mem[ij]*fade,mb=mem[ji]*fade;
+   const ctx=common+(gain*ma+shifts[cell(a,d)]),replyCtx=common+(gain*mb+shifts[cell(b,d)]);
+   const x=utter(a,b,d,-1,probability(a,b,q,ctx,-1),rng(),rng());
+   const z=utter(b,a,d,+(x>0),probability(b,a,q,replyCtx,+(x>0)),rng(),rng());
+   // A silent listener has no reply. The initiator cannot accommodate a nonexistent turn.
+   let w=-1;
+   if(z>=0){
+    const prev=+(z>0),own=+(x>0),chance=probability(a,b,q,ctx,prev,own);
+    w=utter(a,b,d,prev,chance,third(),third());
+    if(a.age>b.age&&x>0){
+     if(z===0){afterMN++;afterMM+=+(w===0);a.olderN++;a.switchM+=+(w===0)}
+     else{afterTN++;afterTM+=+(w===0)}
+     matchedN++;
+     expectedM+=1-(prev===0?chance:probability(a,b,q,ctx,0,1));
+     expectedT+=1-(prev===1?chance:probability(a,b,q,ctx,1,1));
+    }
+   }
+   if(d===0&&a.age>=18&&b.age>=6&&b.age<18&&x>0){sent++;returned+=+(z>0)}
+   if(between(a,b,d)){crossN++;crossStart+=+(x>0);crossBoth+=+(x>0&&z>0)}
+   if(d===1&&a.age>=18&&b.age<18&&x>0)back++;
+   if(x>=0&&z>=0){
+    // Commit at conversation boundaries, so both third-turn counterfactuals use identical history.
+    mem[ij]=trace(ma,+(z>0));mem[ji]=trace(mb,(+(x>0)+ +(w>0))/2);
+    last[ij]=last[ji]=y+1;
+    const match=+((x>0)===(z>0))+ +((z>0)===(w>0));
+    triples++;alignedN+=+(match===2);
+    if(d!==0){
+     nonKin++;repeatN+=+(path>0);routedN+=+(path===2);
+     a.contacts++;b.contacts++;a.familiar+=+(path>0);b.familiar+=+(path>0);
+     a.routed+=+(path===2);b.routed+=+(path===2);
+     const teacher=d===1&&a.age>=18,kind=d===1?(teacher?1:0):d;
+     // Each interaction deposits 1–3 tickets. Both Mandarin and Taigi contribute equally.
+     for(let u=0;u<=match;u++){
+      if(!teacher)nextTies[4*i+kind].push(j);
+      nextTies[4*j+kind].push(i);
+     }
+    }
+   }
+   if(samples&&x>=0&&z>=0){
+    beforeA.push(ma);beforeB.push(mb);route.push(d===0?0:path);
+    const k=events.push(encodeEvent(i,j,d,x,z,w,teach))-1;
+    if(a.age>b.age&&x>0&&z===0&&w===0){
+     if(d===0&&b.age<18)examples.push(k);
+     else otherExamples.push(k)
+    }
+   }
+  }
+  function pick(pool,me,u,kind){
+   const n=Math.floor(u*pool.length);
+   const fresh=pool[n]===me?pool[(n+1)%pool.length]:pool[n];
+   const prior=ties[4*me+kind],draw=chooser(),unit=chooser();
+   path=0;
+   if(!prior.length)return fresh;
+   // The unconstrained draw is always consumed. Eligibility follows current age and the
+   // chosen geographical pool. A school transition or exit invalidates old tickets.
+   if(draw<q.network){
+    let count=0;
+    const eligible=j=>{
+     const b=people[j];
+     if(kind===2)return b.age>=3&&(pool===active||Math.floor(b.h/30)===Math.floor(people[me].h/30));
+     return kind===3?b.age>=18&&b.age<65:kind===1?b.age>=25&&b.age<60:b.age>=3&&b.age<18;
+    };
+    for(const j of prior)if(eligible(j))count++;
+    let k=Math.floor(unit*count);
+    if(count)for(const j of prior)if(eligible(j)&&k--===0){path=2;return j}
+   }
+   if(prior.includes(fresh))path=1;
+   return fresh
+  }
+  for(const i of active){
+   const a=people[i],start=3*a.h;
+   const kin=[start,start+1,start+2].filter(j=>j!==i).sort((i,j)=>people[i].age-people[j].age);
+   const child=people[kin[0]].age<18;
+   const hood=hoods[Math.floor(a.h/30)];
+   for(let k=0;k<4;k++){
+    const roll=rng();
+    const j=a.age<18?kin[+(roll<q.grand)]:kin[+(roll>=(child?(a.age>people[kin[1]].age?q.grand:.72):.5))];
+    talk(i,j,0);
+    const pool=rng()<q.cross?active:hood;
+    talk(i,pick(pool,i,rng(),2),2);
+   }
+   if(a.age<18){
+    for(let k=0;k<7;k++){
+     const u=rng(),v=rng(),w=rng();
+     if(u<(.18+.55*q.school))talk(pick(teachers,i,v,1),i,1,w<q.school);
+     else talk(i,pick(schools,i,v,0),1);
+    }
+   }else if(a.age<65){
+    for(let k=0;k<4;k++)talk(i,pick(workers,i,rng(),3),3);
+   }
+  }
+  const total=den.reduce((a,b)=>a+b),tai=num.reduce((a,b)=>a+b);
+  const over6=people.filter(a=>a.age>=6);
+  const able=over6.filter(a=>a.p>=q.threshold).length;
+  const core=over6.filter(a=>a.hb>=.5).length,young=over6.filter(a=>a.age<15);
+  const youngCore=young.filter(a=>a.hb>=.5).length;
+  const record={year:y,calendar:baseYear+y,eligible:over6.length,cutoff:100*q.threshold,core,youngN:young.length,youngCore,primary:ratio(core,over6.length),primaryChild:ratio(youngCore,young.length),crossN,crossBoth,crossStart,bridge:ratio(crossBoth,crossN),opening:ratio(crossStart,crossN),use:ratio(tai,total),kids:ratio(childT,childN),able:ratio(able,over6.length),
+   mature:ratio(adultT,adultN),elder:ratio(oldT,oldN),home:ratio(num[0],den[0]),school:ratio(num[1],den[1]),
+   local:ratio(num[2],den[2]),work:ratio(num[3],den[3]),input:ratio(parentT,parentN),response:ratio(returned,sent),
+   variant:ratio(bTotal,tai),total,tai,bTotal,den,num,childT,childN,ableN:able,parentT,parentN,returned,sent,
+   adultT,adultN,oldT,oldN,trained:back,policy:100*pol};
+  Object.assign(record,{ageN,ageT,agePop,heardM,echoM,oldHeardM,oldEchoM,afterMN,afterMM,afterTN,afterTM,matchedN,
+   matchM:ratio(expectedM,matchedN),matchT:ratio(expectedT,matchedN),
+   follow:ratio(echoM,heardM),olderFollow:ratio(oldEchoM,oldHeardM),
+   switchM:ratio(afterMM,afterMN),switchT:ratio(afterTM,afterTN)});
+  ageBands.forEach((_,i)=>record['band'+i]=ratio(ageT[i],ageN[i]));
+  // Synchronous local update, lagged by one year. No exposure leaves a norm unchanged.
+  function update(prev,counts,totals){
+   return prev.map((prior,i)=>{
+    if(!totals[i])return prior;
+    const observed=counts[i]/totals[i];
+    return prior==null?observed:prior+q.normSpeed*(observed-prior)
+   })
+  }
+  const normOut=update(norms,cellT,cellN),formOut=update(forms,cellB,cellT);
+  Object.assign(record,{nonKin,repeatN,routedN,triples,alignedN,repeatRate:y?ratio(repeatN,nonKin):null,
+   viaRate:y?ratio(routedN,nonKin):null,aligned:ratio(alignedN,triples),cellN,cellT,cellB,normIn:norms,normOut,formIn:forms,formOut});
+  for(let c=0;c<4;c++)record['district'+c]=ratio(sum(cellT.slice(4*c,4*c+4)),sum(cellN.slice(4*c,4*c+4)));
+  norms=normOut;forms=formOut;ties=nextTies;
+  if(samples){
+   record.stage=stageFor(people,events,q,pol,effectiveSeed,y,examples,otherExamples);
+   Object.assign(record.stage,{beforeA:Float64Array.from(beforeA),beforeB:Float64Array.from(beforeB),route:Uint8Array.from(route)});
+   record.agents=people.map(a=>[a.id,a.h+1,a.age,a.p,a.hb,a.v,a.n,a.said,a.heard,a.got,a.bSaid,a.initial,a.susceptibility,a.hearM,a.followM,a.olderN,a.switchM,a.contacts,a.familiar,a.routed]);
+  }
+  out.push(record);
+  for(let i=0;i<360;i++){
+   const a=people[i],kid=a.age<18,exposure=a.got/(a.heard||1),speaking=a.said/(a.n||1);
+   const lessons=kid?(a.age<3?0:q.school*.56):q.adult*.46;
+   const support=(.18*q.media+.12*q.revive+lessons*(.8+.4*pol))*a.opportunity;
+   const learn=(kid?(a.age<6?.58:.34):.097)*(.28+.93*a.opportunity)*(exposure*.78+speaking*.42+support);
+   a.p=clamp(a.p+learn*(1-a.p)-q.loss*a.p*(1-.7*exposure)*(1-.6*speaking));
+   const target=clamp(.52*speaking+.34*exposure+.21*support+.11*pol+(.11*q.revive+.09*q.media)*a.opportunity+.08*(1-q.pressure));
+   a.hb=clamp(a.hb+(kid?.32:.125)*(target-a.hb));
+   if(a.got)a.v=clamp(a.v+(kid?.42:.18)*(a.bGot/a.got-a.v)+.14*(q.variant-.5)*a.v*(1-a.v));
+   a.age++;
+   if(a.age===90){
+    for(let j=0;j<N;j++){last[i*N+j]=last[j*N+i]=0;mem[i*N+j]=mem[j*N+i]=0}
+    for(let k=0;k<4;k++)ties[4*i+k]=[];
+    // A newborn cannot be matched for three years. The other side's tickets expire after one.
+    people[i]=person(++serial,a.h,0,0,rng);
+   }
+  }
+ }
+ return out;
+}
+const api={casDefaults,noFeedback,settingsFor,casShift,trace,cell,sceneFor,viewEvent,decodeEvent,probability,ageGroup,ageBands,current,ideal1915,meets,population1915,main1915,extra1915,defaults,presets,simulation,names,margins};
+if(typeof module==='object'&&module.exports)module.exports=api;else root.Taigi=api;
+})(typeof window!=='undefined'?window:this);
+</script>
+<script>/* All scenery and sprites are drawn on a 640 × 162 grid.
+   Clothing and gestures are illustrative. Bubble colours come only from recorded turns. */
+(function(){
+'use strict';
+const W=640,H=162;
+let g,rnd=74;
+function random(n){rnd=(rnd*1664525+1013904223)>>>0;return Math.floor(n*rnd/4294967296)}
+function b(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.floor(x),Math.floor(y),Math.floor(w),Math.floor(h))}
+function line(x,y,X,Y,c,s=1){let n=Math.max(Math.abs(x-X),Math.abs(y-Y));for(let i=0;i<=n;i++)b(x+Math.round((X-x)*i/n),y+Math.round((Y-y)*i/n),s,s,c)}
+function oval(x,y,rx,ry,c){for(let i=-ry;i<=ry;i++){const w=Math.round(rx*Math.sqrt(1-i*i/(ry*ry)));b(x-w,y+i,w*2+1,1,c)}}
+function cloud(x,y,s){
+ const pal=['#d8effc','#f5fbff'];
+ for(let k=0;k<2;k++){
+  let j=y-2*k;
+  b(x,j,s,3,pal[k]);b(x+5,j-3,s-12,4,pal[k]);b(x+10,j-6,s*.43,5,pal[k]);b(x+14,j-8,s*.23,4,pal[k]);b(x+s-14,j-5,7,3,pal[k]);b(x-7,j+2,5,1,pal[k])
+ }
+}
+const ink='#46527a',deep='#37466a',tile='#b55b52',cream='#fff3d5',shade='#d4b5a4',wood='#9d5b45',leaf=['#327778','#409174','#68b772','#99d26c','#c6e881'];
+function leaves(x,y,s,pal=leaf){
+ oval(x,y,s,s-1,pal[0]);oval(x-1,y-2,s-1,s-2,pal[1]);oval(x-2,y-3,s-2,s-3,pal[2]);
+ for(let k=0;k<s*1.8;k++){let u=random(2*s-4)-s+2,v=random(s+1)-s+1;if(u*u+v*v<s*s)b(x+u-1,y+v-1,random(3)+2,random(3)+1,pal[v<-s*.5?3+random(2):2+random(2)])}
+}
+function tree(x,y,s){
+ b(x-3,y-s*2,7,2*s,'#705365');b(x-1,y-s,3,s,'#ac7960');line(x,y-7,x-10,y-s-3,'#785763',3);line(x,y-6,x+10,y-s-6,'#785763',2);
+ leaves(x-s+4,y-s-5,s-1);leaves(x+s-4,y-s-4,s-1);leaves(x,y-2*s,s+1);
+}
+function bush(x,y,w){for(let i=0;i<w;i+=6)leaves(x+i,y-random(3),5+random(3))}
+function win(x,y,w=12,h=14){
+ b(x-1,y-1,w+2,h+3,'#b99c91');b(x,y,w,h,'#4c6886');b(x+1,y+1,w-2,h-2,'#80b1cc');b(x+1,y+1,w-2,3,'#6292af');
+ line(x+2,y+h-4,x+w-4,y+3,'#acd9df',2);b(x+w/2,y,1,h,'#f6f3d8');b(x,y+4,w,1,'#f1ecd9');b(x-1,y+h,w+2,1,'#fffbdf')
+}
+function roof(x,y,w,h,color='#e97d56',shadow='#995260'){
+ for(let k=0;k<h;k++){
+  const u=Math.floor((h-k)*1.38);b(x+u,y+k,w-2*u,1,k%4===3?shadow:color);
+  if(k%4<3)for(let j=u+3;j<w-u;j+=7)b(x+j,y+k,1,1,k%4===0?'#ffbb79':shadow);
+ }
+ b(x-1,y+h,w+2,3,shadow);b(x-1,y+h,w+2,1,'#ffc27d');b(x+2,y+h+3,w-4,2,'#ca8c70')
+}
+function fence(x,y,w){
+ b(x,y-10,w,3,'#d8ba91');b(x,y-10,w,1,'#fff7cf');b(x,y-5,w,2,'#bf9d79');
+ for(let i=x;i<x+w;i+=7){b(i,y-11,4,12,'#aa886c');b(i,y-12,3,11,'#ffebbc');b(i+1,y-13,1,1,cream)}
+}
+function home(x,y){
+ b(x,y,90,49,'#c17760');b(x+2,y,86,47,'#ffe2b5');b(x+56,y,31,47,'#e7ae85');b(x+1,y+39,88,9,'#cf7860');
+ for(let i=0;i<89;i+=7){b(x+i,y+39,1,4,'#e5936b');b(x+i+3,y+44,1,3,'#e5936b')}b(x,y+43,90,1,'#e5936b');
+ roof(x-6,y-13,102,15);b(x+15,y-15,60,3,tile);b(x+15,y-15,60,1,'#ffb075');
+ win(x+6,y+10,17,20);win(x+63,y+12,17,18);b(x+29,y+14,26,34,wood);b(x+31,y+16,22,32,'#98554c');b(x+32,y+17,9,28,'#714857');b(x+43,y+17,9,28,'#714857');
+ for(let i=0;i<6;i++)b(x+33+i*3,y+18,1,9,'#f9c77a');
+ b(x+41,y+27,2,20,'#d6845c');b(x+27,y+47,31,2,'#d1b29b');b(x+25,y+49,35,2,'#f6ddbd');
+ for(let d of [26,55])b(x+d,y+17,2,16,'#e75643');
+ roof(x+23,y+6,37,6);b(x+36,y+3,12,6,'#a8514a');b(x+38,y+4,8,2,'#ffcf81')
+}
+function school(){
+ const x=180,y=56,w=123;
+ b(x-2,y+1,w+4,54,'#b56a53');b(x,y,w,54,'#ffe1ad');b(x+3,y,w-6,52,'#fff1cd');
+ b(x-3,y-3,w+6,5,'#c56550');b(x-3,y-3,w+6,2,'#f29a68');
+ for(let j=0;j<3;j++){
+  for(let i=0;i<8;i++)win(x+4+i*15,y+4+j*17,10,10);
+  b(x-2,y+j*17+15,w+4,3,'#d68460');b(x-2,y+j*17+15,w+4,1,'#f7ad73')
+ }
+ for(let a of [0,30,90,120]){b(x+a,y+2,3,51,'#f8bc8a');b(x+a,y+2,1,51,'#ffe5af')}
+ b(222,47,38,64,'#b96857');b(224,48,34,63,'#ef9a69');b(227,52,28,58,'#ffda96');
+ b(221,44,40,4,'#ad5654');b(221,44,40,2,'#ffb778');b(225,41,32,3,'#d27653');b(228,39,26,2,'#f39860');
+ oval(241,58,9,9,'#b75b51');oval(241,58,7,7,'#fff6de');b(241,52,1,2,ink);b(241,63,1,2,ink);b(235,58,2,1,ink);b(246,58,2,1,ink);line(241,58,241,54,ink);line(241,58,244,60,ink);
+ b(229,70,24,40,'#b97756');win(231,72,20,12);b(231,90,20,21,deep);b(233,92,7,18,'#759bb0');b(242,92,7,18,'#678699');
+ b(219,85,44,4,'#ac5555');b(219,85,44,2,'#ffb467');b(220,89,4,22,'#ef9162');b(258,89,4,22,'#ef9162');
+ for(let j=0;j<3;j++)b(224-j*4,109+j*2,34+8*j,2,j%2?'#c19788':'#e6c2a3')
+}
+function lantern(x,y){
+ b(x-1,y-4,2,7,'#943e3f');b(x-1,y+5,2,5,'#dd5038');b(x-2,y+5,4,2,'#f5b34e');oval(x,y,5,5,'#ba4548');oval(x-1,y-1,3,4,'#fa6546');b(x-1,y-4,1,7,'#ff9870');b(x-2,y-6,4,2,'#edab4f')
+}
+function temple(){
+ b(354,72,94,39,'#af5448');b(357,74,88,35,'#f6b465');
+ for(let x=360;x<443;x+=22){
+  b(x,82,16,28,'#774251');b(x+2,84,12,25,'#51394b');b(x+7,85,2,24,'#ab584a');
+  b(x-4,77,5,33,'#d14e3b');b(x-3,82,2,24,'#ff8053');b(x-5,106,7,5,'#cc9175')
+ }
+ function swoop(x,y,w,h){
+  const end=x+w;
+  for(let k=0;k<h;k++){
+   const dx=Math.floor((h-k)*1.6);
+   b(x+dx,y+k,w-2*dx,1,k%3===0?'#c85346':'#f3864c');
+   for(let j=dx+2;j<w-dx-1;j+=5)b(x+j,y+k,1,1,'#ffbb60')
+  }
+  for(let j=0;j<w;j++){
+   let d=Math.min(j,w-j-1),Y=y+h-Math.round(11*Math.exp(-d*.18));
+   b(x+j,Y,1,6,'#9a4844');b(x+j,Y,1,2,'#ffc061');b(x+j,Y+3,1,1,'#d05d3c');
+   if(j%4===0)b(x+j,Y+5,2,2,'#448489')
+  }
+  for(let u of [-1,1]){
+   const start=u===1?end-2:x+1;
+   line(start,y+h-10,start-u*4,y+h-13,'#b65040',2);b(start-u*4,y+h-15,2,3,'#f8b24c');
+  }
+ }
+ b(374,54,54,16,'#af5448');b(376,57,50,11,'#3d8680');
+ for(let j=378;j<427;j+=6)b(j,58,2,7,'#ffe89a');
+ swoop(353,42,96,12);b(369,40,64,3,'#b64942');b(371,39,60,2,'#ffd35a');
+ for(let a of [-1,1]){
+  line(401+a*30,40,401+a*37,35,'#be5440',3);b(401+a*37,32,3,5,'#ffaf49');
+  line(401+a*34,37,401+a*32,34,'#44968d',2)
+ }
+ oval(401,37,3,3,'#e87b3d');b(400,34,2,3,'#ffdb6a');
+ swoop(340,60,122,13);b(374,78,54,3,'#309281');b(389,72,25,11,'#91453c');b(390,73,23,9,'#375275');
+ for(let j=394;j<412;j+=6){b(j,75,3,5,'#ffce67');b(j-1,77,5,1,'#ffce67')}
+ for(let a of [358,377,425,444])lantern(a,85);
+ b(350,109,102,3,'#ba8e7b');b(347,112,108,2,'#e0b89a')
+}
+function tank(x,y){
+ b(x+2,y+9,2,7,'#78899b');b(x+13,y+9,2,7,'#78899b');b(x,y,17,13,'#849ab0');b(x+2,y-1,13,13,'#c9d7d7');b(x+4,y,3,12,'#edf0e0');
+ for(let i=1;i<13;i+=4)b(x,y+i,17,1,'#9eb3bf')
+}
+function shop(x,y,w,wall,ed,awning){
+ const h=111-y;
+ b(x,y,w,h,ed);b(x+2,y+2,w-4,h-2,wall);b(x-2,y-2,w+4,4,ed);b(x-2,y-2,w+4,1,cream);
+ for(let j=y+6;j<77;j+=19){
+  for(let a=x+5;a<x+w-12;a+=16)win(a,j,12,12);
+  b(x,j+13,w,2,ed);b(x,j+13,w,1,cream);
+ }
+ b(x+3,84,w-6,27,deep);b(x+5,91,w-10,19,'#7398ae');
+ for(let j=x+7;j<x+w-6;j+=14){line(j,102,j+7,94,'#9cc5cd',2);b(j-2,91,2,20,'#415b7d')}
+ b(x-1,80,w+2,4,ed);b(x-2,85,w+4,6,'#4e6482');
+ for(let j=0;j<w+2;j+=6){b(x-2+j,82,6,7,j%12?cream:awning);b(x-2+j,89,6,2,j%12?'#ead1b1':ed);b(x-1+j,91,4,1,j%12?'#d6ad9a':ed)}
+ if(w>40){
+ b(x+w-10,y+10,13,9,'#85939d');b(x+w-10,y+10,12,8,cream);oval(x+w-3,y+14,3,3,'#7e98ad');b(x+w-3,y+11,1,7,'#b4c6c6');
+ b(x+6,70,w-12,12,ed);b(x+7,71,w-14,10,awning);
+ for(let j=x+10;j<x+w-14;j+=7){b(j,74,4,4,cream);b(j+1,73,1,6,cream)}
+ }
+}
+function street(){
+ b(0,113,W,49,'#f8e2ba');b(0,115,W,4,'#e8c9aa');
+ for(let j=119;j<162;j+=10){
+  b(0,j,W,1,'#edd2af');
+  for(let x=(j%20)*3;x<W;x+=39)b(x,j,1,10,'#efd4b1')
+ }
+ for(let i=0;i<230;i++)b(random(W),116+random(43),random(4)+1,1,random(2)?'#ffedc8':'#eecdae');
+ b(0,151,W,2,'#e5bf9b');b(0,153,W,3,'#fff2cf');b(0,156,W,2,'#987e7e');b(0,158,W,4,'#a5a6b1');
+ for(let x=0;x<W;x+=23)b(x,153,1,4,'#be9c8d');
+ for(let x of [-8,64,140,227,311,384,466,545,619]){bush(x,162,26);
+ for(let j=0;j<9;j++){let u=x+random(26),v=155+random(7);b(u,v,3,2,['#fff7c2','#f5876c','#ffcb4a'][random(3)])}}
+}
+function draw(canvas){
+ g=canvas.getContext('2d');g.imageSmoothingEnabled=false;rnd=74;
+ b(0,0,W,H,'#d7efff');
+ ['#93cef5','#a7d8f9','#b7e2fc','#cbeafb','#d7efff'].forEach((c,j)=>b(0,j*12,640,13,c));
+ for(const a of [[6,20,40],[100,31,46],[173,15,33],[262,24,65],[353,31,47],[427,13,40],[513,30,57],[590,18,60]])cloud(...a);
+ for(let x=0;x<W;x+=2){
+  let y=Math.floor(52+8*Math.sin(x/24)+7*Math.cos(x/57)+2*Math.sin(x/4));
+  b(x,y,2,70,'#8bc2da');b(x,y+6,2,66,'#94c9d9')
+ }
+ for(let x=0;x<W;x+=2){let y=Math.floor(64+6*Math.sin(x/11)+9*Math.cos(x/26)+Math.sin(x/2));b(x,y,2,68,'#6cb9ac');b(x,y+4,2,68,'#79c2ac')}
+ for(let x=0;x<W;x+=13){let y=45+random(31);b(x,y,12,45,'#90b9c4');b(x,y,9,45,'#bbd6d6');for(let j=0;j<5;j++)b(x+1,y+j*5+2,6,2,'#97bbc4')}
+ b(479,7,1,26,'#5a96a9');b(478,16,3,17,'#77a4b7');b(476,22,7,14,'#5295aa');
+ for(let j=0;j<8;j++){b(471,29+j*5,17,2,'#5192a8');b(472,31+j*5,15,3,'#6dadba');b(473,31+j*5,5,3,'#97ced1')}
+ b(471,69,17,36,'#6899b0');
+ b(0,84,W,33,'#80b77c');bush(0,88,640);
+ for(let x of [10,156,315,490,635]){
+  b(x,44,3,70,'#82737a');b(x,44,1,70,'#c6a999');b(x-6,48,15,2,'#615f78');b(x-4,45,2,3,'#626582');b(x+5,45,2,3,'#626582');
+  const X=x===10?156:x===156?315:x===315?490:x===490?635:640;
+  for(let j=x;j<X;j++){let t=(j-x)/(X-x);b(j,46+46*t*(1-t),1,1,'#63748a');b(j,50+54*t*(1-t),1,1,'#778193')}
+ }
+ street();
+ tank(5,35);shop(-23,50,57,'#ffedbe','#b57963','#de694c');
+ tree(146,112,16);tree(171,111,11);home(33,61);fence(7,113,37);fence(112,113,42);bush(1,110,20);bush(119,110,32);
+ school();tree(313,110,13);tree(330,110,10);
+ for(let x of [178,269]){bush(x,106,36);b(x-2,107,40,6,'#c98564');b(x-3,107,42,2,'#ffbe86')}
+ temple();tree(464,112,17);tree(490,113,11);
+ tank(508,32);tank(607,23);shop(499,47,64,'#ffe3ac','#b46550','#e9654d');shop(565,54,42,'#b5ded6','#418684','#43b4a8');shop(607,39,49,'#ffe9c9','#947c87','#6979bb');
+ for(let x of [25,55,104,156,342,451,497,562,624]){
+  b(x-4,108,9,7,'#b55e4e');b(x-5,108,11,2,'#ec9673');leaves(x,105,5);
+  for(let j=0;j<6;j++)b(x-5+random(10),98+random(6),2,2,j%2?'#fff6a0':'#ff7882')
+ }
+ for(let x of [156,321,486]){
+  b(x-1,77,3,41,'#526282');b(x-3,114,7,4,ink);b(x-4,74,9,6,'#fff6c4');b(x-5,73,11,2,deep);b(x-4,80,9,1,deep);b(x-2,71,5,2,deep)
+ }
+}
+const shirts=['#e46f53','#488acf','#268878','#e79e36','#9965bb','#de6283','#419ab2','#f0bd52'];
+function actor(a,x,y,right,phase,talking,walking){
+ const small=a.age<13,flip=right?1:-1,skin=['#ffd2a3','#ffcd9c','#e9ad82','#ffe0b3'][a.id%4],
+ hair=a.age>=65?'#cbc9c4':['#40354b','#704744','#342e43','#563b42'][a.id%4],
+ dark=a.age>=65?'#777384':'#392e43',coat=shirts[(a.id+a.h)%8],lift=phase%4===0?1:0;
+ const step=walking?[-2,0,2,0][phase%4]:0;
+ oval(x,y,10,2,'#c9aa90');b(x-4,y-6,8,5,ink);
+ b(x-5-step,y-2-(step<0?1:0),4,2,deep);b(x+2+step,y-2-(step>0?1:0),4,2,deep);b(x-1,y-3,2,3,'#d2b099');
+ let top=y-(small?10:14)+lift;
+ b(x-5,top,11,y-top-5,deep);b(x-4,top+1,9,y-top-7,coat);
+ b(x-3,top+2,2,3,'#fff8cd');b(x-6,top+2,2,5,dark);b(x-6,top+3,2,3,coat);
+ b(x+5,top+2,2,5,dark);b(x+5,top+3,2,3,coat);
+ b(x-6,top+6,2,2,skin);b(x+5,top+6,2,2,skin);
+ if(talking){const s=right?6:-9;b(x+s,top+3,4,3,deep);b(x+s+1,top+2,2,3,skin)}
+ if(a.age<18){b(x-flip*6-1,top+1,4,7,'#995034');b(x-flip*6,top+1,2,5,'#f8a138')}
+ const h=top-11;
+ b(x-5,h,11,12,dark);b(x-6,h+2,13,8,dark);b(x-4,h-1,9,2,dark);
+ b(x-5,h+2,11,7,hair);b(x-4,h,9,4,hair);b(x-4+flip,h+4,9,6,skin);b(x-3+flip,h+9,7,2,skin);
+ b(x-5,h+2,11,2,hair);b(x-flip*3,h+3,2,3,hair);b(x-3,h+1,4,1,a.age>=65?'#f2efda':'#916253');
+ if(a.id%3===0){b(x-flip*6-1,h+3,3,9,dark);b(x-flip*6,h+3,2,7,hair)}
+ if(a.id%5===1){b(x-4,h-2,9,3,deep);b(x-3,h-2,7,2,coat);b(x+(right?-3:-7),h+1,11,2,coat)}
+ b(x-2+flip*2,h+5,1,2,dark);b(x+2+flip*2,h+5,1,2,dark);b(x-3+flip,h+8,2,1,'#e79879');
+ b(x+flip*2,h+8,talking?2:1,talking?2:1,'#ad6252');
+ return h
+}
+function bubble(x,y,t,phase,dir){
+ const color=t?'#6043d8':'#e77a37';
+ b(x-9,y-7,19,13,'#ffffff');b(x-11,y-5,23,9,'#ffffff');b(x-2,y+6,5,2,'#ffffff');b(x+dir-1,y+8,3,1,'#ffffff');
+ b(x-8,y-6,17,11,color);b(x-10,y-4,21,7,color);b(x-1,y+5,3,2,color);b(x+dir,y+7,1,1,color);
+ for(let j=0;j<3;j++)b(x-5+4*j,phase%4===j?y-2:y-1,2,2,'#ffffff')
+}
+const duration=4100;
+const turnAt=t=>t<500||t>=3650?-1:Math.min(2,Math.floor((t-500)/1050));
+function paint(canvas,pairs,time,staticView=false){
+ g=canvas.getContext('2d');g.clearRect(0,0,W,H);
+ const t=staticView?1025:time%duration,turn=turnAt(t);
+ // Each resident walks to or from their own meeting point, then turns to speak.
+ // Drawing order by depth leaves nearer residents in front.
+ for(const pair of [...pairs].sort((a,b)=>a.y-b.y)){
+  const who=turn===1?1:0;
+  for(let j=0;j<2;j++){
+   const a=pair[j],direction=j?1:-1;
+   const lag=(a.id%5)*18,leaving=t>=3650;
+   const travel=staticView?0:Math.min(1,Math.max(0,leaving?(t-3650-lag)/355:1-(t-lag)/410));
+   const walking=travel>0,sway=staticView?0:Math.sin((t+63*a.id)/437);
+   const dx=10+Math.min(3,(pair.width-50)/11)+(walking?5*travel:.65*sway);
+   const x=Math.round(pair.cx+direction*dx);
+   const phase=Math.floor((t+a.id*37)/(walking?78:245));
+   const feet=Math.round(pair.y+(j?0:2)-travel*(11+a.id%9))-(walking&&phase%2?1:0);
+   const talk=turn>=0&&j===who;
+   g.globalAlpha=Math.min(1,1.5*(1-travel));
+   if(pair.focus&&pair.focusId===a.id){
+    oval(x,feet+1,10,3,'#fff8cd');oval(x,feet+1,9,2,'#ecb62f')
+   }
+   const h=actor(a,x,feet,leaving?j===1:j===0,phase,talk,walking);
+   if(talk)bubble(x+(j?-1:1),h-11+(phase%6===3?1:0),pair[turn].code,phase,j?1:-1)
+  }
+ }
+ g.globalAlpha=1
+}
+window.Village={draw,paint,turnAt,duration};
+})();
+</script>
+<script>(function(){
+'use strict';
+const offlineTemplate=window.OFFLINE_MODE?"<!doctype html>"+document.documentElement.outerHTML:"";
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
+const {casDefaults,noFeedback,settingsFor,casShift,decodeEvent,simulation,sceneFor,viewEvent,defaults,presets,margins,names,current,ageBands}=window.Taigi;
+const icons={
+ book:'M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1Z M12 5v16',
+ compare:'M4 4h6v16H4z M14 4h6v16h-6z',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ down:'m6 9 6 6 6-6',x:'m6 6 12 12M6 18 18 6',
+ adjust:'M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9 M6 6a2 2 0 1 1 4 0 2 2 0 1 1-4 0 M14 12a2 2 0 1 1 4 0 2 2 0 1 1-4 0 M8 18a2 2 0 1 1 4 0 2 2 0 1 1-4 0',
+ reset:'M4 11a8 8 0 1 1 2 7M4 5v6h6',layers:'m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
+ house:'M3 10 12 3l9 7v10H3zM9 20v-7h6v7',
+ school:'m2 9 10-5 10 5-10 5zM6 12v5q6 5 12 0v-5M22 10v6',
+ community:'M9 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7M2 20v-2q0-4 7-4t7 4v2M16 4q6 2 0 7M18 14q4 1 4 5',
+ work:'M3 7h18v14H3z M8 7V4h8v3M3 12q9 4 18 0M12 13v3',
+ policy:'M2 9 12 3l10 6H2M5 12v6m5-6v6m4-6v6m5-6v6M2 21h20',
+ heart:'M12 21 4 13Q-1 7 5 4q4-2 7 2 3-4 7-2 6 3 1 9Z',
+ info:'M12 21a9 9 0 1 1 0-18 9 9 0 1 1 0 18M12 11v5M12 7.5v.2',
+ shuffle:'M3 6h2q4 0 7 6t7 6h2M3 18h2q2 0 4-2m6-8q2-2 4-2h2M18 3l3 3-3 3M18 15l3 3-3 3',
+ expand:'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',
+ step:'M5 5v14l11-7zM19 5v14',play:'M6 4v16l14-8z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',
+ speech:'M20 15a4 4 0 0 1-4 4H9l-5 3v-6q-1-1-1-4V7q0-4 4-4h10q4 0 4 4v5q0 2-1 3M8 9h8m-8 4h5',
+ child:'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0M12 3q-3 3 1 4M9 11v1m6-1v1m-6 3q3 3 6 0',
+ repeat:'M4 10V7q0-2 2-2h14m-3-3 3 3-3 3m3 6v3q0 2-2 2H4m3-3-3 3 3 3',
+ chart:'M4 3v17h17M8 16v-5m5 5V6m5 10V9',
+ branch:'M5 5v10q0 4 4 4h9M5 13q2-5 13-5M15 5l3 3-3 3m0 5 3 3-3 3'
+};
+function icon(n){return `<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="${['play','pause','step'].includes(n)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[n]}"/></svg></i>`}
+all('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i));
+for(let [id,title] of [['guide','模型說明'],['compare','情境比較'],['export','匯出資料']]){$(id).title=title;$(id).setAttribute('aria-label',title)}
+const groups=[
+ ['複雜自適應系統','branch','#087c75','#ddf6f0',[
+  ['memory','對話記憶的影響','回想同一個對象過去使用的語言。對方曾多次回華語，下次與他說台語的機率便會降低。設為 0 仍保留同一段對話的即時順應。'],
+  ['network','依既有關係選擇對象','家庭以外的互動，依這個機率從上年同場域、仍符合條件的對象中加權選人。接觸愈頻繁、語言愈一致，權重愈高。其餘從一般名單抽選。'],
+  ['normGain','場域慣例的影響','居民依自己所屬社區在各場域的台語使用經驗，調整開口及回話的機率。愈偏離轉折點，影響愈大，最後逐漸飽和。'],
+  ['turning','慣例的轉折點','場域慣例高於此值時，鼓勵使用台語。低於此值時，鼓勵使用華語。預設 18% 約等於第 0 年全體模擬發話率，屬於可調的參照點。'],
+  ['normSpeed','當年經驗的權重','計算年末慣例時，當年觀察所占的比率。設為 0 會保留首次觀察值，100 則完全採用當年觀察值。台語與變體 B 的慣例各自更新。'],
+  ['formGain','台語變體的在地慣例','選用台語後，同社區與同場域過去較常出現的變體更容易再被採用。A 和 B 為假想變體。']]],
+
+ ['年齡與語言順應','branch','#6046c8','#f0edff',[
+  ['ageBias','年齡對講台語的影響','控制口說能力、使用習慣及其他條件後，年齡愈高愈傾向選用台語。40 歲是參照點。設為 0 可單獨觀察原有的世代差異。'],
+  ['mandarin','聽到華語就跟著講','所有年齡層適用。上一句聽到華語時，額外提高自己選用華語的機率。強度依個人順應傾向而異。'],
+  ['downward','對年幼者的華語順應','只有對方比自己年輕且剛講華語時才生效。年齡差愈大，額外順應效果愈強，差距達 40 歲後持平。'],
+  ['accom','一般語言順應','第一句參考對方的台語使用習慣。第二、三句依前一句語言順應，台語與華語都會影響選擇。'],
+  ['pressure','使用華語的社會壓力','所有場域都受影響，包括還沒聽到對方說話時的第一句。數值愈高，愈容易選用華語。']]],
+
+ ['家庭與傳承','house','#6647d7','#eeebff',[
+  ['home','家人對孩子講台語','只要談話中有未滿 18 歲的家庭成員，此強度就會影響雙方選用台語的傾向。'],
+  ['grand','祖孫互動機會','未滿 18 歲者發起家庭對話時，選擇祖輩的機率。祖輩發起時也依這個機率選擇孫輩。'],
+  ['reply','兒少用台語回應','當 3 至 17 歲者聽到對方講台語，鼓勵他們用台語回應的強度。各場域均適用。']]],
+ ['學校與同儕','school','#128674','#dcf5ee',[
+  ['school','台語沉浸教學','提高師生交流與沉浸課堂的機會，也增加兒少的課程學習量。'],
+  ['peer','同儕講台語的風氣','提高一般校園對話中選用台語的傾向，涵蓋同學和非沉浸式的師生互動。']]],
+ ['社區與職場','community','#b66c19','#fff1d9',[
+  ['local','社區台語使用環境','鄰里與公共活動中選用台語的便利程度。'],
+  ['work','職場台語使用環境','職場中以台語工作、交談的便利程度。'],
+  ['link','跨社區優先講台語','在社區或職場，兩人都滿 6 歲且來自不同社區時，增加雙方選用台語的傾向。設為 0 時取消跨社區使用台語的額外誘因。'],
+  ['cross','跨社區接觸機會','社區互動時開放全體居民作為候選人的機率，仍可能選到同社區的人。其餘對象限定本社區。依既有關係選人時也適用。']]],
+ ['政策與復振','policy','#426bb9','#e8f0ff',[
+  ['policy','政策支持強度','提高公共場域的台語使用誘因，對家庭的影響較小，也提高學習資源的效益。'],
+  ['delay','政策全面實施所需時間','由第 0 年的假設強度 35% 線性調整到指定強度。設為 0 或 1 年，都從第 1 年全面實施。',20,'年'],
+  ['revive','民間復振活動','讀書會、親子共學與地方組織等帶來的接觸、練習及使用機會。'],
+  ['adult','成人學習資源','提供 18 歲以上居民學習台語的機會。每人的資源取得程度不同。'],
+  ['media','台語媒體接觸','提高透過影音、廣播或數位內容接觸台語的強度。'],
+  ['duration','復振措施持續年數','0 表示持續到模擬結束。若設為 10，第 11 年起政策支持、民間復振、成人學習和媒體接觸回到基準值，居民能力、關係與慣例繼續演變。其餘參數維持原設定。',100,'年']]],
+ ['語言選擇與變遷','speech','#ae548a','#fbeaf4',[
+  ['loss','口說能力年流失上限','在完全沒有聽到或使用台語時，每年流失的既有能力比例。接觸與使用都會減緩流失。',15],
+  ['variant','台語變體 B 的吸引力','50% 表示兩個變體的吸引力相同。聽到台語後，個人採用 B 的傾向會隨語料頻率及偏好逐步調整。'],
+  ['innovation','變體 A 轉用 B 的機率','原本會使用 A 的台語發話中，改用 B 的機率。A、B 是假想的詞彙或語音變體。',20]]],
+ ['模擬設定','adjust','#66708a','#eef0f7',[
+  ['threshold','口說能力門檻','計算「能說台語人口」時的最低能力值。第 0 年固定為 60%，第 1 年起使用設定值。門檻影響統計分類，調低門檻也會提高達標人數。',100,'%',1]]]
+];
+const configs=Object.fromEntries(groups.flatMap(g=>g[4]).map(([k,label,desc,max=100,unit='%',min=0])=>[k,{label,desc,max,unit,min}]));
+let p={...defaults},seed=2026,years=50,year=0,batch=0,series=[],ref=null,running=false,redrawTimer,noticeTimer,mode='goals',hidden=new Set(),hover=-1,drag=false,version=0;
+const fmt=x=>x==null?'—':x.toFixed(1)+'%';
+const delta=(x,y)=>x==null||y==null?'—':((x-y)>=.05?'+':'')+(Math.abs(x-y)<.05?'0.0':(x-y).toFixed(1))+' 個百分點';
+const here=()=>series[year],sample=()=>visible;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let visible=[],shownRecord=null,focusId=0,autoSwap=!reduced.matches,density=0;
+let elapsed=500,lastFrame=null,roundsPlayed=0,exampleMode=false,stageLock=false;
+let pendingPreview=false;
+function showIntervention(){
+ if(year===0){year=1;msg('目前顯示第 1 年的介入結果。按「回到第 0 年」可查看共用起點。')}
+ batch=0;exampleMode=false
+}
+
+const limit=(n,min,max)=>Math.max(min,Math.min(max,n));
+const purple='#6246db',green='#009c87',orange='#e48632',blue='#3677c9';
+const keys={primary:['6 歲以上主要用台語',purple],primaryChild:['6–14 歲主要用台語',green],bridge:['跨社區雙向台語對話',purple],opening:['跨社區以台語開口',green],use:['整體台語發話率',purple,'speech','所有場域的台語發話次數除以總發話次數。包含 3 歲以上的發話者，每次發話計一次。'],
+ kids:['兒少台語發話率',green,'child','6 至 17 歲者的台語發話次數除以這個年齡層的總發話次數，涵蓋所有場域。'],
+ able:['能說台語人口',orange,'community','年初口說能力達門檻者占 6 歲以上人口的比率。門檻可在「模擬設定」調整。'],
+ mature:['18–64 歲',purple],elder:['65 歲以上',orange],input:['家人對兒少講台語',purple],response:['兒少以台語回應',green],
+ home:['家庭',purple,'house'],school:['學校',green,'school'],local:['社區',orange,'community'],work:['職場',blue,'work'],variant:['變體 B 占台語發話比率',purple]};
+const bandKeys=ageBands.map((_,i)=>'band'+i),bandColors=['#457bd4','#118a9d','#02947c','#7770d6','#6546ce','#a64992','#d06c29'];
+bandKeys.forEach((k,i)=>keys[k]=[ageBands[i]+' 歲',bandColors[i]]);
+Object.assign(keys,{
+ switchM:['聽到華語後改講華語',orange],switchT:['聽到台語後改講華語',purple],
+ matchM:['若對方回華語',orange],matchT:['若對方回台語',purple],
+ follow:['全體跟著講華語',blue],olderFollow:['年長方跟著講華語',orange]
+});
+const districts=Array.from({length:4},(_,i)=>'district'+i);
+districts.forEach((k,i)=>keys[k]=['社區 '+(i+1),[purple,green,orange,blue][i]]);
+Object.assign(keys,{repeatRate:['再次交談',purple],viaRate:['依關係選人',green],aligned:['三句同語',orange]});
+const views={districts,adapt:['repeatRate','viaRate','aligned'],layers:bandKeys,switches:['switchM','switchT'],matched:['matchM','matchT'],following:['follow','olderFollow'],population:['primary','primaryChild'],goals:['able','bridge','opening'],main:['use','kids','able'],ages:['kids','mature','elder'],trans:['input','response'],places:['home','school','local','work'],forms:['variant']};
+function msg(s){$('status').textContent=s;$('status').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('status').hidden=true,3500)}
+function popup(title,html){
+ pause();$('title').textContent=title;$('content').innerHTML=html;$('content').scrollTop=0;
+ if(!$('dialog').open)$('dialog').showModal();
+}
+$('close').onclick=()=>$('dialog').close();
+$('dialog').onclick=e=>{if(e.target===$('dialog')){let r=$('dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('dialog').close()}};
+function side(open){$('sidebar').classList.toggle('open',open);$('veil').hidden=!open}
+$('showSide').onclick=()=>side(true);$('veil').onclick=$('closeSide').onclick=()=>side(false);
+function fill(el){el.style.setProperty('--pos',100*(el.value-el.min)/(el.max-el.min)+'%')}
+const ranges=Object.keys(configs);
+$('groups').innerHTML=groups.map(([title,ic,c,tint,lines],i)=>`<details style="--accent:${c};--tint:${tint}" ${i<6?'open':''}><summary>${icon(ic)}${title}${icon('down')}</summary>${lines.map(([k])=>{
+ let {label,desc,max,unit,min}=configs[k];
+ return `<div class="param"><div class="row"><label for="r-${k}">${label}</label><button class="q" title="${desc}" aria-label="${label}的說明" data-help="${k}">${icon('info')}</button><div class="val"><input type="number" id="n-${k}" min="${min}" max="${max}" aria-label="${label}數值"><span>${unit}</span></div></div><input type="range" id="r-${k}" min="${min}" max="${max}" step="1"></div>`
+ }).join('')}${ic==='adjust'?`<div class="advanced"><label for="horizon">模擬年數</label><div class="selectbox"><select id="horizon">${[10,20,30,50,80,100].map(n=>`<option value="${n}">${n} 年</option>`).join('')}</select></div></div><div class="advanced"><label for="seed">隨機種子</label><input type="number" min="1" max="99999999" id="seed"></div>`:''}</details>`).join('');
+$('scenario').innerHTML=presets.map(([name],i)=>`<option value="${i}">${name}</option>`).join('')+'<option disabled value="-1">自訂情境</option>';
+function which(data){return presets.findIndex(([,u])=>ranges.every(k=>data[k]===(u[k]??defaults[k])))}
+const isOff=data=>Object.keys(noFeedback).every(k=>data[k]===0);
+function presetName(data){
+ if(isOff(data)){
+  const namesake=presets.find(([,over])=>ranges.every(k=>k in casDefaults&&k!=='duration'||data[k]===(over[k]??defaults[k])));
+  return (namesake?.[0]||'自訂情境')+'・關閉新增回饋'
+ }
+ return presets[which(data)]?.[0]||'自訂情境'
+}
+function updateTitle(){$('casFlag').textContent=isOff(p)?'新增回饋已關閉':'複雜自適應系統';$('scenario').value=which(p);$('nowScene').textContent=presetName(p)}
+function updateRange(k){
+ const slider=$('r-'+k);slider.value=$('n-'+k).value=p[k];fill(slider);slider.setAttribute('aria-valuetext',p[k]+configs[k].unit)
+}
+const {ideal1915,meets,population1915,main1915,extra1915}=window.Taigi;
+let goals={...ideal1915};
+const goalKeys=['able','bridge'],goalField={able:'targetAble',bridge:'targetBridge'};
+const historical=()=>goals.able===ideal1915.able;
+const pretty=v=>v.toLocaleString('en-US');
+const firstMet=(s,limitYear)=>s.find(r=>r.year<=limitYear&&meets(r,goals))?.year;
+function statusLine(s,at){
+ const r=s[at],first=firstMet(s,at);
+ const status=r.bridge==null?'當年缺少跨社區對話':meets(r,goals)?'當年兩項皆達標':r.able>=goals.able?'當年人口普及達標':r.bridge>=goals.bridge?'當年雙向對話達標':'當年兩項均低於目標';
+ return `<strong class="${meets(r,goals)?'hit':''}">${status}</strong>${first==null?'截至第 '+at+' 年，兩項尚未同時達標':'第 '+first+' 年首次同時達標'}`
+}
+function gapText(val,target){
+ if(val==null)return '當年無符合對話';
+ const d=val-target;
+ if(Math.abs(d)<1e-9)return '達到目標';
+ const amount=Math.abs(d)<.05?'不到 0.1':Math.abs(d).toFixed(1);
+ return (d<0?'尚差 ':'超過 ')+amount+' 個百分點'
+}
+function goalPanel(){
+ const r=here();
+ $('goalResults').innerHTML=goalKeys.map(k=>{
+  const value=r[k],t=goals[k],color=keys[k][1];
+  const label=k==='able'?(historical()?'1915 年參照':'自訂人口目標'):'對話目標（假設）';
+  return `<div class="goalMeter"><div><span>${keys[k][0]}</span><b>${fmt(value)}</b></div>
+  <div class="barBg"><div class="barFg" style="background:${color};width:${value??0}%"></div><span class="mark" style="left:calc(${t}% - 2px)" title="目標 ${fmt(t)}"></span></div>
+  <div class="goalText"><span>${label} ${fmt(t)}</span><span class="${value!=null&&value>=t?'hit':''}">${gapText(value,t)}</span></div></div>`
+ }).join('');
+ $('goalStatus').innerHTML=statusLine(series,year)+(ref?'<br>對照組　'+statusLine(ref.series,year):'')
+}
+function syncGoals(){for(const k of goalKeys)$(goalField[k]).value=goals[k]}
+function goalView(){mode=$('view').value='goals';hidden.clear();makeLegend();paint()}
+for(const k of goalKeys){
+ const el=$(goalField[k]);
+ el.onchange=()=>{pause();flush();if(el.value!==''&&Number.isFinite(+el.value))goals[k]=limit(Math.round(+el.value*10)/10,.1,100);syncGoals();goalView()};
+ el.onkeydown=e=>{if(e.key==='Enter')el.blur()}
+}
+$('seeGoals').onclick=()=>{goalView();$('chartWrap').scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'})};
+$('restoreGoal').onclick=()=>{goals={...ideal1915};syncGoals();goalView();msg('已還原人口與對話目標，模擬條件維持原設定')};
+function trialPreset(){
+ pause();flush();
+ const next={...defaults,...presets.at(-1)[1]};
+ if(!ref&&ranges.some(k=>p[k]!==next[k]))ref={p:{...p},series:simulation(p,seed,years,false)};
+ p=next;year=0;batch=0;exampleMode=false;mode='goals';hidden.clear();$('view').value=mode;side(false);sync();recalc();toggle()
+}
+$('tryGoal').onclick=trialPreset;
+function historyInfo(){
+ const r=here();
+ popup('台語作為台灣通用語',`<div class="notice">復振理想是讓不同社群的人可以用台語相互溝通。台語可以是其中一方或雙方的第二語言。各家庭仍可維持自己的慣用語。</div>
+ <h3>日治前期的歷史參照</h3><p>葉高華（2018，頁 254–259）分析 1915 年第二次臨時台灣戶口調查，根據多個族群使用台語的情形，指出台語當時在台灣具有通用語地位。各地的語言生態與普及程度有別。</p>
+ <table><tr><th>表一的六類人口</th><th>人數</th><th>占比</th></tr>
+ <tr><td>台語為常用語</td><td>${pretty(main1915)}</td><td>${fmt(main1915*100/population1915)}</td></tr>
+ <tr><td>台語為副用語</td><td>${pretty(extra1915)}</td><td>${fmt(extra1915*100/population1915)}</td></tr>
+ <tr><td><strong>兩類合計</strong></td><td>${pretty(main1915+extra1915)}</td><td><strong>${fmt(ideal1915.able)}</strong></td></tr>
+ <tr><td>表列總人口</td><td>${pretty(population1915)}</td><td>100%</td></tr></table>
+ <p>以上依表一原始人數加總，分母限該表列入的六類人口。當時調查範圍未涵蓋全部原住民族地區。85.3% 是 1915 年表列人口中的比率。這份調查無法直接提供各場域的台語發話率，也無法代表整個日治時期。</p>
+ <h3>模型如何判斷復振進度</h3>
+ <p><strong>人口普及。</strong>目前目標為 ${fmt(goals.able)}。第 ${year} 年有 ${r.ableN}／${r.eligible} 位 6 歲以上居民達到口說能力門檻（${Math.round(r.cutoff)}%），占 ${fmt(r.able)}。此指標用來近似可使用台語的人口，年齡範圍與測量方法均有別於早期調查。</p>
+ <p><strong>跨社區溝通。</strong>目前目標為 ${fmt(goals.bridge)}。在社區與職場，兩人都滿 6 歲且來自不同社區時，計入一次跨社區對話。第 ${year} 年共 ${r.crossN} 次，其中 ${r.crossStart} 次以台語開口，${r.crossBoth} 次前兩句都講台語，占全部跨社區對話的 ${fmt(r.bridge)}。</p>
+ <p>雙向台語對話的預設目標為 50%，代表至少半數跨社區對話使用台語完成一問一答。此門檻為可調整的模擬假設。社區按家戶分組，並未指定族群或母語。模型以跨社區互動近似通用語功能，無從直接估計跨族群對話。</p>
+ <p>模型逐年判定兩項指標是否同時達標。第一次達標後仍可能回落。目標值只影響判定與圖上的標記。左側「試跑復振情境」會改變教育、社區、家庭、跨社區台語優先程度等參數，保留原有對照組，若尚無對照，則以切換前的不同情境為對照。</p>
+ <p>本模型以 2026 年現況推估為起點，以 1915 年的通用語功能為復振方向。場景中的華語代表當代語言選擇。模型未重建殖民時期的日語政策及多語人口。</p>
+ <a href="https://www.twlls.org.tw/Attachment/Journal/13.2-4.pdf#page=8" target="_blank" rel="noopener">葉高華（2018），〈臺灣歷次語言普查回顧〉，《台灣語文研究》13（2），247–274，表一及相關討論。</a>
+ <div class="actions"><button class="primary" id="historyBack">查看通用語復振曲線</button></div>`);
+ $('historyBack').onclick=()=>{$('dialog').close();side(false);$('seeGoals').click()}
+}
+$('goalDetail').onclick=$('goalInfo').onclick=historyInfo;
+
+
+const dataLinks=[
+ ['https://ws.dgbas.gov.tw/001/Upload/463/relfile/11064/230649/b2ae65e2-86fe-416a-b02c-8376e1f4f73d.pdf#page=18','行政院主計總處，109 年人口及住宅普查總報告，表 4-1（年齡別使用語言）'],
+ ['https://www.moi.gov.tw/News_Content.aspx?n=2&s=343690&sms=9009','內政部，115 年 11 月戶口統計資料分析'],
+ ['https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/235805/84fc4843-cf1b-4dc3-9e5f-23728b5aaebb.pdf#page=2','行政院主計總處，115 年 1 月 1 日常住人口統計結果，第 2 頁']
+];
+const sourceList=dataLinks.map(([url,label])=>`<li><a href="${url}" target="_blank" rel="noopener">${label}</a></li>`).join('');
+const bands=['6–14','15–24','25–34','35–44','45–54','55–64','65 以上'];
+const ageTable=`<table><tr><th>2020 年齡</th><th>主要使用台語</th><th>次要使用台語</th></tr>${margins.map((m,i)=>`<tr><td>${bands[i]} 歲</td><td>${fmt(100*m[1])}</td><td>${fmt(100*m[2])}</td></tr>`).join('')}</table>`;
+function baseInfo(){
+ flush();
+ const r=series[0],second=r.agents.filter(a=>a[11]===1).length;
+ popup('第 0 年・2026 年現況推估',`<div class="notice">所有情境從相同的 360 位居民、120 戶家庭與同一組起始對話出發。第 1 年（2027 年）起才套用所選情境和隨機種子。</div>
+ <h3>台灣有多少人主要使用台語？</h3>
+ <table><tr><th>6 歲以上</th><th>主要使用</th><th>次要使用</th></tr>
+ <tr><td>2020 年普查</td><td>${fmt(current.classic[0])}</td><td>${fmt(current.classic[1])}</td></tr>
+ <tr><td>2026 年推估</td><td>${fmt(current.main)}</td><td>${fmt(current.secondary)}</td></tr>
+ <tr><td>模型起點</td><td>${fmt(r.primary)} <small>（${r.core} 人）</small></td><td>${fmt(100*second/r.eligible)} <small>（${second} 人）</small></td></tr></table>
+ <p>2020 年普查對象為 6 歲以上本國籍常住人口。2026 年欄是依人口結構推估的情境，缺少同口徑的當年實測。模型中有 ${r.eligible} 人滿 6 歲，按整數分配後的比例略有差異。兩年數字的差距只能反映推估方法，無法據此認定實際降幅。</p>
+ <p>6 至 14 歲兒童在 2020 年普查中主要用台語者占 ${fmt(current.classic[2])}。第 0 年有 ${r.youngCore}／${r.youngN} 名兒童歸入這一組（${fmt(r.primaryChild)}）。</p>
+ <div class="actions"><button id="baseTrend" class="primary">比較全體與兒童的歷年曲線</button></div>
+ <h3>推估方法</h3>
+ <p>① 依 2026 年 11 月底戶籍人口設定 0–14、15–64、65 歲以上三組權重。組內依 2026 年 1 月常住人口的五歲組比例分配，同組各歲均分，85 歲以上歸入 85–89 歲。戶籍人口與常住人口的涵蓋範圍有別，這裡只借用年齡結構。</p>
+ <table><tr><th>年齡</th><th>11 月戶籍人口</th><th>模型人數</th></tr>${current.registered.map((n,i)=>`<tr><td>${['0–14','15–64','65 以上'][i]} 歲</td><td>${pretty(n)}</td><td>${r.agents.filter(a=>(a[2]<15?0:a[2]<65?1:2)===i).length}</td></tr>`).join('')}</table>
+ <p>② 假設同一出生世代在這六年內維持原來的使用比例。例如 2026 年的 40 歲者，套用 2020 年 34 歲所屬的 25–34 歲組。2026 年 6–11 歲兒童當年未滿 6 歲，沿用普查 6–14 歲組比例補估。各歲人數乘以對應比率，加總後除以 6 歲以上總人數。</p>
+ <details><summary>2020 年普查的年齡別比率</summary>${ageTable}</details>
+ <p>③ 按年齡分位配置虛擬居民，再以最大餘數法分配主要與次要使用者。未滿 6 歲者只參與適齡互動，排除於普查對照分母之外。</p>
+ <h3>哪些數值來自模擬？</h3>
+ <p>第 0 年「主要使用」由普查推估分組決定。後續年度以年初台語使用習慣 H 至少 0.5 作為代理指標。每個年齡層各自計算分母。第 0 年的對話也套用新版的三句互動及順應規則，發話比率會與舊版不同。發話率按發話次數計算，能說台語人口按模型口說門檻計算。這些指標各有不同的意義。</p>
+ <p>家戶組成、口說能力、政策強度、發話與跨社區交流均依模型假設產生。1915 年的通用語參照值只用來評估復振進度。</p>
+ <h3>資料來源</h3><ol>${sourceList}</ol>`);
+ $('baseTrend').onclick=()=>{$('dialog').close();side(false);mode=$('view').value='population';hidden.clear();makeLegend();chart();$('chartWrap').scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'})}
+}
+$('baseInfo').onclick=baseInfo;
+$('measured').textContent=fmt(current.classic[0]);$('projected').textContent=fmt(current.main);
+const turnLanguage=code=>['華語','台語 A','台語 B'][code];
+const casRefs=`<li><a href="https://doi.org/10.1111/j.1467-9922.2009.00533.x" target="_blank" rel="noopener">Beckner 等人（2009）</a>。以互動經驗、適應與語言形式的湧現理解語言。</li>
+<li><a href="https://doi.org/10.1098/rsif.2007.1229" target="_blank" rel="noopener">Gross 與 Blasius（2008）</a>。個體狀態與網絡結構的共同演化。</li>
+<li><a href="https://doi.org/10.3389/fcpxs.2023.1304448" target="_blank" rel="noopener">Charalambous、Sánchez 與 Toral（2023）</a>。雙語社會的語言選擇與關係重組。</li>`;
+function casMethod(){
+ return `<p>台語的使用與變體由居民間的互動累積而成。模型追蹤個人、兩人關係與各地的場域慣例。日治時期的參照值只用來評估結果。整體台語使用率由實際模擬發話加總。</p>
+ <div class="notice">第 0 年沿用 2026 年共同起點，記錄對話及各區的發話分布。第 1 年起，居民用這些經驗選擇交談對象與語言。下列參數皆為探索用假設，尚待台灣縱貫對話與社交網絡資料校準。</div>
+ <h3>一段對話以後</h3>
+ <p>甲對乙的記憶 m 從 0 開始。乙講台語記為 1，華語記為 −1。每段完整對話結束後，甲用乙的回答更新記憶，乙則用甲兩句話的平均訊號更新。每跨一年，既有記憶乘以 0.8。更換居民編號時雙向記憶歸零。未滿 3 歲者只聽，這類發話計入接觸和場域統計。</p>
+ <div class="noteBox">新記憶 ＝ 0.6 × 舊記憶 ＋ 0.4 × 對方的平均訊號<br>對話記憶效果 ＝ 1.2 × 記憶影響強度 × m</div>
+ <p>同一段三句對話共用交談前的記憶。每句仍依年齡、能力、對方上一句的語言及其他條件決定。當年互動依固定的居民編號與場域順序處理，順序可能影響同年再次交談的結果。</p>
+ <h3>來年和誰交談</h3>
+ <p>家戶沿用原有的代間抽選。家庭外的配對先決定場域、角色與地區範圍，再按「依既有關係選擇對象」所設定的機率，從上年同場域的合格對象中抽選。無合格舊識或未啟用這項抽選時，從一般名單抽選，仍可能遇到舊識。師生互動由學生配對教師，教師先說話。</p>
+ <div class="noteBox">舊識權重 ＝ 逐段累加〔1 ＋ 前兩句同語的指標 ＋ 後兩句同語的指標〕</div>
+ <p>每個指標符合時為 1，否則為 0。三句全用台語或全用華語都得 3。台語 A、B 算同一種語言。這項假說讓用語改變次年接觸的機會，接觸也改變語言學習。權重只保留一年。個人對特定對象的語言記憶可跨年延續。</p>
+ <h3>社區與場域的慣例</h3>
+ <p>每句依發話者的居住社區與場域歸入 16 格之一。每格各自記錄台語占所有發話的比率 N 與變體 B 占台語發話的比率 B。兩者分別用年度資料更新。首次有觀察時採用該次比率，分母為零時沿用前值。年內固定使用年初慣例，跨區交談時雙方可能參照不同的慣例。</p>
+ <div class="noteBox">年末慣例 ＝ 年初慣例 ＋ 當年權重 ×（當年比率 − 年初慣例）<br>場域慣例效果 ＝ 1.5 × 慣例影響強度 × tanh〔4 ×（年初 N − 轉折點）〕</div>
+ <p>記憶與場域效果加進原有選語公式的 Z。轉折點附近的變化較敏感，遠離後逐漸飽和。18% 取自第 0 年整體模擬發話率的整數近似，這個轉折點可以調整。未曾觀察的格子，該項效果為 0。</p>
+ <p>台語變體在個人學習以外另受在地慣例影響。若個人的 B 基礎機率為 v，實際選 B 的機率為 v ＋ v(1 − v) × 變體慣例強度 × (2 × 年初 B − 1)。本版用兩種假想變體示範擴散，未對特定詞彙、音韻或句法估計效果。</p>
+ <h3>如何檢查路徑依賴</h3>
+ <p>在「政策與復振」調高政策、民間復振、成人學習或媒體接觸，將持續年數設為 10，其餘維持基準值。第 11 年起，這四項恢復基準值，先前形成的能力、習慣和社交關係則延續。與基準情境比較，可觀察差異是否持續。持續年數 0 表示不設定結束年。</p>
+ <p>「與舊版比較」會用同一組參數、起點和種子，將對話記憶、關係選人、慣例影響及變體慣例四項強度歸零。保留原有個人學習與年齡順應。若設定限期介入，兩組都套用相同期限。可用重複試驗檢查結果對隨機種子的敏感度。</p>
+ <p>本模型借用複雜自適應系統與網絡共同演化的觀點。上述更新式是為本模擬設計的機制，研究文獻提供理論依據。</p><ol>${casRefs}</ol>`
+}
+const pctOf=(n,t)=>t?100*n/t:null;
+const pairSource=pair=>pair.d===0?'家戶配對':pair.adapt.route===2?'依上年關係配對':pair.adapt.route===1?'一般抽選遇到舊識':'一般抽選';
+function pairFields(pair){
+ const a=pair.adapt;
+ return [pairSource(pair),a.ma,a.nextA,a.mb,a.nextB,a.na,a.nb,a.unshifted,a.baseReply]
+}
+const signed=x=>(x>0?'+':'')+x.toFixed(2);
+function pairExperience(pair){
+ const [a,b]=pair,h=pair.adapt;
+ return `<details class="pairAdapt"><summary>${pairSource(pair)}・查看記憶與場域回饋</summary>
+ <small>正值表示對方以往較常講台語，負值表示較常講華語。每人只記住自己聽到的話。</small>
+ <div class="tablebox"><table><tr><th>居民</th><th>交談前</th><th>交談後</th><th>年初慣例</th></tr>
+ <tr><td>#${a.id} 對 #${b.id}</td><td>${signed(h.ma)}</td><td>${signed(h.nextA)}</td><td>${fmt(h.na)}</td></tr>
+ <tr><td>#${b.id} 對 #${a.id}</td><td>${signed(h.mb)}</td><td>${signed(h.nextB)}</td><td>${fmt(h.nb)}</td></tr></table></div>
+ <p>${year?`固定當下的人物、能力與配對，拿掉這次的記憶和場域效果，第一句的台語機率為 ${fmt(h.unshifted)}，加入效果後為 ${fmt(a.chance)}，相差 ${delta(a.chance,h.unshifted)}。`:'第 0 年只累積經驗。從第 1 年起，依設定的強度影響語言選擇。'}</p></details>`
+}
+const heatNames={use:'台語發話率',norm:'年末台語慣例',variant:'變體 B 比率',form:'年末變體 B 慣例'};
+function heatValue(r,i,view){
+ return view==='use'?pctOf(r.cellT[i],r.cellN[i]):view==='variant'?pctOf(r.cellB[i],r.cellT[i]):view==='norm'?asPct(r.normOut[i]):asPct(r.formOut[i])
+}
+function asPct(v){return v==null?null:v*100}
+function cellName(i){return '社區 '+(1+Math.floor(i/4))+'・'+names[i%4]}
+function heatDetail(i){
+ const r=here(),view=$('heatMode').value,variant=['form','variant'].includes(view);
+ const samples=s=>s.map(x=>heatValue(x,i,view));
+ function line(s,color,dash){
+  let d='',joining=false;
+  samples(s).forEach((v,t)=>{if(v==null){joining=false;return}d+=(joining?'L':'M')+(40+480*t/years).toFixed(2)+' '+(130-v*1.15).toFixed(2);joining=true});
+  return `<path d="${d}" stroke="${color}" stroke-width="2.8" stroke-dasharray="${dash}" fill="none" stroke-linejoin="round"/>`
+ }
+ const v=heatValue(r,i,view),x=40+480*year/years;
+ popup(cellName(i)+'・'+heatNames[view],`<div class="notice">第 ${year} 年　${fmt(v)}${ref?'　對照 '+fmt(heatValue(ref.series[year],i,view)):''}</div>
+ <svg viewBox="0 0 550 164" role="img" aria-label="${cellName(i)}歷年${heatNames[view]}" width="100%">
+ <g fill="#737d97" font-size="12">${[0,50,100].map(v=>`<path d="M40 ${130-1.15*v}h480" stroke="#dde4ef"/><text x="34" y="${134-1.15*v}" text-anchor="end">${v}%</text>`).join('')}
+ ${[0,.5,1].map(v=>`<text x="${40+480*v}" y="152" text-anchor="middle">${years*v} 年</text>`).join('')}</g>
+ ${ref?line(ref.series,'#8790a1','5 4'):''}${line(series,purple,'none')}<path d="M${x} 8V130" stroke="#969fb7" stroke-dasharray="2 3"/>${v==null?'':`<circle fill="${purple}" cx="${x}" cy="${130-1.15*v}" r="4"/>`}</svg>
+ <p>依發話者的居住社區計算。當年共 ${pretty(r.cellN[i])} 句，有 ${pretty(r.cellT[i])} 句台語，其中 ${pretty(r.cellB[i])} 句選用變體 B。${ref?'灰色虛線為對照組。':''}</p>
+ <div class="tablebox"><table><tr><th>指標</th><th>年初慣例</th><th>當年比率</th><th>年末慣例</th></tr>
+ ${[false,true].map(b=>`<tr ${b===variant?'style="background:#f6f4ff"':''}><td>${b?'變體 B':'台語'}</td><td>${fmt(asPct((b?r.formIn:r.normIn)[i]))}</td><td>${fmt(heatValue(r,i,b?'variant':'use'))}</td><td>${fmt(heatValue(r,i,b?'form':'norm'))}</td></tr>`).join('')}</table></div>
+ <p>${year?'當年經驗占 '+Math.round(r.stage.q.normSpeed*100)+'%。':'第 0 年先用觀察到的比率建立慣例。'}下一年會按設定的回饋強度套用年末慣例。分母為零時，當年比率留白並保留原有慣例。</p>`)
+}
+function casPanel(r){
+ const mode=$('heatMode').value||'use',off=isOff(p),shade=mode==='form'||mode==='variant'?'10,128,113':'86,60,194';
+ $('casYear').textContent='第 '+year+' 年';
+ $('casCompare').textContent=off?'開啟新增回饋':'與舊版比較';
+ $('heatmap').innerHTML='<span></span>'+names.map(n=>'<span>'+n+'</span>').join('')+Array.from({length:16},(_,i)=>{
+  const v=heatValue(r,i,mode),opacity=v==null?0:.06+.94*(v/100)**.8;
+  const desc=cellName(i)+' '+heatNames[mode]+' '+fmt(v);
+  return (i%4===0?'<span>社區 '+(1+i/4)+'</span>':'')+`<button id="heat${i}" style="background:rgba(${shade},${opacity});color:${opacity>.66?'#fff':'#20243d'}" aria-label="${desc}" title="${desc}">${fmt(v)}</button>`
+ }).join('');
+ for(let i=0;i<16;i++)$('heat'+i).onclick=()=>heatDetail(i);
+ $('adaptStats').innerHTML=views.adapt.map((k,j)=>{
+  const [label,c]=keys[k],total=j===2?r.triples:r.nonKin,count=[r.repeatN,r.routedN,r.alignedN][j];
+  return `<div class="adaptRow"><span>${label}</span><strong>${fmt(r[k])}</strong><small>${r[k]==null?'第 1 年起計算':pretty(count)+'／'+pretty(total)+' 段'}</small><div><i style="width:${r[k]||0}%;background:${c}"></i></div></div>`
+ }).join('');
+ const note=p.duration?`四項措施${year>p.duration?'已恢復基準值':'於第 '+p.duration+' 年末結束'}。`:'';
+ $('casFoot').textContent=(off?'新增回饋已關閉，保留原有的個人學習與語言順應。':!year?'第 0 年建立共同的記憶與慣例。從第 1 年起，過去的對話會影響新的互動。':'前兩項採計家庭外的對話。三句同語包含全用台語或全用華語的完整對話。')+note+(ref?'　本年台語發話率與對照相差 '+delta(r.use,ref.series[year].use)+'。':'')
+}
+$('casJump').onclick=()=>{side(false);$('casCard').scrollIntoView({block:'center'})};
+$('casControls').onclick=()=>{side(true);const d=document.querySelector('#groups details');d.open=true;d.scrollIntoView({block:'nearest'})};
+$('casHelp').onclick=()=>popup('複雜自適應系統的回饋機制',casMethod());
+$('heatMode').onchange=()=>casPanel(here());
+$('seeDistricts').onclick=()=>showSeries('districts');
+$('seeAdapt').onclick=()=>showSeries('adapt');
+$('casCompare').onclick=()=>{
+ flush();pause();
+ if(isOff(p)){
+  for(const key of Object.keys(noFeedback))p[key]=casDefaults[key];sync();recalc();msg('已開啟新增回饋，沿用目前的情境參數');return
+ }
+ const other={...p,...noFeedback};
+ if(ref&&ranges.some(k=>ref.p[k]!==other[k])){
+  popup('更換對照情境',`<p>目前已有一組對照。選擇更換後，會保留目前情境，將對照換成同一條件下關閉新增回饋的結果。</p><div class="actions"><button id="keepCurrent" class="outline">保留原對照</button><button id="replaceControl" class="primary">更換對照</button></div>`);
+  $('keepCurrent').onclick=()=>$('dialog').close();$('replaceControl').onclick=()=>contrast(other)
+ }else contrast(other)
+};
+function contrast(other){
+ if(!year)year=Math.min(10,years);
+ mode=$('view').value='main';hidden.clear();pin(other);showSeries('main');
+ msg('實線為目前設定，虛線為相同條件下關閉四項新增回饋的結果。')
+}
+function cellsCSV(){
+ const rows=(s,tag)=>s.flatMap(r=>r.cellN.map((n,i)=>[tag,seed,r.year,r.calendar,1+Math.floor(i/4),names[i%4],n,r.cellT[i],r.cellB[i],heatValue(r,i,'use'),asPct(r.normIn[i]),asPct(r.normOut[i]),heatValue(r,i,'variant'),asPct(r.formIn[i]),asPct(r.formOut[i])]));
+ csv('社區與場域',[['組別','情境種子','年度','西元年','社區','場域','發話','台語','變體B','台語發話率(%)','年初台語慣例(%)','年末台語慣例(%)','變體B比率(%)','年初變體B慣例(%)','年末變體B慣例(%)'],...rows(series,'目前'),...(ref?rows(ref.series,'對照'):[])])
+}
+
+// A resident's actual ego network, reconstructed from the annual event tape.
+// No samples from the animation and no extra random draws.
+function contacts(r,id){
+ const i=r.agents.findIndex(a=>a[0]===id),edges=new Map();
+ if(i<0)return [];
+ const tape=r.stage.tape;
+ for(let k=0;k<tape.length;k++){
+  const val=tape[k];
+  if((val&511)!==i&&((val>>>9)&511)!==i)continue;
+  const e=decodeEvent(val),j=e.i===i?e.j:e.i,b=r.agents[j];
+  if(!edges.has(j))edges.set(j,{id:b[0],age:b[2],count:0,t:0,places:new Set(),routed:0,again:0});
+  const edge=edges.get(j);
+  edge.count++;edge.t+=+(e.x>0)+ +(e.z>0)+ +(e.w>0);
+  edge.places.add(names[e.d]);edge.again+=+(r.stage.route[k]>0);edge.routed+=+(r.stage.route[k]===2)
+ }
+ return [...edges.values()].sort((a,b)=>b.count-a.count||b.again-a.again||a.id-b.id)
+}
+$('inspectTies').onclick=()=>{
+ pause();flush();
+ const id=focusId&&here().agents.some(a=>a[0]===focusId)?focusId:visible[0]?.[0].id;
+ if(id)tieView(id,year,-1)
+};
+function tieView(id,at,back){
+ const active=series.filter(r=>r.agents.some(a=>a[0]===id)),from=active[0].year,to=active.at(-1).year;
+ popup('居民 #'+id+' 的互動網絡',`<div class="revHead"><strong id="netTitle"></strong><button class="link" id="netFollow">在場景跟隨</button></div>
+ <input type="range" min="${from}" max="${to}" value="${at}" id="netTime" aria-label="互動網絡年度" ${from===to?'disabled':''}>
+ <div id="netDetail"></div>
+ <small>線愈粗，交談次數愈多。紫色表示雙方使用台語的發話過半，橘色表示華語過半，灰色表示兩者相同。虛線代表本年所有交談中，至少一次依舊關係配對。圖中至多顯示最常交談的 12 人。</small>
+ <div class="tablebox" id="netTable"></div>
+ <small>表格列出所有三句完整對話的對象。再遇次數只計家庭外在上年同一場域交談過的對象。點選居民編號可移至他的網絡。</small>
+ <div class="actions">${back>=0?'<button class="outline" id="netBack">回到原對話</button>':''}<button class="primary" id="netDone">返回場景</button></div>`);
+ function drawNet(){
+  const r=series[at],agent=r.agents.find(a=>a[0]===id),edges=contacts(r,id),shown=edges.slice(0,12);
+  $('netTitle').textContent='第 '+at+' 年・'+agent[2]+' 歲・'+edges.length+' 位對象';
+  if(to>from)fill($('netTime'));
+  const points=shown.map((e,i)=>{
+   const theta=(i/shown.length-.25)*2*Math.PI;
+   return {...e,x:255+196*Math.cos(theta),y:128+105*Math.sin(theta),c:e.t*2>3*e.count?purple:e.t*2<3*e.count?orange:'#777e92'}
+  });
+  $('netDetail').innerHTML=points.length?`<svg class="ego" width="100%" viewBox="0 0 510 256" role="img" aria-label="居民 ${id} 第 ${at} 年最常交談的對象">
+   ${points.map(e=>`<path d="M255 128 L${e.x} ${e.y}" stroke="${e.c}" stroke-width="${Math.min(10,1.5*e.count)}" opacity=".7" stroke-dasharray="${e.routed?'6 3':'none'}"/>`).join('')}
+   <g font-size="15" font-weight="600" text-anchor="middle">${points.map(e=>`<g><title>#${e.id}・${e.age} 歲・${e.count} 段</title><rect x="${e.x-30}" y="${e.y-14}" width="60" height="28" rx="14" fill="white" stroke="${e.c}" stroke-width="2"/><text x="${e.x}" y="${e.y+5}" fill="#28324e">#${e.id}</text></g>`).join('')}<circle cx="255" cy="128" r="32" fill="#263559"/><text x="255" y="133" fill="white">#${id}</text></g></svg>`:'<p>這一年沒有完整的三句對話。可拖曳時間軸，查看其他年份。</p>';
+  $('netTable').innerHTML=edges.length?`<table><tr><th>對象</th><th>年齡</th><th>場域</th><th>段數</th><th>再遇</th><th>雙方台語</th></tr>${edges.map(e=>`<tr><td><button class="link" id="neighbor${e.id}">#${e.id}</button></td><td>${e.age}</td><td>${[...e.places].join('、')}</td><td>${e.count}</td><td>${at?e.again:'—'}</td><td>${fmt(pctOf(e.t,3*e.count))}</td></tr>`).join('')}</table>`:'';
+  for(const e of edges)$('neighbor'+e.id).onclick=()=>tieView(e.id,at,back)
+ }
+ $('netTime').oninput=e=>{at=+e.target.value;drawNet()};
+ if(back>=0)$('netBack').onclick=()=>pairView(back);
+ $('netDone').onclick=()=>$('dialog').close();
+ $('netFollow').onclick=()=>{focusId=id;$('dialog').close();setYear(at);$('village').scrollIntoView({block:'center'})};
+ drawNet()
+}
+
+
+function showSeries(key){
+ pause();flush();if($('dialog').open)$('dialog').close();
+ side(false);mode=$('view').value=key;hidden.clear();makeLegend();chart();
+ $('chartWrap').scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'})
+}
+$('seeLayers').onclick=()=>showSeries('layers');
+$('seeSwitch').onclick=()=>showSeries('switches');$('fullRate').onclick=()=>showSeries('following');
+function isSwitch([a,b,c]){return a.age>b.age&&a.code>0&&b.code===0&&c.code===0}
+function agePanel(r,control){
+ $('bandPlot').innerHTML=bandKeys.map((k,i)=>`<div class="bandCol" title="${ageBands[i]} 歲・${r.agePop[i]} 人・台語 ${r.ageT[i]}／${r.ageN[i]} 次${control?'・對照 '+fmt(control[k]):''}">
+ <strong>${fmt(r[k])}</strong><div class="bandTrack"><i style="--band:${bandColors[i]};height:${r[k]??0}%"></i>${control&&control[k]!=null?`<b style="bottom:calc(${control[k]}% - 1px)"></b>`:''}</div><span>${ageBands[i]}</span></div>`).join('');
+ $('switchBars').innerHTML=[['switchM','對方回華語',r.afterMM,r.afterMN],['switchT','對方回台語',r.afterTM,r.afterTN]].map(([k,label,v,n])=>`<div class="switchRow"><span>${label}<small>${v}／${n}</small></span><div class="barBg"><div class="barFg" style="width:${r[k]??0}%;background:${keys[k][1]}"></div>${control&&control[k]!=null?`<span class="mark" style="left:calc(${control[k]}% - 2px)" title="對照 ${fmt(control[k])}"></span>`:''}</div><strong>${fmt(r[k])}</strong></div>`).join('');
+ $('fullRate').innerHTML=`<span>全體聽到華語後也用華語</span><strong>${fmt(r.follow)}　›</strong>`;
+ $('fullRate').title=`${r.echoM}／${r.heardM} 次，點選查看全體與年長方的華語順應曲線`;
+ $('example').textContent=r.stage.example>=0?'看模擬改口案例':'看三句對話'
+}
+$('example').onclick=()=>{
+ pause();flush();exampleMode=here().stage.example>=0;displayPairs();pairView(Math.max(0,visible.findIndex(pair=>pair.event===here().stage.example)))
+};
+$('ageHelp').onclick=()=>{
+ flush();const r=here();
+ popup('各年齡層的台語發話率',`<div class="notice">${r.calendar} 年・第 ${year} 年。依發話者當年實歲分組，分母是各組全年發話次數。黑色刻度代表對照情境。</div>
+ <div class="tablebox"><table><tr><th>年齡</th><th>人數</th><th>台語／全部發話</th><th>比率</th></tr>${bandKeys.map((k,i)=>`<tr><td>${ageBands[i]} 歲</td><td>${r.agePop[i]}</td><td>${r.ageT[i]}／${r.ageN[i]}</td><td>${fmt(r[k])}</td></tr>`).join('')}</table></div>
+ <p>七組沿用普查的年齡界線，合計 ${r.eligible} 人。3–5 歲者的發話只列入涵蓋該年齡的其他統計。整體發話率包含 3 歲以上居民，兒少發話率涵蓋 6–17 歲。</p>
+ <h3>世代差異與年齡效果</h3><p>普查記錄各年齡層主要使用台語的人口比率。第 0 年用這些資料推估各出生世代的起始習慣。橫斷面資料本身無法判斷同一個人會不會隨年齡增長而更常講台語。</p>
+ <p>模型另設可調的年齡效果。在其他條件相同時，年齡較高會增加講台語的傾向。將「年齡對講台語的影響」調至 0，即可保留世代組成差異，觀察拿掉這項假設的結果。能力、互動對象與場域仍可使各年齡層的比率出現起伏。</p>
+ <div class="actions"><button class="primary" id="showAgeLines">七組歷年曲線</button><button class="link" id="originalAges">普查與推估方法</button></div>`);
+ $('showAgeLines').onclick=()=>showSeries('layers');$('originalAges').onclick=baseInfo
+};
+function pairedRates(m,t){
+ return `<div class="probPair"><div class="heardMan">對方若回華語<strong>${fmt(m)}</strong></div><div class="heardTai">對方若回台語<strong>${fmt(t)}</strong></div></div>`
+}
+$('switchHelp').onclick=()=>{
+ flush();const r=here();
+ popup('年長者會改講華語嗎？',`<div class="notice">第 ${year} 年。在每個場域，先找出由年長一方用台語開口的對話，共 ${r.matchedN} 段。年長與年幼依兩人的相對年齡判斷，同齡對話另計於全體順應。</div>
+ <h3>模擬對話中的改口次數</h3>
+ <div class="tablebox"><table><tr><th>年幼方回應</th><th>對話數</th><th>年長方改講華語</th><th>改口率</th></tr><tr><td>華語</td><td>${r.afterMN}</td><td>${r.afterMM}</td><td>${fmt(r.switchM)}</td></tr><tr><td>台語</td><td>${r.afterTN}</td><td>${r.afterTM}</td><td>${fmt(r.switchT)}</td></tr></table></div>
+ <p>兩組的居民、年齡差和場域可能不同。兩個比率的差距同時受到對話組成和順應規則影響。沒有符合條件的對話時，顯示「—」。</p>
+ <h3>固定同一組人，只換第二句的語言</h3><p>對上述 ${r.matchedN} 段對話逐一重算。保持說話者、對象、場域和第一句相同，分別算出年長方在第三句改講華語的平均機率。</p>
+ ${pairedRates(r.matchM,r.matchT)}
+ <p>${r.matchedN?'對方回華語時，年長方改口機率的平均差異為 '+delta(r.matchM,r.matchT)+'。':'當年沒有可配對的對話。'}這項比較只重算機率，不會新增發話或改變居民狀態。</p>
+ <h3>聽到華語後，多少人次也回華語？</h3>
+ <p>第二、三句都計入，無論自己先前說哪一種語言。全體為 ${r.echoM}／${r.heardM} 次（${fmt(r.follow)}），其中回話者比對方年長的情況為 ${r.oldEchoM}／${r.oldHeardM} 次（${fmt(r.olderFollow)}）。</p>
+ <div class="actions"><button id="matchLines" class="primary">同組對話歷年比較</button><button id="followLines" class="outline">華語順應曲線</button></div>`);
+ $('matchLines').onclick=()=>showSeries('matched');$('followLines').onclick=()=>showSeries('following')
+};
+function sync(){
+ syncGoals();
+ ranges.forEach(updateRange);updateTitle();$('seed').value=seed;$('horizon').value=years;
+ $('year').max=years;$('length').textContent='／ '+years+' 年'
+}
+function queue(){pause();pendingPreview=true;clearTimeout(redrawTimer);redrawTimer=setTimeout(recalc,85)}
+function flush(){if(redrawTimer)recalc()}
+for(const k of ranges){
+ const {min,max,desc,label,unit}=configs[k];
+ $('r-'+k).oninput=e=>{p[k]=Number(e.target.value);updateRange(k);updateTitle();queue()};
+ $('r-'+k).onchange=flush;
+ $('n-'+k).onchange=e=>{let v=e.target.value;if(v!=='')p[k]=limit(Math.round(+v),min,max);updateRange(k);updateTitle();queue()};
+ $('n-'+k).onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+ document.querySelector('[data-help="'+k+'"]').onclick=()=>popup(label,`<p>${desc}</p><div class="noteBox">第 0 年基準值為 ${defaults[k]}${unit}，第 1 年起的設定值為 ${p[k]}${unit}。</div><small>此設定是模擬假設。除已註明的機率、門檻與年數外，百分比代表相對強度。</small>`)
+}
+$('scenario').onchange=e=>{pause();showIntervention();p={...defaults,...presets[+e.target.value][1]};if(+e.target.value===presets.length-1){mode=$('view').value='goals';hidden.clear()}sync();recalc();side(false)};
+$('seed').onchange=e=>{pause();showIntervention();seed=limit(Math.floor(+e.target.value)||2026,1,99999999);sync();recalc(true)};
+$('horizon').onchange=e=>{pause();years=+e.target.value;year=Math.min(year,years);sync();recalc(true)};
+$('defaults').onclick=()=>{pause();p={...defaults};goals={...ideal1915};seed=2026;years=50;year=batch=0;ref=null;$('heatMode').value='use';pendingPreview=false;exampleMode=false;focusId=0;autoSwap=!reduced.matches;density=0;$('speed').value=1;$('view').value=mode='goals';hidden.clear();sync();recalc();msg('已還原基準情境與時間軸')};
+function track(id,i){
+ const seriesByMember=series.map(r=>{const a=r.agents.find(a=>a[0]===id);return a?{year:r.year,age:a[2],h:a[1],sus:a[12],heardM:a[13],echoM:a[14],eligibleM:a[15],switchedM:a[16],p:100*a[3],use:a[6]?100*a[7]/a[6]:null,heard:a[8]?100*a[9]/a[8]:null}:null}).filter(Boolean);
+ const first=seriesByMember[0],last=seriesByMember.at(-1);
+ const initial=series[0].agents.find(a=>a[0]===id)?.[11];
+ const classification=initial==null?'在模擬期間出生。':initial===-1?'2026 年未滿 6 歲，未納入起始語言分組。':'2026 年模型分組為「'+['其他','次要使用台語','主要使用台語'][initial]+'」。';
+ let selected=year;
+ const x=n=>48+(n-first.year)/Math.max(1,last.year-first.year)*486,y=n=>160-1.37*n;
+ const lines=[['use','台語使用率',purple],['heard','聽到台語的比率',green],['p','口說能力',orange]];
+ function path(k,c){let d='',line=false;for(const item of seriesByMember){if(item[k]==null){line=false;continue}d+=(line?'L':'M')+x(item.year).toFixed(1)+','+y(item[k]).toFixed(1);line=true}return `<path d="${d}" stroke="${c}" stroke-width="2.6" fill="none" stroke-linejoin="round"/>`}
+ const graph=`<svg width="100%" viewBox="0 0 560 196" role="img" aria-label="此居民在模擬期間使用台語、聽到台語的比率和口說能力"><g fill="#707a94" style="font-size:13px">${[0,25,50,75,100].map(n=>`<path d="M48 ${y(n)} H534" stroke="#dfe3ea" stroke-dasharray="4 4"/><text x="40" y="${y(n)+4}" text-anchor="end">${n}%</text>`).join('')}${[...new Set(Array.from({length:5},(_,j)=>first.year+Math.round(j*(last.year-first.year)/4)))].map(n=>`<text x="${x(n)}" y="184" text-anchor="middle">${n} 年</text>`).join('')}</g>${lines.map(([k,,c])=>path(k,c)).join('')}<path id="cursor" stroke="#4c536c" stroke-dasharray="4 3"/></svg>`;
+ popup('追蹤居民 #'+id+'・家庭 '+first.h,`<p>這位居民在第 ${first.year} 年為 ${first.age} 歲，至第 ${last.year} 年為 ${last.age} 歲。${classification}下方時間軸只涵蓋此人參與模擬的期間。</p><div class="tLegend">${lines.map(([,label,c])=>`<span><b class="dot" style="--c:${c}"></b> ${label}</span>`).join('')}</div>${graph}<input type="range" id="trackYear" min="${first.year}" max="${last.year}" value="${year}" aria-label="居民追蹤年度" ${last.year===first.year?'disabled':''}><h3 id="familyTitle"></h3><div class="tablebox" id="familyTable"></div><div id="individualSwitch" class="noteBox"></div><small>表格列出當年同戶的三位居民。能力為年初數值，聽到與使用的比率涵蓋所有場域。年滿 90 歲者由新生兒接替，編號隨之更換。</small><div class="actions"><button class="outline" id="returnPair">回到對話</button><button class="primary" id="visitYear">前往這一年</button><button class="link" id="memberCSV">匯出個人歷程</button></div>`);
+ function draw(){
+  const r=series[selected];$('cursor').setAttribute('d','M'+x(selected)+' 17V160');
+  $('familyTitle').textContent='第 '+selected+' 年的家庭成員';
+  $('familyTable').innerHTML=`<table><tr><th>居民</th><th>年齡</th><th>使用率</th><th>聽到台語</th><th>口說能力</th></tr>${r.agents.filter(a=>a[1]===first.h).sort((a,b)=>a[2]-b[2]).map(a=>`<tr style="${a[0]===id?'background:#f0edff;font-weight:650':''}"><td>#${a[0]}</td><td>${a[2]} 歲</td><td>${fmt(a[6]?a[7]*100/a[6]:null)}</td><td>${fmt(a[8]?a[9]*100/a[8]:null)}</td><td>${fmt(a[3]*100)}</td></tr>`).join('')}</table>`;
+  const line=seriesByMember.find(entry=>entry.year===selected);
+  $('individualSwitch').textContent=`居民 #${id} 的華語順應係數為 ${line.sus.toFixed(2)}。這一年聽到華語後也講華語 ${line.echoM}／${line.heardM} 次。${line.eligibleM?'先用台語跟年幼者說話，對方以華語回應後，改口 '+line.switchedM+'／'+line.eligibleM+' 次。':'這一年沒有先講台語、年幼方回華語的紀錄。'}`;
+  if(last.year>first.year)fill($('trackYear'))
+ }
+ $('trackYear').oninput=e=>{selected=+e.target.value;draw()};
+ $('returnPair').onclick=()=>pairView(i);$('visitYear').onclick=()=>{$('dialog').close();setYear(selected)};
+ $('memberCSV').onclick=()=>csv('居民'+id+'_個人歷程',[['當年種子','居民編號','年度','西元年','家庭','年齡','台語發話率(%)','聽到台語(%)','口說能力(%)','華語順應係數','聽到華語的回合','跟著講華語次數','向年幼方先講台語而對方回華語','年長方隨後改講華語次數'],...seriesByMember.map(a=>[a.year?seed:202611,id,a.year,current.baseYear+a.year,a.h,a.age,a.use,a.heard,a.p,a.sus,a.heardM,a.echoM,a.eligibleM,a.switchedM])]);draw()
+}
+
+
+function pairView(i){
+ const pair=sample()[i], [a,b,c]=pair;
+ const word=turnLanguage;
+ const follows=a.code>0&&!c.code?'從台語改講華語':!a.code&&c.code?'從華語改講台語':c.code?'繼續用台語':'繼續用華語';
+ const turns=pair.map((t,k)=>`<section style="--turn:${t.code?'#5740c7':'#a7480c'}"><span>${['①','②','③'][k]} ${t.age} 歲 · #${t.id}</span><strong>${word(t.code)}</strong><small>講台語機率 ${fmt(t.chance)}</small></section>`).join('');
+
+ function actor(a,index){
+  return `<section class="actor"><div class="say" style="color:${a.code?'#5a42cf':'#b45112'}">${icon('speech')}${index?'回應':'發話'}・${a.code?'台語 '+(a.code===1?'A':'B'):'華語'}</div><div class="actorName"><strong>${a.age} 歲</strong>　居民 #${a.id}</div><div>社區 ${Math.ceil(a.h/30)}・第 ${a.h} 戶</div><div>口說能力　${fmt(a.p)}</div><div>使用習慣　${fmt(a.hb)}</div><div>順應係數　${a.susceptibility.toFixed(2)}</div><div>全年講台語 ${a.t}／${a.n} 次</div><button class="link track" id="trace${index}">查看個人歷程</button><button class="followBtn" id="follow${index}">${focusId===a.id?'取消跟隨':'在場景跟隨 #'+a.id}</button></section>`
+ }
+ popup(names[pair.d]+'對話・第 '+year+' 年 #'+(pair.event+1),`<div class="seqTurns">${turns}</div>
+ <p>${a.age} 歲的居民 #${a.id} 先用${a.code?'台語':'華語'}開口，${b.age} 歲的居民 #${b.id} 用${b.code?'台語':'華語'}回答。第三句，#${a.id} ${follows}。${isSwitch(pair)?'這一段計入年長者聽到華語後改口的次數。':''}</p>
+ ${pairExperience(pair)}
+ <h3>如果第二句換一種語言</h3>
+ <p>固定這兩位居民與場域，計算 #${a.id} 在第三句${a.code?'改講華語':'繼續講華語'}的機率。</p>
+ ${pairedRates(c.ifM,c.ifT)}
+ <div class="notice">兩人相差 ${Math.abs(a.age-b.age)} 歲。${a.age>b.age?'第二句若為華語，第一位居民的選擇會依一般順應、華語順應與年齡差的設定計算。':'第三句適用一般順應及華語順應規則，年齡差的額外效果只適用於較年長的一方。'}兩個條件的機率相差 ${Math.abs(c.ifM-c.ifT).toFixed(1)} 個百分點。</div>
+ <div class="duo">${actor(a,0)}${actor(b,1)}</div>
+ <div class="actions"><button class="link" id="tiesA">#${a.id} 的互動網絡</button><button class="link" id="tiesB">#${b.id} 的互動網絡</button></div>
+ ${pair.d>=2&&a.age>=6&&b.age>=6&&Math.ceil(a.h/30)!==Math.ceil(b.h/30)?`<p>跨社區對話。${a.code&&b.code?'前兩句都講台語，計入雙向台語對話。':'雙向台語對話依前兩句判定。'}</p>`:''}
+ <small>順應係數是個人對華語的敏感程度，1 為一般強度。台語 A、B 為假想變體。「在場景跟隨」會優先顯示這位居民在各場域的實際模擬對話。個人歷程可查看每年的使用率。</small><div class="actions"><button class="outline" id="another">換一組對話</button><button class="primary" id="back">返回場景</button></div>`);
+ [a,b].forEach((actor,j)=>$('follow'+j).onclick=()=>{
+  focusId=focusId===actor.id?0:actor.id;exampleMode=false;
+  $('dialog').close();displayPairs();
+  msg(focusId?'正在跟隨居民 #'+focusId+'，換組時會顯示這位居民的其他對話。':'已取消跟隨')
+ });
+ $('tiesA').onclick=()=>tieView(a.id,year,i);$('tiesB').onclick=()=>tieView(b.id,year,i);
+ $('trace0').onclick=()=>track(a.id,i);$('trace1').onclick=()=>track(b.id,i);$('another').onclick=()=>{nextBatch();const j=visible.findIndex(p=>p.d===pair.d&&p.event!==pair.event);pairView(j<0?0:j)};$('back').onclick=()=>$('dialog').close()
+}
+function nextBatch(walk=false){
+ batch++;exampleMode=false;displayPairs(walk)
+}
+$('changePairs').onclick=()=>{flush();nextBatch();roundsPlayed=0};
+$('roll').onclick=()=>{autoSwap=!autoSwap;lastFrame=null;roundsPlayed=0;updateControls()};
+$('density').onchange=e=>{density=Number(e.target.value);exampleMode=false;displayPairs()};
+$('unfollow').onclick=()=>{focusId=0;exampleMode=false;displayPairs()};
+$('stageHelp').onclick=()=>{
+ flush();const r=here();
+ const counts=[0,0,0,0];
+ for(const event of r.stage.tape)counts[(event>>>18)&3]++;
+ popup('場景中的對話從哪裡來？',`<div class="notice">第 ${year} 年的 ${pretty(r.stage.tape.length)} 段完整對話中，這一批顯示 ${visible.length} 組。每人同時只會出現一次。畫面下方的數字是兩人年齡，三個色點依序代表三句話。</div>
+ <table><tr><th>場域</th><th>當年完整對話</th><th>畫面組數</th></tr>${names.map((name,d)=>`<tr><td>${name}</td><td>${pretty(counts[d])}</td><td>${visible.filter(v=>v.d===d).length}</td></tr>`).join('')}</table>
+ <p>每年先將完成三句的對話打散。動態分配在第一批優先呈現四個場域，後續每批抽看十段，跳過居民重複或場域已有三組的對話。若不足四組，會繼續補抽。某一批有場域空著，仍可查看該場域的全年統計。</p>
+ <p>選擇每區固定組數可以比較場域。開啟「自動換組」後，同一年也會輪換。關閉後可按交錯箭頭手動換組。開始模擬後，每兩輪對話推進一年。暫停年份可繼續觀察當年其他對話。</p>
+ <p>點選人物，再選「在場景跟隨」，每批都會優先選取這位居民的一段對話。若該年沒有紀錄，可切換年份繼續觀察。「看模擬改口案例」會暫時優先顯示年長方改講華語的案例。</p>
+ <p>居民的配對、語言和回應均取自當年模擬。位置及步伐只供辨識。換組、跟隨、顯示密度和播放速度只改變呈現方式。年度統計包含所有發話，也包含未滿 3 歲者只聽的互動。</p>
+ <div class="actions"><button id="saveVisible" class="primary">匯出這一批</button><button id="saveAllTurns" class="outline">匯出全年完整對話</button></div>`);
+ $('saveVisible').onclick=()=>pairCSV();$('saveAllTurns').onclick=()=>pairCSV(true)
+};
+$('fullscreen').onclick=()=>{const enlarged=document.querySelector('.scene').classList.toggle('expanded');$('fullscreen').title=enlarged?'縮小場景':'放大場景';$('fullscreen').setAttribute('aria-label',$('fullscreen').title)};
+function updateControls(){
+ $('roll').setAttribute('aria-pressed',String(autoSwap));
+ $('roll').innerHTML=icon('repeat')+(autoSwap?'自動換組':'手動換組');
+ $('roll').title=autoSwap?'切換為手動換組':'開啟同年度自動換組';
+ $('density').value=density;
+ $('unfollow').hidden=!focusId;
+ if(focusId)$('unfollow').textContent='跟隨 #'+focusId+(exampleMode?'・案例中':visible.some(v=>v.focus)?'':'・本年無對話')+' ×';
+ $('unfollow').title='取消跟隨居民';
+ $('roundLabel').textContent='第 '+year+' 年・'+(exampleMode?'改口案例':'第 '+(batch+1)+' 批')+'・'+visible.length+' 組';
+}
+function renderScene(){
+ const still=reduced.matches;
+ Village.paint($('people'),visible,elapsed,still);
+ $('targets').setAttribute('data-turn',String(still?0:Village.turnAt(elapsed)));
+}
+function displayPairs(walk=false){
+ shownRecord=here();elapsed=walk&&!reduced.matches?0:530;lastFrame=null;
+ visible=sceneFor(shownRecord,batch,density,exampleMode?0:focusId,exampleMode);
+ const counts=names.map((name,d)=>visible.filter(v=>v.d===d).length);
+ $('labels').innerHTML=views.places.map((k,d)=>`<span>${icon(keys[k][2])}${keys[k][0]}<small>${counts[d]} 組</small></span>`).join('');
+ $('targets').innerHTML=visible.map((pair,i)=>{
+  const [a,b]=pair;
+  const title=names[pair.d]+'・#'+a.id+'（'+a.age+' 歲）與 #'+b.id+'（'+b.age+' 歲）・'+pair.map(t=>turnLanguage(t.code)).join(' → ');
+  pair.focusId=focusId;
+  const caption=`<span class="pairCap">${a.age} · ${b.age}<span>${pair.map(t=>`<b style="--lang:${t.code?'#6043d8':'#e77a37'}"></b>`).join('')}</span></span>`;
+  return `<button class="${pair.focus?'pinned':''}" data-index="${i}" data-first="${i===0||visible[i-1].d!==pair.d?1:0}" style="left:${(pair.cx-pair.width/2)/6.4}%;width:${pair.width/6.4}%" title="${title}" aria-label="${title}，點選查看對話">${caption}</button>`
+ }).join('');
+ all('#targets button').forEach((btn,i)=>{
+  btn.onclick=()=>{stageLock=false;pairView(i)};
+  btn.onpointerdown=()=>{stageLock=true};
+  btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=()=>{stageLock=false};
+ });
+ stageLock=false;updateControls();renderScene()
+}
+function animate(now){
+ requestAnimationFrame(animate);
+ const locked=document.hidden||$('dialog').open||!$('menu').hidden||stageLock||redrawTimer||(!running&&$('targets').contains(document.activeElement));
+ if(locked){lastFrame=null;return}
+ if(lastFrame===null){lastFrame=now;return}
+ const dt=now-lastFrame;
+ if(dt<32)return;
+ lastFrame=now;
+ if(reduced.matches&&!running&&!autoSwap)return;
+ elapsed+=Math.min(dt,180)*(Number($('speed').value)||1);
+ if(elapsed>=Village.duration){
+  elapsed%=Village.duration;
+  if(running&&++roundsPlayed>=2){
+   setYear(year+1,true);
+   if(year===years)pause();
+   return
+  }
+  if(autoSwap){nextBatch(true);return}
+ }
+ if(!reduced.matches)renderScene()
+}
+function playLabel(){
+ $('rewind').disabled=!year&&!running;
+ $('play').innerHTML=running?icon('pause')+'暫停年份':icon('play')+(year===years?'重新播放':year?'繼續模擬':'開始模擬')
+}
+function pause(){running=false;lastFrame=null;playLabel()}
+function toggle(){
+ if(running){pause();return}
+ flush();if(year===years)setYear(0);
+ lastFrame=null;elapsed=530;roundsPlayed=0;running=true;playLabel()
+}
+$('play').onclick=toggle;$('speed').onchange=()=>{lastFrame=null};
+$('rewind').onclick=()=>{pause();flush();setYear(0)};$('step').onclick=()=>{pause();flush();setYear(year+1)};
+$('year').oninput=e=>{const n=+e.target.value;pause();flush();setYear(n)};
+function setYear(n,walk=false){
+ year=limit(n,0,years);batch=roundsPlayed=0;exampleMode=false;shownRecord=null;paint(walk)
+}
+document.addEventListener('keydown',e=>{
+ if($('dialog').open)return;
+ if(e.key==='Escape'){side(false);menu(false);if(document.querySelector('.scene').classList.contains('expanded'))$('fullscreen').click()}
+ if(e.code==='Space'&&!['INPUT','SELECT','BUTTON','SUMMARY'].includes(e.target.tagName)){e.preventDefault();toggle()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pause()});
+
+function statHelp(k){
+ const r=here(),[n,d]=k==='use'?[r.tai,r.total]:k==='kids'?[r.childT,r.childN]:[r.ableN,r.eligible];
+ popup(keys[k][0],`<p>${keys[k][3]}</p><div class="notice">模型第 ${year} 年共有 ${n}／${d} ${k==='able'?'人達到 '+Math.round(r.cutoff)+'% 的門檻':'次發話為台語'}，占 ${fmt(r[k])}。</div><small>這項比例來自虛擬居民的模擬結果。可點選「起點依據」對照普查的主要、次要使用人口。</small>`)
+}
+$('stats').innerHTML=views.main.map(k=>`<div class="card metric" style="--c:${keys[k][1]}"><div class="metricTitle">${icon(keys[k][2])}${keys[k][0]}<button class="q" id="help-${k}" aria-label="${keys[k][0]}說明">${icon('info')}</button></div><div class="big" id="val-${k}"></div><span class="delta" id="diff-${k}" hidden></span><svg class="spark" viewBox="0 0 110 42" preserveAspectRatio="none" id="spark-${k}" aria-hidden="true"></svg></div>`).join('');
+views.main.forEach(k=>$('help-'+k).onclick=()=>statHelp(k));
+$('barlist').innerHTML=views.places.map(k=>`<div><div class="barTop">${icon(keys[k][2])}${keys[k][0]}<strong id="bar-${k}"></strong></div><div class="barBg"><div class="barFg" id="fg-${k}" style="background:${keys[k][1]}"></div><span class="mark" id="mark-${k}" hidden></span></div></div>`).join('');
+$('barHelp').onclick=()=>{const r=here();popup('各場域台語發話率',`<p>各場域的分母是該場域的全部發話，一段完整對話依三句話分別計數。未滿 3 歲的孩子只接收語言輸入。</p><table><tr><th>場域</th><th>台語發話</th><th>全部發話</th><th>使用率</th></tr>${views.places.map((k,i)=>`<tr><td>${names[i]}</td><td>${r.num[i]}</td><td>${r.den[i]}</td><td>${fmt(r[k])}</td></tr>`).join('')}</table><small>家庭限同戶成員，學校包括師生與同儕，社區指一般居民交流，職場限 18 至 64 歲的工作人口。比較模式的黑色刻度為對照值。</small>`)};
+function spark(k){
+ const data=series.map(r=>r[k]),lo=Math.min(...data),hi=Math.max(...data),span=Math.max(6,hi-lo),y=v=>36-(v-lo)*29/span,x=i=>4+102*i/years;
+ const path='M'+data.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join('L');
+ $('spark-'+k).innerHTML=`<defs><linearGradient id="gr-${k}" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${keys[k][1]}" stop-opacity=".22"/><stop offset="100%" stop-color="${keys[k][1]}" stop-opacity=".01"/></linearGradient></defs><path d="${path}L106 42H4Z" fill="url(#gr-${k})"/><path d="${path}" stroke="${keys[k][1]}" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="${x(year)}" cy="${y(data[year])}" r="3.2" fill="${keys[k][1]}" stroke="white" stroke-width="1.1"/>`;
+}
+function makeLegend(){
+ $('legend').innerHTML=views[mode].map(k=>`<button data-key="${k}" aria-pressed="${!hidden.has(k)}" class="${hidden.has(k)?'disabled':''}"><b class="stroke" style="--c:${keys[k][1]}"></b>${mode==='ages'&&k==='kids'?'6–17 歲':keys[k][0]}</button>`).join('')+(ref?'<span><b class="stroke" style="border-top:2px dashed #7c8296"></b>對照</span>':'');
+ all('#legend button').forEach(b=>b.onclick=()=>{let k=b.dataset.key;if(hidden.has(k))hidden.delete(k);else if(hidden.size+1<views[mode].length)hidden.add(k);else hidden.clear();makeLegend();chart()});
+ const explanation={adapt:'再次交談指上年在同一場域聊過。依關係選人只計採用舊關係加權抽樣者，兩項分母皆為家庭以外的對話數。三句同語包含台語和華語，分母為全場域完整對話數。',districts:'依發話者居住的社區分組，合併家庭、學校、社區與職場。每條線代表該區居民當年所有發話中使用台語的百分比。',layers:'各組以當年發話者的實歲分組，分母為該組全部發話。點選圖例可以隱藏曲線。',switches:'年長方用台語開口，依年幼方第二句的語言分組，計算年長方第三句改講華語的比率。無符合對話時留白。',matched:'固定同一組人及場域，只改變年幼方第二句的語言。曲線是年長方第三句改講華語的平均機率。',following:'前一句是華語時，第二、三句也講華語的比率。橘線限回話者比對方年長的情況。',population:'各年齡組中主要使用台語者的比例。第 0 年依普查推估分組，後續以年初台語使用習慣達 0.5 為準。兒童曲線只計 6–14 歲。',goals:`水平點線為復振理想值。橘線標示人口普及 ${fmt(goals.able)}，紫線標示雙向對話 ${fmt(goals.bridge)}。兩條跨社區曲線共用社區與職場的跨區對話總數作分母。`,trans:'兒少指 6–17 歲。回應率以家人先講台語的對話為分母。無符合對話時留白。',forms:'A、B 代表兩種假想的台語變體。曲線顯示台語發話中選用 B 的比率，分母為零時留白。'};
+ $('extra').textContent=explanation[mode]||'';$('extra').hidden=!explanation[mode]
+}
+$('view').onchange=e=>{mode=e.target.value;hidden.clear();makeLegend();chart()};
+let graph;
+function chart(){
+ if(!series.length)return;
+ const cv=$('plot'),w=cv.clientWidth,h=cv.clientHeight,dpr=Math.max(2,window.devicePixelRatio||1);
+ if(!w||!h)return;
+ cv.width=w*dpr;cv.height=h*dpr;
+ const g=cv.getContext('2d');g.scale(dpr,dpr);
+ const L=42,R=w-14,T=11,B=h-27;
+ let lines=views[mode].filter(k=>!hidden.has(k));
+ const maximum=Math.max(...lines.flatMap(k=>series.map((r,i)=>Math.max(r[k]||0,ref?.series[i][k]||0))));
+ const top=mode==='goals'?100:Math.min(100,Math.max(20,Math.ceil(maximum/20)*20));
+ const x=n=>L+n/years*(R-L),y=v=>B-v/top*(B-T);
+ graph={w,L,R,x};
+ function stroke(pts,c,weight,dash=[]){
+  g.beginPath();g.strokeStyle=c;g.lineWidth=weight;g.setLineDash(dash);g.lineCap='round';g.lineJoin='round';let newSeg=true;
+  for(let a of pts){if(a===null){newSeg=true;continue}if(newSeg)g.moveTo(...a);else g.lineTo(...a);newSeg=false}
+  g.stroke();g.setLineDash([])
+ }
+ g.font='12px -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif';g.fillStyle='#65708a';g.textAlign='right';g.textBaseline='middle';
+ for(let i=0;i<=4;i++){let v=i*top/4;stroke([[L,y(v)],[R,y(v)]],'#e4e7f0',1,i?[3,4]:[]);g.fillText(v+'%',L-8,y(v))}
+ const ticks=w<445?4:5;g.textAlign='center';
+ for(let i=0;i<=ticks;i++){const n=Math.round(i*years/ticks);g.fillText(n+(i===ticks?' 年':''),x(n)-(i===ticks?5:0),B+17)}
+ if(mode==='goals')for(const k of goalKeys)if(!hidden.has(k)){
+  const targetY=y(goals[k]);g.globalAlpha=.85;stroke([[L,targetY],[R,targetY]],keys[k][1],1.55,[1,4]);g.globalAlpha=1
+ }
+ const pos=hover>=0?hover:year;
+ for(let k of lines){
+  if(ref){g.globalAlpha=.63;stroke(ref.series.map((r,i)=>r[k]==null?null:[x(i),y(r[k])]),keys[k][1],1.7,[5,5]);g.globalAlpha=1}
+  stroke(series.map((r,i)=>r[k]==null?null:[x(i),y(r[k])]),keys[k][1],2.35)
+ }
+ stroke([[x(pos),T],[x(pos),B]],'#98a0bc',1.1,[3,3]);
+ for(let k of lines){if(series[pos][k]==null)continue;g.beginPath();g.arc(x(pos),y(series[pos][k]),4.1,0,Math.PI*2);g.fillStyle=keys[k][1];g.fill();g.lineWidth=1.6;g.strokeStyle='#fff';g.stroke()}
+ const tip=$('tip');tip.hidden=hover<0;
+ if(hover>=0){
+  tip.innerHTML=`<strong>第 ${pos} 年（${series[pos].calendar}）${ref?'　目前／對照':''}</strong>`+lines.map(k=>`<div><b class="dot" style="--c:${keys[k][1]}"></b>${keys[k][0]}　${fmt(series[pos][k])}${ref?'／'+fmt(ref.series[pos][k]):''}</div>`).join('');
+  tip.style.left=limit(x(pos)+tip.offsetWidth+16>w?x(pos)-tip.offsetWidth-10:x(pos)+10,0,Math.max(0,w-tip.offsetWidth))+'px'
+ }
+}
+const plot=$('plot');
+function point(e){const {L,R}=graph;return limit(Math.round((e.clientX-plot.getBoundingClientRect().left-L)/(R-L)*years),0,years)}
+plot.onpointermove=e=>{if(!graph)return;hover=point(e);if(drag)setYear(hover);else chart()};
+plot.onpointerdown=e=>{if(!graph)return;pause();drag=true;plot.setPointerCapture(e.pointerId);hover=point(e);setYear(hover)};
+plot.onpointerup=plot.onpointercancel=e=>{drag=false;if(e.pointerType==='touch'){hover=-1;chart()}};
+plot.onpointerleave=()=>{hover=-1;chart()};
+plot.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){pause();e.preventDefault();setYear(year+(e.key==='ArrowRight'?1:-1))}};
+new ResizeObserver(chart).observe($('chartWrap'));
+function paint(walk=false){
+ $('year').value=year;fill($('year'));$('yearLabel').textContent=year;$('year').setAttribute('aria-valuetext','第 '+year+' 年');
+ $('step').disabled=year===years;$('rewind').disabled=!year&&!running;playLabel();if(shownRecord!==here())displayPairs(walk);
+ const r=here(),base=ref?.series[year];goalPanel();agePanel(r,base);casPanel(r);
+ $('baseBadge').textContent=r.calendar+(year?' 模擬':' 模型起點');$('baseRate').textContent=fmt(r.primary);
+ $('basePeople').textContent=r.core+'／'+r.eligible+' 人';$('baseRate').title=r.core+'／'+r.eligible+' 人，6–14 歲為 '+r.youngCore+'／'+r.youngN+' 人';
+ $('year').setAttribute('aria-valuetext','第 '+year+' 年，西元 '+r.calendar+' 年');
+ views.main.forEach(k=>{$('val-'+k).innerHTML=r[k].toFixed(1)+'<small>%</small><span class="simTag">模擬</span>';spark(k);
+ $('diff-'+k).hidden=!ref;if(ref)$('diff-'+k).textContent=delta(r[k],base[k])});
+ views.places.forEach(k=>{$('bar-'+k).textContent=fmt(r[k]);$('fg-'+k).style.width=r[k]+'%';$('mark-'+k).hidden=!ref;if(ref)$('mark-'+k).style.left='calc('+base[k]+'% - 2px)'});
+ chart()
+}
+function recalc(resetRef=false){
+ clearTimeout(redrawTimer);redrawTimer=null;hover=-1;version++;if(pendingPreview)showIntervention();pendingPreview=false;
+ series=simulation(p,seed,years);
+ if(ref&&resetRef)ref.series=simulation(ref.p,seed,years,false);
+ $('compared').hidden=!ref;
+ if(ref){
+  $('compared').innerHTML=`<span>對照情境　<strong>${presetName(ref.p)}</strong>　虛線與黑色刻度代表對照值。</span><button class="link" id="stopCompare">結束比較</button>`;
+  $('stopCompare').onclick=()=>{ref=null;recalc()}
+ }
+ makeLegend();paint()
+}
+function pin(data){pause();ref={p:{...data},series:simulation(data,seed,years,false)};$('dialog').close();recalc()}
+$('compare').onclick=()=>{
+ flush();const base=ref?.p||defaults;
+ const changes=ranges.filter(k=>p[k]!==base[k]);
+ popup('情境比較',`<p>同一組虛擬居民、相同的隨機種子，分別套用兩套參數。先保留目前情境，再調整左側參數，就能比較兩條歷年曲線。</p>
+ <div class="notice">目前為「${presetName(p)}」，${ref?'對照':'預設對照'}為「${presetName(base)}」。${!changes.length?'兩者數值相同。':'共有 '+changes.length+' 項參數不同。'}</div>
+ ${changes.length?`<table><tr><th>參數</th><th>目前</th><th>對照</th></tr>${changes.map(k=>`<tr><td>${configs[k].label}</td><td>${p[k]}${configs[k].unit}</td><td>${base[k]}${configs[k].unit}</td></tr>`).join('')}</table>`:''}
+ ${ref?`<h3>第 ${year} 年</h3><div class="tablebox"><table><tr><th>指標</th><th>目前</th><th>對照</th><th>相差</th></tr>${[...views.main,...views.population,'bridge','opening',...views.trans,...views.layers,...views.switches,...views.matched,...views.following,...views.adapt,...districts,'variant'].map(k=>`<tr><td>${keys[k][0]}</td><td>${fmt(here()[k])}</td><td>${fmt(ref.series[year][k])}</td><td>${delta(here()[k],ref.series[year][k])}</td></tr>`).join('')}</table></div>`:''}
+ <div class="actions"><button class="primary" id="keep">${ref?'以目前情境取代對照':'保留目前情境作對照'}</button><button class="outline" id="pinDefault">以基準情境作對照</button>${ref?'<button class="link" id="swap">互換兩組參數</button>':''}</div>`);
+ $('keep').onclick=()=>pin(p);$('pinDefault').onclick=()=>pin(defaults);if(ref)$('swap').onclick=()=>{let old=p;p={...ref.p};sync();pin(old)}
+};
+Village.draw($('town'));sync();recalc();requestAnimationFrame(animate);
+
+function menu(open){$('menu').hidden=!open;$('export').setAttribute('aria-expanded',String(open))}
+$('export').onclick=()=>menu($('menu').hidden);
+document.addEventListener('click',e=>{if(!e.target.closest('.dl'))menu(false)});
+function download(file,content,type='text/plain;charset=utf-8'){
+ const url=URL.createObjectURL(content instanceof Blob?content:new Blob([content],{type}));
+ const a=document.createElement('a');a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000)
+}
+function csv(file,rows){
+ const val=x=>x==null?'':typeof x==='number'?Number(x.toFixed(5)):'"'+String(x).replaceAll('"','""')+'"';
+ download('台語模擬_'+file+'.csv','\uFEFF'+rows.map(r=>r.map(val).join(',')).join('\r\n'),'text/csv;charset=utf-8')
+}
+function baselineCSV(){
+ const r=series[0],second=r.agents.filter(a=>a[11]===1).length;
+ const groupLabels=['0–14','15–64','65 以上'];
+ csv('現況起點與推估',[
+ ['年份','資料性質','年齡（歲）','人口數','主要使用台語(%)','次要使用台語(%)','說明','資料來源'],
+ [2020,'普查','6 以上',null,...current.classic.slice(0,2),'本國籍常住人口',dataLinks[0][0]],
+ ...margins.map((m,i)=>[2020,'普查',bands[i],null,m[1]*100,m[2]*100,'本國籍常住人口',dataLinks[0][0]]),
+ ...current.registered.map((n,i)=>[2026,'11 月戶籍人口',groupLabels[i],n,null,null,'年齡大組權重',dataLinks[1][0]]),
+ ...current.fiveYear.map((n,i)=>[2026,'1 月常住人口',i===17?'85 以上':i*5+'–'+(i*5+4),n*1000,null,null,'組內年齡結構，單位千人換算為人',dataLinks[2][0]]),
+ [2026,'現況推估','6 以上',null,current.main,current.secondary,'出生世代使用比例固定。6–11 歲沿用 2020 年 6–14 歲組。','上述三項資料'],
+ [2026,'第 0 年虛擬居民','6 以上',r.eligible,r.primary,100*second/r.eligible,'主要使用 '+r.core+' 人，次要使用 '+second+' 人','模型'],
+ [2026,'第 0 年虛擬居民','6–14',r.youngN,r.primaryChild,100*r.agents.filter(a=>a[2]>=6&&a[2]<15&&a[11]===1).length/r.youngN,'主要使用 '+r.youngCore+' 人','模型']
+ ])
+}
+function yearsCSV(){
+ const kk=[...views.main,'mature','elder',...views.trans,...views.places,'bridge','opening','variant',...views.population,...views.layers,...views.switches,...views.matched,...views.following,...views.adapt,...districts];
+ const countFields={nonKin:'家庭外對話數',repeatN:'與上年同場域對象交談次數',routedN:'依關係配對次數',triples:'完整對話數',alignedN:'三句同語次數',heardM:'聽到華語的回合',echoM:'跟著講華語次數',oldHeardM:'年長方聽到華語的回合',oldEchoM:'年長方跟著講華語次數',afterMN:'年長方先講台語而對方回華語',afterMM:'對方回華語後改講華語',afterTN:'年長方先講台語而對方回台語',afterTM:'對方回台語後改講華語',matchedN:'同組重算對話數'};
+ const head=['組別','情境','情境種子','模擬年','西元年','階段','當年種子','6歲以上主要使用人數','6至14歲主要使用人數','6至14歲人數',...kk.map(k=>keys[k][0]+(views.places.includes(k)||districts.includes(k)||views.layers.includes(k)||['mature','elder'].includes(k)?'台語發話率':views.matched.includes(k)?'時年長方改講華語機率':'')+'(%)'),...Object.values(countFields),...ageBands.flatMap(g=>['人數','全部發話','台語發話'].map(v=>g+'歲'+v)),'總發話','台語發話','台語變體B發話','兒少總發話','兒少台語發話','達門檻人數','6歲以上人數','成人對兒少家庭發話','成人對兒少家庭台語發話','成人先講台語的家庭對話','兒少以台語回應次數',...names.flatMap(n=>[n+'總發話',n+'台語發話']),'當年政策強度(%)','跨社區對話總次數','跨社區台語開口次數','跨社區雙向台語對話次數','能說台語人口目標(%)','跨社區雙向台語對話目標(%)','兩項同時達標(1為是)','人口距目標(百分點，正值為超過)','雙向對話距目標(百分點，正值為超過)',...ranges.map(k=>configs[k].label+'('+configs[k].unit+')')];
+ const rows=(s,par,tag)=>s.map(r=>{const active=settingsFor(par,r.year);return [tag,presetName(par),seed,r.year,r.calendar,r.year?'情境模擬':'現況推估',r.year?seed:202611,r.core,r.youngCore,r.youngN,...kk.map(k=>r[k]),...Object.keys(countFields).map(k=>r[k]),...r.ageN.flatMap((n,i)=>[r.agePop[i],n,r.ageT[i]]),r.total,r.tai,r.bTotal,r.childN,r.childT,r.ableN,r.eligible,r.parentN,r.parentT,r.sent,r.returned,...r.den.flatMap((v,i)=>[v,r.num[i]]),r.policy,r.crossN,r.crossStart,r.crossBoth,goals.able,goals.bridge,+meets(r,goals),r.able-goals.able,r.bridge==null?null:r.bridge-goals.bridge,...ranges.map(k=>active[k])]});
+ csv('年度統計',[head,...rows(series,p,'目前'),...(ref?rows(ref.series,ref.p,'對照'):[])])
+}
+function agentCSV(){
+ csv('第'+year+'年_虛擬居民',[['當年種子','年度','西元年','居民編號','家庭編號','年齡','年初口說能力(0–1)','年初使用習慣(0–1)','年初變體B傾向(0–1)','總發話','台語發話','接收發話','接收台語','變體B發話','2026使用類別（2主要、1次要、0其他、-1未滿6歲或後加入）','個人華語順應係數','聽到華語的回合','跟著講華語次數','對年幼者先講台語而對方回華語','隨後改講華語次數','家庭外對話數','與上年同場域對象交談次數','依關係配對次數'],...here().agents.map(row=>[year?seed:202611,year,here().calendar,...row])])
+}
+function pairCSV(allYear=false){
+ const part=a=>[a.id,a.h,a.age,['華語','台語 A','台語 B'][a.code]];
+ const events=allYear?Array.from(here().stage.tape,(_,i)=>viewEvent(here(),i)):visible;
+ csv('第'+year+'年_'+(allYear?'全年完整對話':'畫面對話_第'+(batch+1)+'批'),[['當年種子','年度','西元年','畫面批次','年度對話編號','場域','發話者編號','家庭編號','年齡','發話語言','回應者編號','家庭編號','年齡','回應語言','發話者社區','回應者社區','計入跨社區對話','前兩句雙向台語','第三句居民編號','第三句語言','第一句台語機率(%)','第二句台語機率(%)','第三句台語機率(%)','若對方回華語則第三句華語機率(%)','若對方回台語則第三句華語機率(%)','第一人年齡減第二人年齡','年長方台華華改口','第一人順應係數','第二人順應係數','配對來源','第一人對第二人的記憶_交談前','第一人對第二人的記憶_交談後','第二人對第一人的記憶_交談前','第二人對第一人的記憶_交談後','第一人年初場域慣例(%)','第二人年初場域慣例(%)','首句移除當下記憶及慣例後台語機率(%)','第二句移除當下記憶及慣例後台語機率(%)'],...events.map(([a,b,c],i)=>[year?seed:202611,year,here().calendar,allYear?null:batch+1,events[i].event+1,names[events[i].d],...part(a),...part(b),Math.ceil(a.h/30),Math.ceil(b.h/30),+(events[i].d>=2&&a.age>=6&&b.age>=6&&Math.ceil(a.h/30)!==Math.ceil(b.h/30)),+(a.code>0&&b.code>0),c.id,turnLanguage(c.code),a.chance,b.chance,c.chance,c.ifM,c.ifT,a.age-b.age,+isSwitch([a,b,c]),a.susceptibility,b.susceptibility,...pairFields(events[i])])])
+}
+function chartPNG(){
+ hover=-1;chart();
+ const c=document.createElement('canvas'),g=c.getContext('2d'),cv=$('plot'),s=2,w=Math.max(mode==='layers'?960:730,cv.clientWidth+50),h=Math.max(232,cv.clientHeight);
+ c.width=w*s;c.height=(h+150)*s;g.scale(s,s);g.fillStyle='#fff';g.fillRect(0,0,w,h+150);g.fillStyle='#20243d';g.font='bold 19px sans-serif';
+ g.fillText('台語世代模擬室　'+$('view').selectedOptions[0].textContent,24,32);g.font='14px sans-serif';g.fillStyle='#555f75';
+ g.fillText('第 0 年為 2026 年現況推估　'+presetName(p)+'　隨機種子 '+seed+(ref?'　虛線對照為'+presetName(ref.p):''),24,58);
+ let x=25;
+ for(let k of views[mode].filter(k=>!hidden.has(k))){g.fillStyle=keys[k][1];g.fillRect(x,81,16,3);g.fillText(keys[k][0],x+22,87);x+=g.measureText(keys[k][0]).width+40}
+ g.drawImage(cv,20,103,w-44,h);g.fillStyle='#65708a';g.font='13px sans-serif';g.fillText(mode==='goals'?`模擬第 ${year} 年　｜　點線目標　能說台語人口 ${fmt(goals.able)}・跨社區雙向台語對話 ${fmt(goals.bridge)}（假設）`:'虛擬人口情境模擬　｜　橫軸為模擬年度，圓點為第 '+year+' 年。',24,h+131);
+ c.toBlob(blob=>{if(blob)download('台語模擬_趨勢圖.png',blob);else msg('無法產生圖片')})
+}
+function state(){return {model:'taigi-generations-v1',revision:'2.0',scene:{heatMode:$('heatMode').value,batch,autoSwap,focusId,density,exampleMode},baseYear:current.baseYear,languageCensus:current.censusYear,goals,params:p,seed,years,year,mode,reference:ref?.p||null}}
+function loadState(s){
+ if(!s||!s.params)throw Error('format');
+ const restored=s.goals??ideal1915;
+ if(!goalKeys.every(k=>Number.isFinite(restored[k])&&restored[k]>=.1&&restored[k]<=100&&Math.abs(Math.round(restored[k]*10)-restored[k]*10)<1e-6))throw Error('goals');
+ if(!s.revision){s.params={link:0,...s.params};if(s.reference)s.reference={link:0,...s.reference}}
+
+ if(![undefined,'1.0','1.1','1.2','1.3','1.4','2.0'].includes(s.revision))throw Error('revision');
+ if(s.revision!=='2.0'){
+  const classic=a=>({...a,...casDefaults,...noFeedback});
+  s.params=classic(s.params);if(s.reference)s.reference=classic(s.reference)
+ }
+ if(!['1.3','1.4','2.0'].includes(s.revision)){
+  const upgrade=obj=>({ageBias:defaults.ageBias,mandarin:defaults.mandarin,downward:defaults.downward,...obj});
+  s.params=upgrade(s.params);if(s.reference)s.reference=upgrade(s.reference)
+ }
+ function check(obj){return obj&&ranges.every(k=>Number.isInteger(obj[k])&&obj[k]>=configs[k].min&&obj[k]<=configs[k].max)}
+ if(!s||s.model!=='taigi-generations-v1'||!check(s.params)||(s.reference&&!check(s.reference))||!Number.isInteger(s.seed)||s.seed<1||s.seed>99999999||![10,20,30,50,80,100].includes(s.years)||!Number.isInteger(s.year)||s.year<0||s.year>s.years||!Object.hasOwn(views,s.mode))throw Error('format');
+ const copy=v=>Object.fromEntries(ranges.map(k=>[k,v[k]]));
+ pause();goals={able:restored.able,bridge:restored.bridge};p=copy(s.params);seed=s.seed;years=s.years;year=s.year;
+ const view=s.scene||{};
+ $('heatMode').value=['use','norm','variant','form'].includes(view.heatMode)?view.heatMode:'use';
+ pendingPreview=false;batch=Number.isSafeInteger(view.batch)&&view.batch>=0&&view.batch<10000000?view.batch:0;
+ density=[0,1,2,3].includes(view.density)?view.density:0;
+ focusId=Number.isInteger(view.focusId)&&view.focusId>0&&view.focusId<5000?view.focusId:0;
+ autoSwap=typeof view.autoSwap==='boolean'?view.autoSwap:!reduced.matches;
+ exampleMode=view.exampleMode===true;
+ ref=s.reference?{p:copy(s.reference)}:null;$('view').value=mode=s.mode;hidden.clear();sync();recalc(true)
+}
+$('file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>100000)throw Error();const state=JSON.parse(await file.text());loadState(state);msg(state.revision==='2.0'?'已載入情境與場景設定':'已重現舊版設定。可在「複雜自適應系統」開啟新增回饋。')}catch{msg('請選用本模擬室匯出的情境 JSON 檔')}finally{e.target.value=''}};
+async function offline(){
+ try{
+  let doc;
+  if(window.OFFLINE_MODE){doc=offlineTemplate}
+  else{
+   const [html,css,model,town,app]=await Promise.all(['index.html','style.css','model.js','village.js','app.js'].map(async name=>{const r=await fetch('./'+name);if(!r.ok)throw Error();return r.text()}));
+   doc=html.replace('<link rel="stylesheet" href="./style.css">',()=>'<style>'+css+'</style>');
+   for(const [n,src] of [['model',model],['village',town],['app',app]]){
+    const block='<script>'+src.replace(/<\/script/gi,'<\\/script')+'<'+ '/script>';
+    doc=doc.replace('<script src="./'+n+'.js"><'+'/script>',()=>block)
+   }
+   doc=doc.replace('<body>','<body><script id="settings">window.OFFLINE_MODE=true;<'+ '/script>')
+  }
+  doc=doc.replace(/<script id="settings">[\s\S]*?<\/script>/,()=>'<script id="settings">window.OFFLINE_MODE=true;window.INITIAL='+JSON.stringify(state())+';<'+ '/script>');
+  download('台語世代模擬室.html',doc,'text/html;charset=utf-8')
+ }catch{msg('下載失敗，請確認網路連線後重試')}
+}
+const actions={cells:cellsCSV,baseline:baselineCSV,years:yearsCSV,agents:agentCSV,pairs:()=>pairCSV(),allPairs:()=>pairCSV(true),chart:chartPNG,save:()=>download('台語世代模擬室_情境.json',JSON.stringify(state(),null,2),'application/json'),load:()=>$('file').click(),offline};
+all('[data-action]').forEach(b=>b.onclick=()=>{menu(false);flush();actions[b.dataset.action]()});
+function quant(a,t){const v=a.filter(n=>n!=null).sort((a,b)=>a-b);if(!v.length)return null;const i=(v.length-1)*t;return v[Math.floor(i)]+(i%1)*(v[Math.ceil(i)]-v[Math.floor(i)])}
+let experimentId=0;
+$('dialog').addEventListener('close',()=>experimentId++);
+$('ensemble').onclick=()=>{
+ flush();popup('重複試驗',`<p>第 0 年固定，從第 1 年起改變種子。從種子 ${seed} 起，每次加 1，重複模擬至第 ${years} 年。${ref?'目前與對照情境使用配對的種子。':''}表格會顯示最後一年的中位數與第 10、90 百分位數。</p><div class="actions"><div class="selectbox"><select id="runs" aria-label="重複次數"><option value="10">10 次</option><option value="30" selected>30 次</option><option value="50">50 次</option></select></div><button class="primary" id="runBatch">開始試驗</button></div><div id="batchOutput"></div>`);
+ $('runBatch').onclick=async()=>{
+  $('runBatch').disabled=true;$('runs').disabled=true;const id=++experimentId,ver=version,n=+$('runs').value,rr=[],kk=[...views.main,...views.population,'bridge','opening',...views.trans,...views.layers,...views.switches,...views.matched,...views.following,...views.adapt,...districts,'variant'];
+  $('batchOutput').innerHTML='<progress id="progress" max="'+n+'" value="0"></progress><small id="count"></small>';
+  for(let j=0;j<n;j++){
+   await new Promise(resolve=>setTimeout(resolve,10));if(experimentId!==id||!$('dialog').open||ver!==version)return;
+   const s=(seed-1+j)%99999999+1;
+   const trial=simulation(p,s,years,false)[years],control=ref?simulation(ref.p,s,years,false)[years]:null;
+   rr.push({trial,control,s});$('progress').value=j+1;$('count').textContent='已完成 '+(j+1)+'／'+n+' 次'
+  }
+  const cell=(k,part)=>{
+   const a=rr.map(row=>row[part][k]),len=a.filter(v=>v!=null).length;
+   return `<tr><td>${keys[k][0]}${part==='control'?'（對照）':''}</td><td>${len}</td><td>${fmt(quant(a,.1))}</td><td>${fmt(quant(a,.5))}</td><td>${fmt(quant(a,.9))}</td></tr>`
+  };
+  $('batchOutput').innerHTML=`<h3>第 ${years} 年的分布</h3><div class="notice">最後一年兩項目標同時達標　${rr.filter(a=>meets(a.trial,goals)).length}／${n} 次${ref?'，對照組 '+rr.filter(a=>meets(a.control,goals)).length+'／'+n+' 次':''}</div><div class="tablebox"><table><tr><th>指標</th><th>有效次數</th><th>P10</th><th>中位數</th><th>P90</th></tr>${kk.map(k=>cell(k,'trial')+(ref?cell(k,'control'):'')).join('')}</table></div><p>分位數只呈現模型的隨機差異。分母為零的試驗排除於該項統計之外。</p><button class="outline" id="batchSave">匯出每次試驗 CSV</button>`;
+  $('batchSave').onclick=()=>csv('重複試驗',[['種子','組別','年度',...kk.map(k=>keys[k][0]+'(%)'),'能說台語人口目標(%)','跨社區雙向對話目標(%)','兩項同時達標(1為是)',...ranges.map(k=>configs[k].label)],...rr.flatMap(row=>(ref?['trial','control']:['trial']).map(key=>[row.s,key==='trial'?'目前':'對照',years,...kk.map(k=>row[key][k]),goals.able,goals.bridge,+meets(row[key],goals),...ranges.map(k=>(key==='trial'?p:ref.p)[k])]))]);
+  $('runBatch').disabled=false;$('runs').disabled=false
+ }
+};
+
+$('guide').onclick=()=>{
+ flush();popup('台語世代模擬室・模型說明',`<div class="notice">這是探索機制的代理人模型。第 0 年以 2026 年人口結構及 2020 年普查的語言資料推估。第 1 年起模擬不同條件下的變化。復振理想值參照 1915 年戶口調查。</div><button class="link" id="guideBase">查看起點數據、推估方法與限制</button>
+ <details><summary>複雜自適應系統的演算法</summary>${casMethod()}</details>
+ <h3>復振理想值與介入條件</h3><p>台語在日治前期具有通用語功能。以 1915 年常用或副用台語的人口比例 85.3% 作為人口普及的參照，另訂 50% 為跨社區雙向台語對話的假設目標。目標只用於評估。左側「跨社區優先講台語」才會直接改變居民的語言選擇。</p><button class="link" id="guideHistory">檢視史料、計算方法與限制</button>
+ <h3>如何進行一次比較</h3><p>在「情境比較」保留目前設定，調整一個參數，再按「開始模擬」或拖曳時間軸。折線圖畫出完整模擬期，圓點代表選取年度。實線為目前結果，虛線為對照。各組共用第 0 年的居民與對話。參數從第 1 年起影響互動，年末更新口說能力和使用習慣。若調整口說門檻，第 1 年起的分類標準也會改變。</p>
+ <p>點選場景中的任一對居民，就能查閱發話紀錄。選「查看個人歷程」可比較個人與同戶成員的歷年變化。紫色代表台語，橘色代表華語。每輪呈現三句對話，人物下方是兩人的年齡，三個色點依序代表每一句的語言。播放鍵控制年度，每兩輪推進一年。「自動換組」讓同一年也能觀察不同居民。點選人物可在場景跟隨同一位居民。切換情境或調整參數時，若在第 0 年會移至第 1 年。</p>
+ <details><summary>人口、家庭與互動網絡</summary><p>模型設有四個社區，各有 30 戶。起始人口依 2026 年的年齡結構配置，將居民依年齡排序，分為三等份，每戶由各組相同順位者組成。這是為了觀察跨代互動所做的簡化。每年年末全體增齡一歲，年滿 90 歲者退出，原戶加入一名新生兒。居民編號跟隨個人，家庭編號固定。居民在不同年齡會改變參與的場域。</p>
+ <p>每年每位 3 歲以上居民發起四次家庭、四次社區交流。3 至 17 歲者另有七次校園互動，與同學或 25 至 59 歲的成人交談。師生互動由成人先發話。18 至 64 歲者另有四次職場互動。每次對話由甲開口、乙回答、甲再回話。若乙未滿 3 歲，只聽第一句，這段對話在此結束。跨社區雙向對話與家庭兒少回應均依前兩句判定。每一句都計入發話、接觸與年末學習。互動為抽樣單位，無法換算成實際談話時數。</p>
+ <p>家庭以戶為單位。家庭外的對象依一般抽選及前一年的互動關係配對。第 0 年固定採用種子 202611。第 1 年起按照設定的種子抽樣。改變祖孫互動、跨區機會或教學等參數，可能改變配對對象。每年將完成三句的模擬對話另行打散，逐批顯示。第一批優先涵蓋各場域。後續動態分配每批選看十段，同一居民每批只出現一次，每區至多三組，若少於四組則繼續補抽。也可指定每區顯示一至三組。「看模擬改口案例」才會特別挑出改口對話。年度統計使用全部互動，畫面上的組數只代表本批樣本。人物外觀為示意。</p></details>
+ <details><summary>台灣調查與起始條件</summary><p>2020 年普查的 6 歲以上本國籍常住人口中，31.7% 主要使用台語，54.3% 次要使用台語。按出生世代推移六年，以 2026 年人口加權後，推估主要使用 ${fmt(current.main)}、次要使用 ${fmt(current.secondary)}。詳細方法見「起點依據」。</p>
+ ${ageTable}
+ <p>假定兩類互斥。主要使用者的口說能力在 0.77–0.99 間均勻抽樣，使用習慣為 0.65–0.97。次要使用者依序為 0.28–0.68、0.12–0.38，其餘居民為 0.04–0.22、0.02–0.10。未滿 6 歲者以年齡乘上 0.06 與 0.045 初始化。這些換算區間都是研究假設。</p></details>
+ <details open><summary>年齡、華語順應與改口</summary>
+ <p>2020 年普查中，6–14 歲主要使用台語的人口占 7.4%，65 歲以上占 65.9%。這是出生世代與當時社會環境共同呈現的差異。Sandel、Chao 與 Liang（2006）訪談台灣家長，記錄家長面對長輩、同輩與兒童時不同的語言選擇。de Bruin 與 Shiron（2024）的保加利亞語與英語雙語實驗也顯示，前一句的語言轉換會影響下一位說話者的語言選擇。模型將華語順應的方向、年齡差的效果及各項係數列為待驗證的假設。</p>
+ <p>年齡效果 ＝ 1.6 × 年齡影響強度 ×（發話者實歲 − 40）／40。每年增齡後重新計算。起始世代差異已藉普查分組引入，另加的年齡效果可能放大差距。可設為 0 做敏感度比較。</p>
+ <p>每位居民有固定的華語順應係數 U，依個人編號在 0.65 至 1.35 之間均勻抽取。G 為自身年齡減去對方年齡，除以 40 後限制在 0 到 1 之間。</p>
+ <div class="noteBox">剛聽到華語時，華語順應效果 ＝ U ×（1.1 × 聽到華語就跟著講的強度 ＋ 1.55 × 對年幼者的華語順應強度 × G）。其餘情況設為 0。</div>
+ <p>一般語言順應會使人傾向使用前一句的語言。社會壓力另對所有發話生效。第三句還會延續自己的第一句選擇，首句為台語時加 0.55，華語時減 0.55。全體順應以第二、三句中前一句為華語者作分母。改口率只看年長方先講台語的對話，按較年輕者回應的語言分組，再看年長方第三句。</p>
+ <p>「同組對話比較」針對每一段年長方先講台語的對話，分別代入兩種第二句，計算第三句使用華語的平均機率。這可排除兩組對話人物不同造成的差異，結果限於本模型假設。</p></details>
+ <details><summary>每次如何選擇語言</summary><p>每位居民具有口說能力 P、台語使用習慣 H、變體 B 傾向 V，三者都介於 0 和 1 之間。百分比參數除以 100 後代入。每次選用台語的機率為 P<sup>0.65</sup> × 1／(1 + exp(−Z))，其餘機率選用華語。</p>
+ <div class="noteBox">Z ＝ −0.65 ＋ 3(H − 0.35) ＋ 1.38(P − 0.42) ＋ 場域效果 ＋ 個人差異 ＋ 1.48 × 順應程度 × (對方訊號 − 0.4) ＋ 政策效果 − 1.85 × 華語壓力 ＋ 兒少回應效果 ＋ 年齡效果 − 華語順應效果 ＋ 第三句延續效果 ＋ 對話記憶效果 ＋ 場域慣例效果</div>
+ <p>發話時的對方訊號是聽者的 H，回應時改用上一句的語言（台語為 1、華語為 0）。未滿 18 歲者聽到台語後，回應效果為鼓勵強度的兩倍。個人差異在 −1.075 到 1.075 間均勻抽樣，終生固定。</p>
+ <ul><li>家庭有兒少參與時，場域效果為 3.2 × (家庭強度 − 0.42)，其餘家庭對話為 0.48。</li><li>師生配對機率為 0.18 ＋ 0.55 × 沉浸強度。配對後以沉浸強度為機率進行沉浸互動，其效果為 1.25 ＋ 2 × 沉浸強度，一般校園互動為 −1.1 ＋ 2.7 × 同儕風氣。</li><li>社區為 −0.95 ＋ 1.9 × 社區環境 ＋ 1.15 × 民間復振，職場為 −1.1 ＋ 2.1 × 職場環境。在這兩個場域，雙方皆滿 6 歲且來自不同社區時，兩人各自的場域效果再加上 1.8 × 跨社區優先講台語的強度。</li><li>政策強度由第 0 年的 35% 在設定年數內線性調整至指定值，家庭效果為當年強度的 0.35 倍，其餘為 1.05 倍。</li></ul></details>
+ <details><summary>如何學習、流失與改用台語變體</summary><p>用 E 表示全年聽到的台語比率，S 表示全年說出的台語比率。分母為零時學習式按 0 計算。O 為每人固定的資源取得程度，從 0.06 至 1 均勻抽取。F 為當年政策強度，R 為民間復振，M 為媒體接觸。課程量 C 在未滿 3 歲時為 0，3 至 17 歲為 0.56 × 沉浸強度，成人為 0.46 × 成人學習資源。</p>
+ <div class="noteBox">支援量 D ＝ (0.18M ＋ 0.12R ＋ C × (0.8 ＋ 0.4F)) × O<br>學習量 L ＝ 年齡係數 × (0.28 ＋ 0.93O) × (0.78E ＋ 0.42S ＋ D)<br>次年 P ＝ P ＋ L(1 − P) − 流失上限 × P × (1 − 0.7E) × (1 − 0.6S)</div>
+ <p>學習的年齡係數依未滿 6 歲、6–17 歲和成人分別為 0.58、0.34、0.097。使用習慣每年向目標值移動，兒少調整 32%，成人調整 12.5%。</p>
+ <div class="noteBox">目標值 ＝ 0.52S ＋ 0.34E ＋ 0.21D ＋ 0.11F ＋ (0.11R ＋ 0.09M) × O ＋ 0.08 × (1 − 華語壓力)</div>
+ <p>在台語發話中，選 B 的基礎機率為 V ＋ 轉用機率 × (1 − V)，再依「複雜自適應系統的演算法」加入在地變體慣例。6 歲以上者起始 V ＝ 0.72 − 0.006 × 年齡 ＋ 均勻擾動（±0.22），其餘為 0.5。當年聽到台語者的 V 朝聽到的 B 比率調整，兒少調整 42%，成人調整 18%，另加 0.14 × (吸引力 − 0.5) × V × (1 − V)。各狀態與習慣目標皆限制於 0 到 1。</p></details>
+ <details><summary>如何解讀統計與限制</summary><p>主要使用台語人口以 6 歲以上為分母，兒童另計 6–14 歲，模型以年初使用習慣 H ≥ 0.5 辨認。整體發話率涵蓋所有發話。兒少發話率限 6 至 17 歲。能說台語人口採年初口說能力達門檻者占 6 歲以上人口的比率。家庭輸入分母為成人對 6 至 17 歲家人的全部發話。回應率分母只包括成人對 6–17 歲家人先講台語的家庭對話。成人在此指 18 歲以上。</p>
+ <p>畫面可分辨一人先講台語、另一人以華語回應的情況。單一話輪限定台語或華語，暫未處理同一話輪內的跨語混用、客語、原住民族語或其他語言。模型中的人口年齡分布、家戶結構與語言能力門檻均經簡化。升降幅度取決於假設，無法據此推估全台未來人口或政策的因果效果。</p>
+ <p>「重複試驗」呈現不同種子的結果分布。若要檢驗參數敏感度，可固定一組對照，逐一調整參數後重跑。年度 CSV 含各項參數，情境 JSON 可重現目前設定與對照組。</p></details>
+ <h3>資料來源與研究依據</h3>
+ <ol>${sourceList}
+ <li><a href="https://doi.org/10.1080/01434630608668544" target="_blank" rel="noopener">Sandel、Chao 與 Liang（2006）</a>。台灣家庭的跨世代語言轉移與語言順應。</li>
+ <li><a href="https://pubmed.ncbi.nlm.nih.gov/38095954/" target="_blank" rel="noopener">de Bruin 與 Shiron（2024）</a>。雙語實驗中前一句話對語言轉換的影響。台灣的台華語順應強度仍需在地對話資料估計。</li>
+ <li><a href="https://ich.unesco.org/doc/src/00120-EN.pdf" target="_blank" rel="noopener">聯合國教科文組織（2003）</a>。代間傳承、使用場域、新媒體與教育資源。</li>
+ <li><a href="https://doi.org/10.1073/pnas.1703509114" target="_blank" rel="noopener">Kandler 與 Steele（2017）</a>。語言轉移模型的機制與解讀限制。</li>
+ <li><a href="https://doi.org/10.1075/lplp.00055.tem" target="_blank" rel="noopener">Templin（2020）</a>。家庭、教育與成人學習在語言政策模型中的作用。</li>
+ <li><a href="https://doi.org/10.1103/PhysRevE.73.046118" target="_blank" rel="noopener">Baxter 等人（2006）</a>。藉由發話與接觸觀察語言變體的變化。</li></ol>
+ <small>模型版本 2.0。人口結構、語言分組與歷史目標依上列資料設定。行為規則與係數皆為模型假設。所有計算都在瀏覽器中執行。</small>`);$('guideHistory').onclick=historyInfo;$('guideBase').onclick=baseInfo
+};
+if(window.INITIAL)loadState(window.INITIAL);
+})();
+</script>
+</body></html>

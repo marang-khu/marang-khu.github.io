@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="台語佇厝裡、學校、社區佮職場按怎變化？家己調條件，觀察360个居民講話、換話佮共台語傳落去ê過程。">
+  <title>台語變遷模擬｜Marang Khu</title>
+<style id="mk-site-style">
+:root {
+  --ink: #2f2a24;
+  --muted: #5f5a52;
+  --navy: #1f3b57;
+  --green: #6b8548;
+  --paper: #ffffff;
+  --line: #e6dccb;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+  color: var(--ink);
+  background: #f7f6f2;
+}
+
+/* Header / navigation */
+.mk-header {
+  position: relative;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(255,255,255,.98);
+  border-bottom: 1px solid #e9e5dd;
+}
+
+.mk-header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.mk-brand {
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mk-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mk-dropdown {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.mk-dropdown > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: #514c45;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mk-dropdown > summary::-webkit-details-marker { display: none; }
+
+.mk-dropdown > summary::after {
+  content: "▾";
+  font-size: 11px;
+  opacity: .7;
+  transition: transform .16s ease;
+}
+
+.mk-dropdown[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+/* Hover only highlights. It does NOT open the menu. */
+.mk-dropdown > summary:hover,
+.mk-nav-link:hover {
+  background: #f2f5ee;
+  color: var(--navy);
+}
+
+.mk-dropdown > summary:focus-visible,
+.mk-nav-link:focus-visible,
+.mk-dropdown-menu a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(31,95,139,.18);
+}
+
+.mk-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 1200;
+  min-width: 188px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #e3ddd3;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(40,40,40,.14);
+}
+
+.mk-dropdown-menu li { margin: 0; padding: 0; }
+
+.mk-dropdown-menu a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #2f2a24;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mk-dropdown-menu a:hover {
+  background: #f5f7f2;
+  color: var(--navy);
+}
+
+.mk-nav-link {
+  display: inline-block;
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: #514c45;
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.site-footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 30px 24px 48px;
+  color: #777168;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .mk-header-inner {
+    padding: 14px 16px;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .mk-nav { gap: 3px; }
+  .mk-dropdown > summary,
+  .mk-nav-link { padding: 8px 9px; font-size: 15px; }
+  .mk-dropdown-menu { left: auto; right: 0; min-width: 176px; }
+}
+
+@media (max-width: 480px) {
+  .mk-header-inner { flex-direction: column; align-items: stretch; }
+  .mk-nav { justify-content: flex-start; }
+  .mk-dropdown-menu { left: 0; right: auto; }
+}
+
+/* v7 hardening: header must render correctly even without external assets */
+.mk-header, .mk-header * { box-sizing: border-box; }
+.mk-dropdown > summary { list-style: none !important; }
+.mk-dropdown > summary::-webkit-details-marker { display: none !important; }
+.mk-dropdown > summary::marker { content: ""; }
+.mk-dropdown:not([open]) > .mk-dropdown-menu { display: none !important; }
+.mk-dropdown[open] > .mk-dropdown-menu { display: block !important; }
+.mk-brand:link, .mk-brand:visited { color: #1f3b57; text-decoration: none; }
+.mk-nav-link:link, .mk-nav-link:visited { color: #514c45; text-decoration: none; }
+
+</style>
+<style id="taigi-shift-style">
+:root { --ts-tab-height: 3.65rem; --ts-olive:#456638; --ts-teal:#225e57; }
+.mk-nav .mk-dropdown:last-child>.mk-dropdown-menu { right: 0; left: auto; }
+.mk-nav [aria-current=page] { color:var(--ts-olive); background:#f1f5ed; font-weight:700; }
+.ts-wrap { max-width:1080px; margin-inline:auto; padding-inline:24px; }
+.ts-banner {
+  display:grid; align-items:center; width:100%; min-height:clamp(144px,14vw,198px);
+  background-color:#f5f5ee;
+  background-image:linear-gradient(90deg,#f7f7ef 0%,rgba(249,249,242,.96) 24%,rgba(249,249,242,.76) 42%,rgba(249,249,242,.05) 68%),url("/assets/images/site-cover.png");
+  background-size:100% 100%,cover; background-position: center,center 44%;
+}
+.ts-banner .ts-wrap { width:100%; padding-block:1.75rem; }
+.ts-banner p { margin:0 0 .56rem; font-size:.94rem; color:var(--ts-olive); font-weight:700; letter-spacing:.12em; }
+.ts-banner h1 { margin:0; line-height:1.26; font-size:clamp(1.9rem,3.2vw,2.75rem); color:var(--navy); letter-spacing:.06em; }
+.ts-main { min-height:70vh; }
+.ts-main [hidden] { display:none!important; }
+.ts-main :is(a,button,summary):focus-visible, .ts-replies input:focus-visible+span { outline:3px solid #2b7293; outline-offset:3px; }
+.ts-strip { position:sticky; top:0; z-index:100; background:#fff; border-block:1px solid #e3e4da; }
+.ts-tabs { height:var(--ts-tab-height); display:grid; grid-template-columns:1fr 1fr; }
+.ts-tabs a { position:relative; display:flex; align-items:center; justify-content:center; gap:.65rem; color:#545d64; font-size:1.125rem; font-weight:700; text-decoration:none; letter-spacing:.15em; }
+.ts-tabs a[aria-selected="true"] { color:var(--ts-olive); background:linear-gradient(0deg,#f2f6ef,white 90%); }
+.ts-tabs a[aria-selected="true"]::after { content:""; position:absolute; bottom:-1px; left:0; right:0; height:4px; background:var(--green); }
+.ts-tabs a:hover { background-color:#f4f7f1; color:var(--navy); }
+.ts-tabs svg { width:1.28em; height:1.28em; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linejoin:round; stroke-linecap:round; }
+.ts-tabs a:focus-visible { outline-offset:-4px!important; }
+#guide,#simulation { scroll-margin-top: calc(var(--ts-tab-height) + 2px); }
+#guide { padding-block:clamp(20px,3vw,40px) 10px; line-height:1.88; font-size:1.0625rem; }
+#guide h2 { color:var(--navy); margin:0 0 12px; font-size:clamp(1.3rem,2vw,1.55rem); letter-spacing:.025em; line-height:1.45; }
+#guide p { margin:.55em 0 0; }
+#guide p,#guide li,#guide dd { text-wrap:pretty; }
+#guide strong,#guide dt { color:var(--navy); }
+#guide .ts-example { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(330px,1fr); align-items:center; gap:clamp(24px,4vw,58px); margin-bottom:32px; }
+#guide .ts-intro h2 { font-size:clamp(1.45rem,2.38vw,1.88rem); text-wrap:balance; }
+.ts-demo { background:#fff; padding:22px 25px; border:1px solid var(--line); border-radius:18px; box-shadow:0 5px 22px rgba(50,50,40,.045); }
+.ts-speaker { display:flex; align-items:center; gap:8px; }
+.ts-demo :is(.ts-speaker,legend) span { color:var(--muted); margin-left:4px; font-size:.9rem; }
+.ts-speaker strong { position:relative; margin-left:12px; color:#5031b4!important; background:#f0ecff; border-radius:12px; padding:2px 16px; }
+.ts-speaker strong::before { content:""; position:absolute; width:12px; height:12px; transform:rotate(45deg); top:calc(50% - 6px); left:-4px; background:inherit; }
+.ts-demo fieldset { border:0; padding:0; min-width:0; margin:16px 0 0; }
+.ts-demo legend { padding:0; margin-bottom:7px; font-size:1rem; }
+.ts-demo legend b { font-size:1.0625rem; }
+.ts-replies { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.ts-replies label { cursor:pointer; position:relative; }
+.ts-replies input { position:absolute; width:1px; height:1px; opacity:0; }
+.ts-replies span { display:flex; align-items:center; justify-content:center; min-height:44px; padding:6px; border-radius:10px; border:1px solid #d1d7dc; color:#424951; font-size:1rem; font-weight:700; }
+.ts-replies input[value=tai]:checked+span { color:#4d31ab; background:#f0ebff; border-color:#654ac7; }
+.ts-replies input[value=mand]:checked+span { color:#994309; background:#fff1e3; border-color:#c26628; }
+.ts-replies label:hover span { border-color:var(--navy); }
+.ts-replies span::before { content:""; width:11px; height:11px; margin-right:8px; border:1.5px solid currentColor; border-radius:50%; }
+.ts-replies input:checked+span::before { background:currentColor; box-shadow:inset 0 0 0 2px #fff; }
+.ts-prob { display:flex; align-items:baseline; justify-content:space-between; gap:5px; margin:13px 0 4px; font-size:1rem; }
+#switch-prob { color:#a94b10; font-size:1.47rem; font-weight:700; line-height:1.6; font-variant-numeric:tabular-nums; }
+.ts-meter { height:9px; background:#f1ede5; border-radius:8px; overflow:hidden; }
+.ts-meter i { width:73.4%; height:100%; display:block; border-radius:8px; background:#dc772d; transition:width .22s ease; }
+#guide .ts-demo p { font-size:.9rem; color:var(--muted); line-height:1.7; margin-top:12px; }
+.ts-manual,.ts-notes { background:var(--paper); border:1px solid #e6e1d7; border-radius:19px; }
+.ts-manual { padding:clamp(20px,3vw,34px); }
+.ts-steps,.ts-copy ol { padding-left:1.45em; margin:12px 0; }
+.ts-steps li,.ts-copy li { padding-left:.25em; margin-bottom:10px; }
+.ts-steps li::marker,.ts-copy li::marker { font-weight:700; color:var(--ts-olive); }
+.ts-start { display:inline-flex; align-items:center; justify-content:center; min-height:46px; margin-top:.45rem; background:#47663b; color:#fff; border-radius:10px; padding:7px 23px; text-decoration:none; font-size:1.02rem; font-weight:700; }
+.ts-start:hover { background:#344f2c; }
+.ts-index { margin:32px 2px 18px; }
+#guide .ts-index h2 { margin:0; }
+.ts-index p { color:var(--muted); }
+.ts-notes details+details { border-top:1px solid #e6e1d7; }
+.ts-notes details { scroll-margin-top:calc(var(--ts-tab-height) + 16px); }
+.ts-notes summary { display:flex; align-items:center; justify-content:space-between; gap:1em; color:var(--navy); font-weight:700; font-size:1.14rem; line-height:1.55; list-style:none; cursor:pointer; padding:20px clamp(18px,3vw,32px); }
+.ts-notes summary::-webkit-details-marker { display:none; }
+.ts-notes summary::after { content:""; width:.56em; height:.56em; flex-shrink:0; margin:0 6px 4px 0; border:solid var(--green); border-width:0 2px 2px 0; transform:rotate(45deg); }
+.ts-notes details[open] summary::after { transform:rotate(225deg); margin-top:8px; }
+.ts-notes summary:hover,.ts-notes details[open] summary { color:var(--ts-olive); }
+.ts-copy { padding:0 clamp(18px,3vw,32px) 24px; }
+#guide .ts-copy>:first-child { margin-top:0; }
+.ts-copy dl { display:grid; grid-template-columns:minmax(9rem,22%) 1fr; margin:14px 0 0; }
+.ts-copy dt,.ts-copy dd { border-top:1px solid #e7e8de; margin:0; padding:11px 0; }
+.ts-copy dt { font-weight:700; padding-right:1em; }
+.ts-references { padding:30px 2px 12px; }
+.ts-references ul { padding-left:1.2em; line-height:1.8; }
+.ts-references li { margin-bottom:6px; }
+.ts-references li a,.site-footer a { text-underline-offset:.23em; color:var(--ts-teal); }
+.site-footer { line-height:1.7; }
+#simulation { background:#f4f6fa; height:calc(100vh - var(--ts-tab-height) - 2px); height:calc(100dvh - var(--ts-tab-height) - 2px); min-height:380px; display:flex; flex-direction:column; }
+.ts-tools { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:2.85rem; padding:0 clamp(14px,2vw,32px); background:#f7f8f6; border-bottom:1px solid #dde2e3; color:#4c5e60; font-size:.94rem; }
+.ts-tools-links { display:flex; align-items:center; gap:18px; }
+.ts-tools button,.ts-tools a { cursor:pointer; padding:8px 0; font:inherit; font-weight:700; color:var(--ts-olive); text-decoration:none; border:0; background:none; }
+.ts-tools :is(button,a):hover { text-decoration:underline; text-underline-offset:4px; }
+.ts-stage { position:relative; min-height:0; flex:1; }
+.ts-stage iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#fff; }
+.ts-loading { padding:20px; margin:0; position:absolute; inset:0; text-align:center; font-size:1rem; z-index:1; background:#fff; color:var(--navy); display:grid; place-content:center; pointer-events:none; }
+.ts-loading.ts-slow { inset:0 0 auto; padding:8px 12px; font-size:.94rem; background:#fff8eb; }
+html.ts-large,html.ts-large body { overflow:hidden; }
+html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; min-height:0; }
+@media(max-width:790px) {
+  #guide .ts-example { grid-template-columns:1fr; gap:20px; margin-bottom:20px; }
+  .ts-wrap { padding-inline:18px; }
+  .ts-banner { background-image:linear-gradient(90deg,#f7f7ef 1%,rgba(249,249,242,.93) 33%,rgba(249,249,242,.22) 94%),url("/assets/images/site-cover.png"); min-height:120px; }
+}
+@media(max-width:570px) {
+  :root { --ts-tab-height:3.25rem; }
+  .ts-banner .ts-wrap { padding-block:18px; }
+  .ts-banner { min-height:108px; }
+  .ts-banner p,.ts-banner h1 { text-shadow:0 1px 5px white; }
+  .ts-wrap { padding-inline:15px; }
+  .ts-tabs { padding-inline:0; }
+  .ts-demo { padding:18px; }
+  #guide { font-size:1rem; line-height:1.78; }
+  .ts-copy dl { display:block; }
+  .ts-copy dt { padding:11px 0 3px; }
+  .ts-copy dd { border-top:0; padding:0 0 12px; }
+  .ts-tools { font-size:.875rem; padding-inline:10px; }
+  .ts-tools-links { gap:12px; }
+  .ts-notes summary { font-size:1.05rem; }
+  .ts-replies span { font-size:.96rem; }
+  .ts-prob { flex-wrap:wrap; }
+}
+@media(max-width:355px) { .ts-tools { justify-content:flex-end; } .ts-tools>span:first-child { display:none; } }
+@media(max-height:480px) {
+  :root { --ts-tab-height:2.7rem; }
+  #simulation { min-height:0; }
+  .ts-tools { min-height:2.3rem; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .ts-meter i { transition:none; } }
+</style>
+</head>
+<body>
+<header class="mk-header">
+  <div class="mk-header-inner">
+    <a class="mk-brand" href="/">Marang Khu</a>
+
+    <nav class="mk-nav" aria-label="主要導覽">
+      <details class="mk-dropdown">
+        <summary>個人</summary>
+        <ul class="mk-dropdown-menu">
+          <li><a href="/個人/">個人介紹</a></li>
+          <li><a href="/個人/學歷/">學歷</a></li>
+          <li><a href="/個人/經歷/">經歷</a></li>
+        </ul>
+      </details>
+
+      <details class="mk-dropdown">
+        <summary>著作</summary>
+        <ul class="mk-dropdown-menu">
+          <li><a href="/個人/著作/學術著作/">學術著作</a></li>
+          <li><a href="/個人/著作/創作/">文學創作</a></li>
+        </ul>
+      </details>
+
+      <details class="mk-dropdown">
+        <summary>教學</summary>
+        <ul class="mk-dropdown-menu mk-teaching-menu">
+          <li><a href="/個人/教學/基礎台語課程/">基礎台語課程</a></li>
+          <li><a href="/個人/教學/台語文學史/">台語文學史</a></li>
+          <li><a href="/個人/教學/台語散文選/">台語散文選</a></li>
+          <li><a href="/個人/教學/台語小說選/">台語小說選</a></li>
+          <li><a href="/個人/教學/台語文學選讀研究/">台語文學選讀研究</a></li>
+          <li><a href="/個人/教學/語言學/">語言學</a></li>
+        </ul>
+      </details>
+
+      <details class="mk-dropdown">
+        <summary>研究</summary>
+        <ul class="mk-dropdown-menu">
+          <li><a href="/研究室/翻譯研究/">翻譯研究</a></li>
+          <li><a href="/研究室/認知佮台語文學/">認知佮台語文學</a></li>
+          <li><a aria-current="page" href="/研究室/台語變遷模擬/">台語變遷模擬</a></li>
+        </ul>
+      </details>
+    </nav>
+  </div>
+</header>
+<div class="ts-banner">
+  <div class="ts-wrap">
+    <p>迒領域台語研究室</p>
+    <h1>台語變遷模擬</h1>
+  </div>
+</div>
+<main class="ts-main">
+  <div class="ts-strip" id="ts-strip">
+    <div class="ts-tabs ts-wrap" role="tablist" aria-label="台語變遷模擬">
+      <a role="tab" href="#guide" aria-selected="true" aria-controls="guide" id="guide-tab" tabindex="0">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4.5v15C6 19 9 19 12 21c3-2 6-2 10-1.5v-15C18 4 15 4 12 6zm0 0v15"/></svg>說明
+      </a>
+      <a role="tab" href="#simulation" aria-selected="false" aria-controls="simulation" id="simulation-tab" tabindex="-1">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 17v-5m5 5V6m5 11V9"/></svg>模擬
+      </a>
+    </div>
+  </div>
+  <section id="guide" role="tabpanel" aria-labelledby="guide-tab" lang="nan-Hant-TW" tabindex="0">
+    <div class="ts-wrap">
+      <section class="ts-example" aria-labelledby="ts-question">
+        <div class="ts-intro">
+          <h2 id="ts-question">孫仔若用華語應，阿公嘛會綴咧講華語無？</h2>
+          <p>阿公用台語問孫仔「食飽未？」。孫仔欲按怎應伊？你共孫仔應話ê語言換一下，看阿公後一句改講華語ê機會有差偌濟。</p>
+          <p>佇這个模擬內底，逐个人攏會記得進前佮啥人講台語、佮啥人講華語。逐家一擺閣一擺按呢講，厝裡、學校、社區佮職場ê習慣嘛會綴咧變。這就是咱欲觀察ê「複雜自適應系統」。</p>
+        </div>
+        <div class="ts-demo">
+          <div class="ts-speaker"><b>阿公</b><span>64 歲</span><strong>食飽未？</strong></div>
+          <fieldset>
+            <legend><b>孫仔</b><span>15 歲</span>　揀一種話來應</legend>
+            <div class="ts-replies">
+              <label><input type="radio" name="reply" value="tai"><span>用台語應</span></label>
+              <label><input type="radio" name="reply" value="mand" checked><span>用華語應</span></label>
+            </div>
+          </fieldset>
+          <div class="ts-prob">
+            <label for="switch-prob">阿公改講華語ê機率</label>
+            <output id="switch-prob" aria-live="polite">73.4%</output>
+          </div>
+          <div class="ts-meter" aria-hidden="true"><i id="switch-bar"></i></div>
+          <p>這是第 0 年第 53 戶ê模擬結果。人物稱呼佮問話是舉例，機率是照這兩个人ê條件算出來ê。</p>
+        </div>
+      </section>
+      <section class="ts-manual" aria-labelledby="ts-start">
+        <h2 id="ts-start">頭一擺欲按怎試？</h2>
+        <ol class="ts-steps">
+          <li><strong>揀情境。</strong>揤頂懸正爿ê「模擬」，先用「基準情境」。電腦ê畫面，左爿通調參數，正爿通看動畫佮圖表。用手機就先揤「模擬參數」。</li>
+          <li><strong>看人講話。</strong>佇第 0 年揤「看模擬改口案例」，就會看著頂懸彼兩个人ê對話。紫色是台語，柑仔色是華語。人物下跤ê數字是歲數，三粒色點照順序代表頭一句、應話佮第三句。</li>
+          <li><strong>看時間按怎過。</strong>揤「開始模擬」，每兩輪對話就過一年。你會使揤「暫停年份」、一年一年看，嘛會使拖時間軸，跳去你欲看ê彼一年。調播放速度干焦會改變動畫ê緊慢。</li>
+        </ol>
+        <a href="#simulation" class="ts-start" data-start>來試看覓</a>
+      </section>
+      <div class="ts-index">
+        <h2>各部分ê用法</h2>
+        <p>揤標題就會使展開來看。佇模擬內底，揤參數邊仔ê說明符號，閣有較詳細ê解說。</p>
+      </div>
+      <div class="ts-notes">
+        <details open>
+          <summary>起點佮復振目標</summary>
+          <div class="ts-copy">
+            <p><strong>這馬台語ê情形。</strong>逐種情境攏對第 0 年開始。模型用 2020 年人口普查ê語言資料，配合 2026 年ê人口佮年齡分布，估算這馬ê情形。360 个模擬居民分做 120 戶，蹛佇 4 个社區。揤「起點依據」，會使看普查數字佮推估ê方法。</p>
+            <p><strong>台語做通用語。</strong>咱欲看無仝社區ê人敢會當用台語相佮講話。「復振理想值」參考日治時期 1915 年戶口調查。調查表內底共台語當做常用語抑是副用語ê人，合起來占 85.3%。模型用這个比例做「能說台語人口」ê參考目標。</p>
+            <p>另外閣設一个目標。無仝社區ê人佇社區抑是職場講話，至少一半ê對話，頭一句佮第二句攏用台語。這个 50% 是模擬ê假設，會使家己改。調目標干焦會改變判斷有達標抑無ê標準。欲改變居民講話ê條件，就揤「試跑復振情境」，抑是家己調參數。</p>
+          </div>
+        </details>
+        <details>
+          <summary>左爿ê參數欲按怎調？</summary>
+          <div class="ts-copy">
+            <p>拖滑桿抑是直接拍數字入去。每擺改了後，模型就對第 1 年閣算一擺。若原本佇第 0 年，畫面會跳去第 1 年。欲看仝款ê起點，就揤「回到第 0 年」。</p>
+            <dl>
+              <dt>複雜自適應系統</dt>
+              <dd>調看覓進前講過ê話對後一擺有偌大ê影響，閣有舊年講過話ê人今年閣再開講ê機會。逐个社區、逐个所在攏會累積家己ê用語習慣。「當年經驗的權重」愈懸，新ê經驗就愈緊改變舊習慣。</dd>
+              <dt>年齡與語言順應</dt>
+              <dd>會使調年歲對講台語ê影響，嘛會使分開看兩種情形。一種是聽著華語就綴咧講華語，另外一種是對方比家己較少年，聽伊講華語了後閣較容易改口。</dd>
+              <dt>家庭與傳承</dt>
+              <dd>調厝裡ê大人偌捷共囡仔講台語、阿公阿媽佮孫仔做伙講話ê機會，閣有囡仔聽著台語了後，敢會用台語應。</dd>
+              <dt>學校與同儕</dt>
+              <dd>調老師用台語教冊ê機會，嘛調同學佮同學用台語開講ê風氣，看這兩項對囡仔講台語各有啥物影響。</dd>
+              <dt>社區與職場</dt>
+              <dd>調佇社區佮做工課ê所在講台語有偌方便。你嘛會使調無仝社區ê人相拄著ê機會，佮見面彼陣先講台語ê意願。</dd>
+              <dt>政策與復振</dt>
+              <dd>調政策支持、實施ê時間、民間復振、成人學習佮台語媒體。「復振措施持續年數」若填 10，第 11 年起，政策支持、民間復振、成人學習佮媒體接觸就轉去基準值。進前學著ê台語佮熟似ê人攏有留落來。填 0 就一直實施到模擬結束。</dd>
+              <dt>語言選擇與變遷</dt>
+              <dd>看一个人若罕得講台語，講ê能力會退步偌緊。台語 A 佮 B 代表兩種假設ê講法，會使提來觀察新ê詞抑是新ê發音按怎傳開。</dd>
+              <dt>模擬設定</dt>
+              <dd>揀欲模擬偌濟年、設定口說能力ê門檻佮隨機種子。參數佮種子若攏仝款，就會使閣做出仝款ê結果。揤「重設」會轉去基準情境，對照組嘛會清掉。</dd>
+            </dl>
+          </div>
+        </details>
+        <details>
+          <summary>看對話，綴一个人看伊佮啥人開講</summary>
+          <div class="ts-copy">
+            <p><strong>換一批人。</strong>「動態分配」逐擺對彼一年ê對話內底抽 4 到 10 組出來。揀「每區 1 組」到「每區 3 組」，就會使固定逐个所在ê組數。「自動換組」若有開，年份停落來猶原會換人。欲慢慢仔看，就共伊切做「手動換組」，欲換人彼陣才揤交叉箭頭。</p>
+            <p><strong>看仝一段話。</strong>揤畫面頂ê人物，看頭一句是啥人講、對方按怎應、講頭一句ê人有改口無。展開「查看記憶與場域回饋」，會使看兩个人對話進前佮了後，各自記得對方較捷講啥物話。</p>
+            <p><strong>綴仝一个人。</strong>揤「在場景跟隨」，換組ê時陣就會優先揀彼个人ê對話。「查看個人歷程」會使看伊逐年講台語、聽台語ê比例佮口說能力，嘛會使看仝厝ê人。揤人物編號邊仔ê「×」就解除跟隨。</p>
+            <p><strong>看人佮人ê關係。</strong>揤「查看居民的互動網絡」，拖時間軸看伊逐年佮啥人講話。線愈粗，兩个人就愈捷講話。紫色是台語較濟，柑仔色是華語較濟。虛線表示這一年有照舊關係配對過。揤表格內底ê編號，會使換看彼个人ê網絡。</p>
+          </div>
+        </details>
+        <details>
+          <summary>圖表頂ê數字按怎看？</summary>
+          <div class="ts-copy">
+            <p>畫面頂干焦揀幾組予你看。圖表是用彼一年規年ê模擬紀錄來算。下底這三種比例，逐種算ê物件無仝。</p>
+            <dl class="ts-measures">
+              <dt>主要使用台語人口</dt><dd>6 歲以上ê人當中，有偌濟人平常時主要講台語。</dd>
+              <dt>台語發話率</dt><dd>講出來ê話當中，有偌濟句是台語。整體發話率對 3 歲算起，兒少發話率算 6 到 17 歲。</dd>
+              <dt>能說台語人口</dt><dd>6 歲以上ê人當中，有偌濟人ê口說能力有到你設定ê門檻。一个人會曉講台語，嘛有可能真少講。</dd>
+            </dl>
+            <p><strong>各年齡層佮改口。</strong>七組年齡層會使看無仝歲數ê人講台語ê情形。「年長者改講華語」看較老歲ê人先講台語，聽著對方應話了後，第三句有改講華語無。揤「同一組人換個回答」，會當固定人物佮所在，干焦換第二句ê語言來比。</p>
+            <p><strong>社區佮場域。</strong>四个社區直直排落來，橫ê是家庭、學校、社區佮職場。揤色塊看歷年變化。揀「當年台語發話率」看彼一年講ê話，揀「年末台語慣例」看歷年累積落來ê習慣。嘛會使換看變體 B。</p>
+            <p><strong>互動網絡。</strong>「再次交談」是舊年佇仝一个所在講過話，今年閣相拄著。「依關係選人」是模型照舊年ê關係揀對象。這兩項攏干焦算家庭以外ê對話。「三句同語」連家庭嘛算，三句攏講台語抑是攏講華語攏算入去。</p>
+            <p><strong>歷年變化。</strong>揀你欲看ê指標，揤圖例通共一條線收起來抑是閣叫出來。拖圖頂ê直線，動畫佮其他數字就會跳去仝一年。「台語通用語復振」看兩項目標敢有佇仝一年達標。</p>
+          </div>
+        </details>
+        <details>
+          <summary>試做一个比較，看家庭傳承有啥物影響</summary>
+          <div class="ts-copy">
+            <ol>
+              <li>先揤「重設」，閣揤「情境比較」，揀「保留目前情境作對照」。</li>
+              <li>佇「家庭與傳承」內底，共「家人對孩子講台語」對 43% 調到 80%。其他ê數字攏照舊。這个數字代表設定ê強度，實際講偌濟台語愛看模擬結果。</li>
+              <li>共時間軸拖到第 10 年，佇「歷年變化」揀「家庭傳承」，看大人佮囡仔講台語ê比例，閣看囡仔用台語應ê比例。實線是新設定，虛線是對照組。</li>
+              <li>到上尾揤「重複試驗」，揀 10、30 抑是 50 擺，閣揤「開始試驗」。模型會換種子閣做，兩組逐擺攏用仝款ê隨機種子。看上尾彼一年ê中位數佮第 10、第 90 百分位數，比看覓結果相差偌濟。</li>
+            </ol>
+            <p>若想欲單獨看新加ê回饋有啥物影響，佇「複雜自適應系統」揤「與舊版比較」。對照組會共對話記憶、照舊關係選人、場域慣例佮變體慣例這四項影響關起來。</p>
+          </div>
+        </details>
+        <details>
+          <summary>共結果存落來，後擺閣繼續</summary>
+          <div class="ts-copy">
+            <p>揤正爿頂懸ê「匯出資料」。手機頂揤下載符號。欲閣做仝一擺試驗，就揀「儲存情境 JSON」。後擺揀「載入情境 JSON」，共彼个檔案讀入來，設定、對照組佮看甲佗一年攏會轉來。</p>
+            <p>欲分析數字，揀 CSV。會使分開存起點、年度統計、社區佮場域、個人資料，嘛會使存畫面頂彼一批抑是規年完整ê三句對話。欲提圖去用，揀「趨勢圖 PNG」。欲離線操作，揀「下載離線版 HTML」。</p>
+          </div>
+        </details>
+      </div>
+      <aside class="ts-references" aria-labelledby="ts-reading">
+        <h2 id="ts-reading">資料佮研究根據</h2>
+        <p>模擬結果會綴你設定ê條件來變。咱會使提來比較無仝ê做法，袂使直接當做台灣將來ê人口預測。揤模擬器頂懸ê「模型說明」，會使看計算方法、假設佮限制。</p>
+        <ul>
+          <li><a href="https://www.twlls.org.tw/Attachment/Journal/13.2-4.pdf#page=8" target="_blank" rel="noopener">葉高華（2018），〈臺灣歷次語言普查回顧〉</a></li>
+          <li><a href="https://ws.dgbas.gov.tw/001/Upload/463/relfile/11064/230649/b2ae65e2-86fe-416a-b02c-8376e1f4f73d.pdf#page=18" target="_blank" rel="noopener">行政院主計總處，109 年人口及住宅普查總報告，表 4-1</a></li>
+          <li><a href="https://doi.org/10.1111/j.1467-9922.2009.00533.x" target="_blank" rel="noopener">Beckner 等人（2009），語言做為複雜自適應系統</a></li>
+          <li><a href="https://doi.org/10.3389/fcpxs.2023.1304448" target="_blank" rel="noopener">Charalambous 等人（2023），語言佮社交網絡按怎做伙演變</a></li>
+        </ul>
+        <a class="ts-start" href="#simulation" data-start>來做模擬</a>
+      </aside>
+    </div>
+  </section>
+  <section id="simulation" role="tabpanel" aria-labelledby="simulation-tab" tabindex="0" hidden>
+    <div class="ts-tools">
+      <span>台語世代模擬室 2.0</span>
+      <span class="ts-tools-links">
+        <a href="./simulator.html" target="_blank" rel="noopener">另開視窗</a>
+        <button id="ts-expand" type="button" aria-pressed="false">放大畫面</button>
+      </span>
+    </div>
+    <div class="ts-stage">
+      <p class="ts-loading" id="ts-loading" role="status">當咧載入模擬器…</p>
+      <iframe id="ts-frame" data-src="./simulator.html" title="台語世代模擬室 2.0，複雜自適應系統互動模擬" allowfullscreen></iframe>
+    </div>
+  </section>
+  <noscript><p class="ts-wrap">欲用模擬器，愛先共瀏覽器ê JavaScript 拍開。<a href="./simulator.html">台語世代模擬室 2.0</a></p></noscript>
+</main>
+<footer class="site-footer"><a href="mailto:formosaner@gmail.com">佮Marang Khu連繫</a></footer>
+<script id="mk-site-nav-script">
+document.addEventListener("DOMContentLoaded", function () {
+  const menus = Array.from(document.querySelectorAll("details.mk-dropdown"));
+
+  menus.forEach(function (menu) {
+    menu.addEventListener("toggle", function () {
+      if (!menu.open) return;
+      menus.forEach(function (other) {
+        if (other !== menu) other.open = false;
+      });
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    if (event.target.closest("details.mk-dropdown")) return;
+    menus.forEach(function (menu) { menu.open = false; });
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      menus.forEach(function (menu) { menu.open = false; });
+    }
+  });
+});
+</script>
+<script id="taigi-shift-tabs">
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const tabs = [$('guide-tab'), $('simulation-tab')];
+  const guide = $('guide'), simulation = $('simulation'), frame = $('ts-frame');
+  const strip = $('ts-strip'), zoom = $('ts-expand'), loading = $('ts-loading');
+  const chrome = [document.querySelector('.mk-header'), document.querySelector('.ts-banner'), strip, document.querySelector('.site-footer')];
+  let large = false, restoreRoll = false, loadTimer;
+
+  // The two conditional third-turn probabilities for the same pair, 2026 baseline, event 1818.
+  function showReply() {
+    const tai = document.querySelector('input[name="reply"]:checked').value === 'tai';
+    const rate = tai ? '21.4%' : '73.4%';
+    $('switch-prob').textContent = rate;
+    $('switch-bar').style.width = rate;
+  }
+  document.querySelectorAll('input[name="reply"]').forEach(input => input.addEventListener('change', showReply));
+  showReply();
+
+  function expand(value) {
+    large = value;
+    document.documentElement.classList.toggle('ts-large', large);
+    chrome.forEach(el => { el.inert = large; });
+    zoom.textContent = large ? '縮小畫面' : '放大畫面';
+    zoom.setAttribute('aria-pressed', String(large));
+    if (!large) strip.scrollIntoView({block:'start', behavior:'instant'});
+  }
+  function escapeKey(e) {
+    if (large && e.key === 'Escape' && !e.defaultPrevented && !e.target.closest('dialog')) {
+      expand(false);
+      zoom.focus({preventScroll:true});
+    }
+  }
+  zoom.addEventListener('click', () => expand(!large));
+  document.addEventListener('keydown', escapeKey);
+  function childDocument() {
+    try { return frame.contentDocument; } catch { return null; }
+  }
+  function loadFrame() {
+    if (!frame.hasAttribute('src')) {
+      frame.addEventListener('load', () => {
+        const doc = childDocument();
+        if (!doc?.getElementById('val-use')?.textContent.trim()) return;
+        clearTimeout(loadTimer);
+        loading.hidden = true;
+        doc.addEventListener('keydown', escapeKey);
+        if (simulation.hidden) pauseFrame();
+      });
+      loadTimer = setTimeout(() => {
+        loading.textContent = '若猶未看著模擬器，請揤「另開視窗」。';
+        loading.classList.add('ts-slow');
+      }, 12000);
+      frame.src = frame.dataset.src;
+    } else if (restoreRoll) {
+      const roll = childDocument()?.getElementById('roll');
+      if (roll?.getAttribute('aria-pressed') === 'false') roll.click();
+      restoreRoll = false;
+    }
+  }
+  function pauseFrame() {
+    const doc = childDocument();
+    const play = doc?.getElementById('play'), roll = doc?.getElementById('roll');
+    if (play?.textContent.trim() === '暫停年份') play.click();
+    if (roll?.getAttribute('aria-pressed') === 'true') {
+      roll.click();
+      restoreRoll = true;
+    }
+  }
+  function openPanel(which, moveFocus, scroll) {
+    const run = which === 1;
+    if (!run && !simulation.hidden) {
+      if (large) expand(false);
+      pauseFrame();
+    }
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === which));
+      tab.tabIndex = i === which ? 0 : -1;
+    });
+    guide.hidden = run;
+    simulation.hidden = !run;
+    if (run) loadFrame();
+    if (moveFocus) tabs[which].focus({preventScroll:true});
+    if (scroll) strip.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function select(which) {
+    const hash = which === 1 ? '#simulation' : '#guide';
+    if (location.hash !== hash) {
+      try { history.pushState(null, '', hash); } catch { location.hash = hash; }
+    }
+    openPanel(which, true, true);
+  }
+  function followTab(e, index) {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    select(index);
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', e => followTab(e, i));
+    tab.addEventListener('keydown', e => {
+      if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const targets = {ArrowLeft:1-i, ArrowRight:1-i, Home:0, End:1, ' ':i};
+      if (!Object.hasOwn(targets,e.key)) return;
+      e.preventDefault();
+      select(targets[e.key]);
+    });
+  });
+  document.querySelectorAll('[data-start]').forEach(link => link.addEventListener('click', e => followTab(e, 1)));
+  window.addEventListener('hashchange', () => openPanel(location.hash === '#simulation' ? 1 : 0, false, !!location.hash));
+  openPanel(location.hash === '#simulation' ? 1 : 0, false, !!location.hash);
+})();
+</script>
+</body>
+</html>
