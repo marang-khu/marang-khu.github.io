@@ -268,7 +268,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop,#veil{backgroun
     <p class="fixedStart">第 0 年為 2026 年現況推估。各情境共用同一起點。調整條件時會從第 0 年切到第 1 年，方便觀察變化。</p>
     <section class="idealSettings" aria-label="台語通用語復振理想值">
      <div class="idealTitle"><strong>復振理想值</strong><button id="goalInfo" class="link" title="史料與指標定義">1915 年依據 <i data-i="info"></i></button></div>
-     <div class="idealName">日治時期・台語作為台灣通用語</div>
+     <div class="idealName">日本時代・台語作為台灣通用語</div>
      <label for="targetAble">能說台語人口<span><input id="targetAble" type="number" min="0.1" max="100" step="0.1" value="85.3">%</span></label>
      <label for="targetBridge">跨社區雙向台語對話<span><input id="targetBridge" type="number" min="0.1" max="100" step="0.1" value="50">%</span></label>
      <small>人口目標參照史料。對話目標為模擬假設。</small>
@@ -1404,13 +1404,13 @@ $('tryGoal').onclick=trialPreset;
 function historyInfo(){
  const r=here();
  popup('台語作為台灣通用語',`<div class="notice">復振理想是讓不同社群的人可以用台語相互溝通。台語可以是其中一方或雙方的第二語言。各家庭仍可維持自己的慣用語。</div>
- <h3>日治前期的歷史參照</h3><p>葉高華（2018，頁 254–259）分析 1915 年第二次臨時台灣戶口調查，根據多個族群使用台語的情形，指出台語當時在台灣具有通用語地位。各地的語言生態與普及程度有別。</p>
+ <h3>日本時代前期的歷史參照</h3><p>葉高華（2018，頁 254–259）分析 1915 年第二次臨時台灣戶口調查，根據多個族群使用台語的情形，指出台語當時在台灣具有通用語地位。各地的語言生態與普及程度有別。</p>
  <table><tr><th>表一的六類人口</th><th>人數</th><th>占比</th></tr>
  <tr><td>台語為常用語</td><td>${pretty(main1915)}</td><td>${fmt(main1915*100/population1915)}</td></tr>
  <tr><td>台語為副用語</td><td>${pretty(extra1915)}</td><td>${fmt(extra1915*100/population1915)}</td></tr>
  <tr><td><strong>兩類合計</strong></td><td>${pretty(main1915+extra1915)}</td><td><strong>${fmt(ideal1915.able)}</strong></td></tr>
  <tr><td>表列總人口</td><td>${pretty(population1915)}</td><td>100%</td></tr></table>
- <p>以上依表一原始人數加總，分母限該表列入的六類人口。當時調查範圍未涵蓋全部原住民族地區。85.3% 是 1915 年表列人口中的比率。這份調查無法直接提供各場域的台語發話率，也無法代表整個日治時期。</p>
+ <p>以上依表一原始人數加總，分母限該表列入的六類人口。當時調查範圍未涵蓋全部原住民族地區。85.3% 是 1915 年表列人口中的比率。這份調查無法直接提供各場域的台語發話率，也無法代表整個日本時代。</p>
  <h3>模型如何判斷復振進度</h3>
  <p><strong>人口普及。</strong>目前目標為 ${fmt(goals.able)}。第 ${year} 年有 ${r.ableN}／${r.eligible} 位 6 歲以上居民達到口說能力門檻（${Math.round(r.cutoff)}%），占 ${fmt(r.able)}。此指標用來近似可使用台語的人口，年齡範圍與測量方法均有別於早期調查。</p>
  <p><strong>跨社區溝通。</strong>目前目標為 ${fmt(goals.bridge)}。在社區與職場，兩人都滿 6 歲且來自不同社區時，計入一次跨社區對話。第 ${year} 年共 ${r.crossN} 次，其中 ${r.crossStart} 次以台語開口，${r.crossBoth} 次前兩句都講台語，占全部跨社區對話的 ${fmt(r.bridge)}。</p>
@@ -1463,7 +1463,7 @@ const casRefs=`<li><a href="https://doi.org/10.1111/j.1467-9922.2009.00533.x" ta
 <li><a href="https://doi.org/10.1098/rsif.2007.1229" target="_blank" rel="noopener">Gross 與 Blasius（2008）</a>。個體狀態與網絡結構的共同演化。</li>
 <li><a href="https://doi.org/10.3389/fcpxs.2023.1304448" target="_blank" rel="noopener">Charalambous、Sánchez 與 Toral（2023）</a>。雙語社會的語言選擇與關係重組。</li>`;
 function casMethod(){
- return `<p>台語的使用與變體由居民間的互動累積而成。模型追蹤個人、兩人關係與各地的場域慣例。日治時期的參照值只用來評估結果。整體台語使用率由實際模擬發話加總。</p>
+ return `<p>台語的使用與變體由居民間的互動累積而成。模型追蹤個人、兩人關係與各地的場域慣例。日本時代的參照值只用來評估結果。整體台語使用率由實際模擬發話加總。</p>
  <div class="notice">第 0 年沿用 2026 年共同起點，記錄對話及各區的發話分布。第 1 年起，居民用這些經驗選擇交談對象與語言。下列參數皆為探索用假設，尚待台灣縱貫對話與社交網絡資料校準。</div>
  <h3>一段對話以後</h3>
  <p>甲對乙的記憶 m 從 0 開始。乙講台語記為 1，華語記為 −1。每段完整對話結束後，甲用乙的回答更新記憶，乙則用甲兩句話的平均訊號更新。每跨一年，既有記憶乘以 0.8。居民死亡後，移除與該居民相關的記憶與關係。未滿 3 歲者只聽，這類發話計入接觸和場域統計。</p>
@@ -2200,7 +2200,7 @@ $('ensemble').onclick=()=>{
 $('guide').onclick=()=>{
  flush();popup('台語世代模擬室・模型說明',`<div class="notice">這是探索機制的代理人模型。第 0 年以 2026 年人口結構及 2020 年普查的語言資料推估。第 1 年起模擬不同條件下的變化。復振理想值參照 1915 年戶口調查。</div><button class="link" id="guideBase">查看起點數據、推估方法與限制</button>
  <details><summary>複雜自適應系統的演算法</summary>${casMethod()}</details>
- <h3>復振理想值與介入條件</h3><p>台語在日治前期具有通用語功能。以 1915 年常用或副用台語的人口比例 85.3% 作為人口普及的參照，另訂 50% 為跨社區雙向台語對話的假設目標。目標只用於評估。左側「跨社區優先講台語」才會直接改變居民的語言選擇。</p><button class="link" id="guideHistory">檢視史料、計算方法與限制</button>
+ <h3>復振理想值與介入條件</h3><p>台語在日本時代前期具有通用語功能。以 1915 年常用或副用台語的人口比例 85.3% 作為人口普及的參照，另訂 50% 為跨社區雙向台語對話的假設目標。目標只用於評估。左側「跨社區優先講台語」才會直接改變居民的語言選擇。</p><button class="link" id="guideHistory">檢視史料、計算方法與限制</button>
  <h3>如何進行一次比較</h3><p>在「情境比較」保留目前設定，調整一個參數，再按「開始模擬」或拖曳時間軸。折線圖畫出完整模擬期，圓點代表選取年度。實線為目前結果，虛線為對照。各組共用第 0 年的居民與對話。參數從第 1 年起影響互動，年末更新口說能力和使用習慣。若調整口說門檻，第 1 年起的分類標準也會改變。</p>
  <p>點選場景中的任一對居民，就能查閱發話紀錄。選「查看個人歷程」可比較個人與同戶成員的歷年變化。紫色代表台語，橘色代表華語。每輪呈現三句對話，人物下方是兩人的年齡，三個色點依序代表每一句的語言。播放鍵控制年度，每兩輪推進一年。「自動換組」讓同一年也能觀察不同居民。點選人物可在場景跟隨同一位居民。切換情境或調整參數時，若在第 0 年會移至第 1 年。</p>
  <details><summary>人口、家庭與互動網絡</summary><p>模型從四個居住區出發，每區 30 戶。起始人口依 2026 年的年齡結構配置，將居民依年齡排序，分為三等份，每戶由各組相同順位者組成。這是用來觀察跨代互動的合成家庭。居民終身沿用相同編號，語言能力與使用習慣逐年累積。家戶人數隨出生、死亡與照顧安排改變。</p>
