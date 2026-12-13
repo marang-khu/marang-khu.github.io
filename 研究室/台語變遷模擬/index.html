@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="台語佇厝裡、學校、社區佮職場按怎變化？家己調條件，觀察360个居民講話、換話佮共台語傳落去ê過程。">
+  <meta name="description" content="台語佇厝裡、學校、社區佮職場按怎變化？家模擬觀察360个居民對話佮共語言選擇對台語變遷ê影響。">
   <title>台語變遷模擬｜Marang Khu</title>
 <style id="mk-site-style">
 :root {
@@ -377,20 +377,20 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
       <section class="ts-example" aria-labelledby="ts-question">
         <div class="ts-intro">
           <h2 id="ts-question">孫仔若用華語應，阿公kám會用台語應？</h2>
-          <p>阿公用台語問孫仔「食飽未？」。孫仔欲按怎應伊？你共孫仔應話ê語言換一下，看阿公後一句改講華語ê機會有差偌濟。</p>
-          <p>佇這个模擬內底，逐个人攏會記得進前佮啥人講台語、佮啥人講華語。逐家一擺閣一擺按呢講，厝裡、學校、社區佮職場ê習慣嘛會綴咧變。這就是咱欲觀察ê「複雜自適應系統」。</p>
+          <p>阿公用台語問孫仔「食飽未？」。孫仔按怎應？</p>
+          <p>佇這个模擬內底，逐个人攏會記得進前佮啥人講台語、佮啥人講華語。逐家一擺閣一擺按呢對話，厝裡、學校、社區佮工作場所ê習慣嘛會綴咧變。這就是咱欲觀察ê台語「複雜自適應系統」。</p>
         </div>
         <div class="ts-demo">
           <div class="ts-speaker"><b>阿公</b><span>64 歲</span><strong>食飽未？</strong></div>
           <fieldset>
-            <legend><b>孫仔</b><span>15 歲</span>　揀一種話來應</legend>
+            <legend><b>孫仔</b><span>15 歲</span>　揀華語抑是台語應話</legend>
             <div class="ts-replies">
               <label><input type="radio" name="reply" value="tai"><span>用台語應</span></label>
               <label><input type="radio" name="reply" value="mand" checked><span>用華語應</span></label>
             </div>
           </fieldset>
           <div class="ts-prob">
-            <label for="switch-prob">阿公改講華語ê機率</label>
+            <label for="switch-prob">阿公生用台語，因為孫仔講華語，改換做華語ê機率</label>
             <output id="switch-prob" aria-live="polite">73.4%</output>
           </div>
           <div class="ts-meter" aria-hidden="true"><i id="switch-bar"></i></div>
@@ -398,11 +398,11 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
         </div>
       </section>
       <section class="ts-manual" aria-labelledby="ts-start">
-        <h2 id="ts-start">頭一擺欲按怎試？</h2>
+        <h2 id="ts-start">頭一回模擬欲按怎設定？</h2>
         <ol class="ts-steps">
-          <li><strong>揀情境。</strong>揤頂懸正爿ê「模擬」，先用「基準情境」。電腦ê畫面，左爿通調參數，正爿通看動畫佮圖表。用手機就先揤「模擬參數」。</li>
-          <li><strong>看人講話。</strong>佇第 0 年揤「看模擬改口案例」，就會看著頂懸彼兩个人ê對話。紫色是台語，柑仔色是華語。人物下跤ê數字是歲數，三粒色點照順序代表頭一句、應話佮第三句。</li>
-          <li><strong>看時間按怎過。</strong>揤「開始模擬」，每兩輪對話就過一年。你會使揤「暫停年份」、一年一年看，嘛會使拖時間軸，跳去你欲看ê彼一年。調播放速度干焦會改變動畫ê緊慢。</li>
+          <li><strong>揀情境。</strong>揤頂懸正爿ê「模擬」，先用「基準情境」。電腦ê畫面，左爿會使調整參數，正爿會使看動畫佮圖表。用手機仔看就先揤「模擬參數」。</li>
+          <li><strong>看人對話。</strong>佇第 0 年揤「看模擬改口案例」，就會看著頂懸彼兩个人ê對話。紫色是台語，柑仔色是華語。人物下跤ê數字是歲數，三粒色點照順序代表頭一句、應話佮第三句。</li>
+          <li><strong>看時間按怎過。</strong>揤「開始模擬」，每兩輪對話就過一年。你會使揤「暫停年份」、一年一年看，嘛會使拖時間軸，跳去你欲看ê彼一年。調速度干焦會改變動畫ê緊慢。</li>
         </ol>
         <a href="#simulation" class="ts-start" data-start>來試看覓</a>
       </section>
@@ -414,7 +414,7 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
         <details open>
           <summary>起點佮復振目標</summary>
           <div class="ts-copy">
-            <p><strong>這馬台語ê情形。</strong>逐種情境攏對第 0 年開始。模型用 2020 年人口普查ê語言資料，配合 2026 年ê人口佮年齡分布，估算這馬ê情形。360 个模擬居民分做 120 戶，蹛佇 4 个社區。揤「起點依據」，會使看普查數字佮推估ê方法。</p>
+            <p><strong>這馬台語ê情形。</strong>逐種情境攏對第 0 年開始。模型用 2020 年人口普查ê語言資料，配合 2026 年ê人口佮年齡分布，估這馬ê情形。360 个模擬居民分做 120 戶，蹛佇 4 个社區。揤「起點依據」，會使看普查數字佮推估ê方法。</p>
             <p><strong>台語做通用語。</strong>咱欲看無仝社區ê人敢會當用台語相佮講話。「復振理想值」參考日治時期 1915 年戶口調查。調查表內底共台語當做常用語抑是副用語ê人，合起來占 85.3%。模型用這个比例做「能說台語人口」ê參考目標。</p>
             <p>另外閣設一个目標。無仝社區ê人佇社區抑是職場講話，至少一半ê對話，頭一句佮第二句攏用台語。這个 50% 是模擬ê假設，會使家己改。調目標干焦會改變判斷有達標抑無ê標準。欲改變居民講話ê條件，就揤「試跑復振情境」，抑是家己調參數。</p>
           </div>
