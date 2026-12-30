@@ -187,39 +187,12 @@ body {
 .mk-brand:link, .mk-brand:visited { color: #1f3b57; text-decoration: none; }
 .mk-nav-link:link, .mk-nav-link:visited { color: #514c45; text-decoration: none; }
 
-/* Shared site cover */
 .site-cover {
+  display: block;
   width: 100%;
+  height: auto;
   margin: 0;
-  background-image: url('/assets/images/site-cover.png');
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
   border-bottom: 1px solid #e9e5dd;
-}
-
-.site-cover--inner {
-  height: clamp(260px, 31vw, 430px);
-  background-position: center 44%;
-}
-
-.visually-hidden {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0,0,0,0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-}
-
-@media (max-width: 700px) {
-  .site-cover--inner {
-    height: 250px;
-    background-position: 50% 42%;
-  }
 }
 
 .mk-nav .mk-teaching-menu { left: auto; right: 0; }
@@ -282,7 +255,6 @@ body {
 .hours-tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 .hours-tabs svg { width: 1.3em; height: 1.3em; flex: none; }
 @media (max-width: 340px) { .hours-tabs svg { display: none; } }
-@media (max-height: 520px) { .site-cover--inner { height: 24vh; } }
 </style>
 </head>
 <body>
@@ -337,9 +309,7 @@ body {
     </nav>
   </div>
 </header>
-<section class="site-cover site-cover--inner" aria-label="迒領域台語研究室">
-  <span class="visually-hidden">迒領域台語研究室</span>
-</section>
+<img class="site-cover" src="/assets/images/site-cover.png" width="2048" height="1092" alt="迒領域台語研究室">
 <main class="hours-page">
   <h1>三百小時紀錄</h1>
   <nav class="hours-tabs" aria-label="登入身分">
