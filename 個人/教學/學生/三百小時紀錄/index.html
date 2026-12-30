@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>三百小時紀錄｜Marang Khu</title>
+<style id="mk-site-style">
+:root {
+  --ink: #2f2a24;
+  --muted: #5f5a52;
+  --navy: #1f3b57;
+  --green: #6b8548;
+  --paper: #ffffff;
+  --line: #e6dccb;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+  color: var(--ink);
+  background: #f7f6f2;
+}
+
+/* Header / navigation */
+.mk-header {
+  position: relative;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(255,255,255,.98);
+  border-bottom: 1px solid #e9e5dd;
+}
+
+.mk-header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.mk-brand {
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mk-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mk-dropdown {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.mk-dropdown > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: #514c45;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mk-dropdown > summary::-webkit-details-marker { display: none; }
+
+.mk-dropdown > summary::after {
+  content: "▾";
+  font-size: 11px;
+  opacity: .7;
+  transition: transform .16s ease;
+}
+
+.mk-dropdown[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+/* Hover only highlights. It does NOT open the menu. */
+.mk-dropdown > summary:hover,
+.mk-nav-link:hover {
+  background: #f2f5ee;
+  color: var(--navy);
+}
+
+.mk-dropdown > summary:focus-visible,
+.mk-nav-link:focus-visible,
+.mk-dropdown-menu a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(31,95,139,.18);
+}
+
+.mk-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 1200;
+  min-width: 188px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #e3ddd3;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(40,40,40,.14);
+}
+
+.mk-dropdown-menu li { margin: 0; padding: 0; }
+
+.mk-dropdown-menu a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #2f2a24;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mk-dropdown-menu a:hover {
+  background: #f5f7f2;
+  color: var(--navy);
+}
+
+.mk-nav-link {
+  display: inline-block;
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: #514c45;
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.site-footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 30px 24px 48px;
+  color: #777168;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .mk-header-inner {
+    padding: 14px 16px;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .mk-nav { gap: 3px; }
+  .mk-dropdown > summary,
+  .mk-nav-link { padding: 8px 9px; font-size: 15px; }
+  .mk-dropdown-menu { left: auto; right: 0; min-width: 176px; }
+}
+
+@media (max-width: 480px) {
+  .mk-header-inner { flex-direction: column; align-items: stretch; }
+  .mk-nav { justify-content: flex-start; }
+  .mk-dropdown-menu { left: 0; right: auto; }
+}
+
+/* Teaching pages */
+.mk-teaching-menu {
+  min-width: 220px;
+}
+
+
+.mk-header, .mk-header * { box-sizing: border-box; }
+.mk-dropdown > summary { list-style: none !important; }
+.mk-dropdown > summary::-webkit-details-marker { display: none !important; }
+.mk-dropdown > summary::marker { content: ""; }
+.mk-dropdown:not([open]) > .mk-dropdown-menu { display: none !important; }
+.mk-dropdown[open] > .mk-dropdown-menu { display: block !important; }
+.mk-brand:link, .mk-brand:visited { color: #1f3b57; text-decoration: none; }
+.mk-nav-link:link, .mk-nav-link:visited { color: #514c45; text-decoration: none; }
+
+/* Shared site cover */
+.site-cover {
+  width: 100%;
+  margin: 0;
+  background-image: url('/assets/images/site-cover.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  border-bottom: 1px solid #e9e5dd;
+}
+
+.site-cover--inner {
+  height: clamp(260px, 31vw, 430px);
+  background-position: center 44%;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0,0,0,0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (max-width: 700px) {
+  .site-cover--inner {
+    height: 250px;
+    background-position: 50% 42%;
+  }
+}
+
+.mk-nav .mk-teaching-menu { left: auto; right: 0; }
+@media (max-width: 480px) {
+  .mk-nav .mk-teaching-menu { left: 50%; right: auto; transform: translateX(-50%); }
+}
+.mk-students { margin-top: 4px; padding-top: 4px; border-top: 1px solid #e9e5dd; }
+.mk-students > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #2f2a24;
+  list-style: none;
+  cursor: pointer;
+}
+.mk-students > summary::-webkit-details-marker { display: none; }
+.mk-students > summary::after { content: "▾"; font-size: 11px; opacity: .7; }
+.mk-students[open] > summary::after { transform: rotate(180deg); }
+.mk-students > summary:hover, .mk-students[open] > summary { background: #f2f5ee; color: var(--navy); }
+.mk-students > summary:focus-visible, .mk-students > a:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+.mk-students > a { margin: 3px 0 0 12px; color: var(--navy); font-weight: 600; }
+
+.hours-page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 64px) 16px 40px;
+  text-align: center;
+}
+.hours-page h1 {
+  margin: 0 0 28px;
+  color: var(--navy);
+  font-size: clamp(1.625rem, 4vw, 2rem);
+  letter-spacing: .065em;
+}
+.hours-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 460px;
+  margin: 0 auto;
+  border-bottom: 2px solid var(--navy);
+}
+.hours-tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  padding: 16px 6px;
+  border-radius: 12px 12px 0 0;
+  background: var(--navy);
+  color: white;
+  font-size: clamp(1rem, 3vw, 1.125rem);
+  font-weight: 700;
+  text-decoration: none;
+}
+.hours-tabs a:first-child { background: #586f49; }
+.hours-tabs a:hover { text-decoration: underline; text-underline-offset: .24em; }
+.hours-tabs a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.hours-tabs svg { width: 1.3em; height: 1.3em; flex: none; }
+@media (max-width: 340px) { .hours-tabs svg { display: none; } }
+@media (max-height: 520px) { .site-cover--inner { height: 24vh; } }
+</style>
+</head>
+<body>
+<header class="mk-header">
+  <div class="mk-header-inner">
+    <a class="mk-brand" href="/">Marang Khu</a>
+
+    <nav class="mk-nav" aria-label="主要導覽">
+      <details class="mk-dropdown">
+        <summary>個人</summary>
+        <ul class="mk-dropdown-menu">
+          <li><a href="/個人/">個人介紹</a></li>
+          <li><a href="/個人/學歷/">學歷</a></li>
+          <li><a href="/個人/經歷/">經歷</a></li>
+        </ul>
+      </details>
+
+      <details class="mk-dropdown">
+        <summary>著作</summary>
+        <ul class="mk-dropdown-menu">
+          <li><a href="/個人/著作/學術著作/">學術著作</a></li>
+          <li><a href="/個人/著作/創作/">文學創作</a></li>
+        </ul>
+      </details>
+
+      <details class="mk-dropdown">
+        <summary>教學</summary>
+        <ul class="mk-dropdown-menu mk-teaching-menu">
+          <li><a href="/個人/教學/基礎台語課程/">基礎台語課程</a></li>
+          <li><a href="/個人/教學/台語文學史/">台語文學史</a></li>
+          <li><a href="/個人/教學/台語散文選/">台語散文選</a></li>
+          <li><a href="/個人/教學/台語小說選/">台語小說選</a></li>
+          <li><a href="/個人/教學/台語文學選讀研究/">台語文學選讀研究</a></li>
+          <li><a href="/個人/教學/語言學/">語言學</a></li>
+          <li>
+            <details class="mk-students">
+              <summary>學生</summary>
+              <a aria-current="page" href="/個人/教學/學生/三百小時紀錄/">三百小時紀錄</a>
+            </details>
+          </li>
+        </ul>
+      </details>
+
+      <details class="mk-dropdown">
+        <summary>研究</summary>
+        <ul class="mk-dropdown-menu">
+          <li><a href="/研究室/翻譯研究/">翻譯研究</a></li>
+          <li><a href="/研究室/認知佮台語文學/">認知佮台語文學</a></li>
+          <li><a href="/研究室/台語變遷模擬/">台語變遷模擬</a></li>
+        </ul>
+      </details>
+    </nav>
+  </div>
+</header>
+<section class="site-cover site-cover--inner" aria-label="迒領域台語研究室">
+  <span class="visually-hidden">迒領域台語研究室</span>
+</section>
+<main class="hours-page">
+  <h1>三百小時紀錄</h1>
+  <nav class="hours-tabs" aria-label="登入身分">
+    <a href="https://script.google.com/macros/s/AKfycbycwF4f3P2o7XjgV3LpuR8Cjwf_qQoldMA00g_ewUzg_yfpPrSJaeReiyITZ5S-Hxb-Qw/exec">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="m1 9 11-5 11 5-11 5zM5 11v5c4 4 10 4 14 0v-5M22 10v6"/>
+      </svg>
+      學生登錄
+    </a>
+    <a href="https://script.google.com/macros/s/AKfycbycwF4f3P2o7XjgV3LpuR8Cjwf_qQoldMA00g_ewUzg_yfpPrSJaeReiyITZ5S-Hxb-Qw/exec?page=teacher">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="3" y="4" width="18" height="13" rx="1.5"/>
+        <path d="M12 17v4m-4 0h8M7 9h10m-10 4h6"/>
+      </svg>
+      教師後台
+    </a>
+  </nav>
+</main>
+<footer class="site-footer"><a href="mailto:formosaner@gmail.com">佮Marang Khu連繫</a></footer>
+<script id="mk-site-nav-script">
+document.addEventListener("DOMContentLoaded", function () {
+  const menus = Array.from(document.querySelectorAll("details.mk-dropdown"));
+
+  menus.forEach(function (menu) {
+    menu.addEventListener("toggle", function () {
+      if (!menu.open) return;
+      menus.forEach(function (other) {
+        if (other !== menu) other.open = false;
+      });
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    if (event.target.closest("details.mk-dropdown")) return;
+    menus.forEach(function (menu) { menu.open = false; });
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      menus.forEach(function (menu) { menu.open = false; });
+    }
+  });
+});
+</script>
+</body>
+</html>

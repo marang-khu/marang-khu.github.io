@@ -234,6 +234,28 @@ body {
     background-position: 50% 42%;
   }
 }
+
+.mk-nav .mk-teaching-menu { left: auto; right: 0; }
+@media (max-width: 480px) {
+  .mk-nav .mk-teaching-menu { left: 50%; right: auto; transform: translateX(-50%); }
+}
+.mk-students { margin-top: 4px; padding-top: 4px; border-top: 1px solid #e9e5dd; }
+.mk-students > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #2f2a24;
+  list-style: none;
+  cursor: pointer;
+}
+.mk-students > summary::-webkit-details-marker { display: none; }
+.mk-students > summary::after { content: "▾"; font-size: 11px; opacity: .7; }
+.mk-students[open] > summary::after { transform: rotate(180deg); }
+.mk-students > summary:hover, .mk-students[open] > summary { background: #f2f5ee; color: var(--navy); }
+.mk-students > summary:focus-visible, .mk-students > a:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+.mk-students > a { margin: 3px 0 0 12px; color: var(--navy); font-weight: 600; }
 </style>
 <style id="taigi-shift-style">
 :root { --ts-tab-height: 3.65rem; --ts-olive:#456638; --ts-teal:#225e57; }
@@ -386,6 +408,12 @@ html.ts-large #simulation { position:fixed; inset:0; z-index:2000; height:100%; 
           <li><a href="/個人/教學/台語小說選/">台語小說選</a></li>
           <li><a href="/個人/教學/台語文學選讀研究/">台語文學選讀研究</a></li>
           <li><a href="/個人/教學/語言學/">語言學</a></li>
+          <li>
+            <details class="mk-students">
+              <summary>學生</summary>
+              <a href="/個人/教學/學生/三百小時紀錄/">三百小時紀錄</a>
+            </details>
+          </li>
         </ul>
       </details>
 

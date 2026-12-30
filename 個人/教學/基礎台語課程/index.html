@@ -81,6 +81,28 @@ body{margin:0;font-family:'Noto Sans TC','Microsoft JhengHei',Arial,sans-serif;c
 .basic-reading-line .hint{display:block;margin-top:4px;color:#6d675f;font-size:14px}
 @media(max-width:640px){.basic-contrast{grid-template-columns:1fr;gap:4px}}
 
+
+.mk-nav .mk-teaching-menu { left: auto; right: 0; }
+@media (max-width: 480px) {
+  .mk-nav .mk-teaching-menu { left: 50%; right: auto; transform: translateX(-50%); }
+}
+.mk-students { margin-top: 4px; padding-top: 4px; border-top: 1px solid #e9e5dd; }
+.mk-students > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #2f2a24;
+  list-style: none;
+  cursor: pointer;
+}
+.mk-students > summary::-webkit-details-marker { display: none; }
+.mk-students > summary::after { content: "▾"; font-size: 11px; opacity: .7; }
+.mk-students[open] > summary::after { transform: rotate(180deg); }
+.mk-students > summary:hover, .mk-students[open] > summary { background: #f2f5ee; color: var(--navy); }
+.mk-students > summary:focus-visible, .mk-students > a:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+.mk-students > a { margin: 3px 0 0 12px; color: var(--navy); font-weight: 600; }
 </style>
 <!-- TAILO-PRACTICE-V4:STYLE:START --><style id="tailo-practice-v4-style">
 
@@ -309,7 +331,13 @@ body{margin:0;font-family:'Noto Sans TC','Microsoft JhengHei',Arial,sans-serif;c
     <nav class="mk-nav" aria-label="主要導覽">
       <details class="mk-dropdown"><summary>個人</summary><ul class="mk-dropdown-menu"><li><a href="/個人/">個人介紹</a></li><li><a href="/個人/學歷/">學歷</a></li><li><a href="/個人/經歷/">經歷</a></li></ul></details>
       <details class="mk-dropdown"><summary>著作</summary><ul class="mk-dropdown-menu"><li><a href="/個人/著作/學術著作/">學術著作</a></li><li><a href="/個人/著作/創作/">文學創作</a></li></ul></details>
-      <details class="mk-dropdown"><summary>教學</summary><ul class="mk-dropdown-menu mk-teaching-menu"><li><a href="/個人/教學/基礎台語課程/">基礎台語課程</a></li><li><a href="/個人/教學/台語文學史/">台語文學史</a></li><li><a href="/個人/教學/台語散文選/">台語散文選</a></li><li><a href="/個人/教學/台語小說選/">台語小說選</a></li><li><a href="/個人/教學/台語文學選讀研究/">台語文學選讀研究</a></li><li><a href="/個人/教學/語言學/">語言學</a></li></ul></details>
+      <details class="mk-dropdown"><summary>教學</summary><ul class="mk-dropdown-menu mk-teaching-menu"><li><a href="/個人/教學/基礎台語課程/">基礎台語課程</a></li><li><a href="/個人/教學/台語文學史/">台語文學史</a></li><li><a href="/個人/教學/台語散文選/">台語散文選</a></li><li><a href="/個人/教學/台語小說選/">台語小說選</a></li><li><a href="/個人/教學/台語文學選讀研究/">台語文學選讀研究</a></li><li><a href="/個人/教學/語言學/">語言學</a></li>
+          <li>
+            <details class="mk-students">
+              <summary>學生</summary>
+              <a href="/個人/教學/學生/三百小時紀錄/">三百小時紀錄</a>
+            </details>
+          </li></ul></details>
       <details class="mk-dropdown"><summary>研究</summary><ul class="mk-dropdown-menu"><li><a href="/研究室/翻譯研究/">翻譯研究</a></li><li><a href="/研究室/認知佮台語文學/">認知佮台語文學</a></li><li><a href="/研究室/台語變遷模擬/">台語變遷模擬</a></li></ul></details>
     </nav>
   </div>
